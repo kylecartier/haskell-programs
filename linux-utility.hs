@@ -42,46 +42,46 @@ main = do
 
 -- Administration Tools
 
-	case category of
-	    "1" -> do
-            putStrLn "\nAdministatration Tools"
-            putStrLn "-------------------------------------"
-            putStrLn "1.  df"
-            putStrLn "2.  echo"
-    		putStrLn "3.  free"
-    		putStrLn "4.  hostnamectl"
-    		putStrLn "5.  htop"
-    		putStrLn "6.  id"
-    		putStrLn "7.  localectl"
-    		putStrLn "8.  ls"
-    		putStrLn "9.  maintenance"
-    		putStrLn "10. package management"
-    		putStrLn "11. pwd"
-    		putStrLn "12. reboot system"
-    		putStrLn "13. shutdown system"
-    		putStrLn "14. systemctl"
-    		putStrLn "15. timedatectl"
-    		putStrLn "16. top"
-   		    putStrLn "17. uname"
-    		putStrLn "18. uptime"
-    		putStrLn "19. user accounts"
-    		putStrLn "20. whoami"
+        case category of
+            "1" -> do
+                putStrLn "\nAdministration Tools"
+                putStrLn "-------------------------------------"
+                putStrLn "1.  df"
+                putStrLn "2.  echo"
+                putStrLn "3.  free"
+                putStrLn "4.  hostnamectl"
+                putStrLn "5.  htop"
+                putStrLn "6.  id"
+                putStrLn "7.  localectl"
+                putStrLn "8.  ls"
+                putStrLn "9.  maintenance"
+                putStrLn "10. package management"
+                putStrLn "11. pwd"
+                putStrLn "12. reboot system"
+                putStrLn "13. shutdown system"
+                putStrLn "14. systemctl"
+                putStrLn "15. timedatectl"
+                putStrLn "16. top"
+                putStrLn "17. uname"
+                putStrLn "18. uptime"
+                putStrLn "19. user accounts"
+                putStrLn "20. whoami"
 
-	    	putStr "\nChoose an option: "
-	    	admin_tool <- getLine
+                putStr "\nChoose an option: "
+                admin_tool <- getLine
 
-		case admin_tool of
-		    "1" -> do
-			putStr "Enter df flag: "
-			flag <- getLine
-			if flag /= ""
-			    then void (system ("df " ++ flag))
-		  	    else void (system "df")
+                case admin_tool of
+                    "1" -> do
+                        putStr "Enter df flag: "
+                        flag <- getLine
+                        if flag /= ""
+                            then void (system ("df " ++ flag))
+                            else void (system "df")
 
                     "2" -> do
                         putStr "Enter echo flag: "
                         flag <- getLine
-                        if flag  /= ""
+                        if flag /= ""
                             then void (system ("echo " ++ flag))
                             else void (system "echo")
 
@@ -100,12 +100,12 @@ main = do
                                 putStr "Enter the new hostname: "
                                 new_hostname <- getLine
                                 if new_hostname /= ""
-                                    then void (system ("sudo hostname set-hostname " ++ new_hostname))
+                                    then void (system ("sudo hostnamectl set-hostname " ++ new_hostname))
                                     else exitSuccess
-                            
+
                             "n" -> do
-                                void (system ("hostnamectl"))
-                        
+                                void (system "hostnamectl")
+
                             _ -> exitSuccess
 
                     "5" -> do
@@ -113,7 +113,7 @@ main = do
                         flag <- getLine
                         if flag /= ""
                             then void (system ("htop " ++ flag))
-                            else void (system ("htop"))
+                            else void (system "htop")
 
                     "6" -> do
                         putStrLn "\nCommands"
@@ -121,7 +121,7 @@ main = do
                         putStrLn "1. blkid"
                         putStrLn "2. id"
 
-                        putStr"\nChoose an option: "
+                        putStr "\nChoose an option: "
                         id_options <- getLine
 
                         case id_options of
@@ -130,37 +130,18 @@ main = do
                                 flag <- getLine
                                 if flag /= ""
                                     then void (system ("blkid " ++ flag))
-                                    else void (system ("blkid"))
-                             
+                                    else void (system "blkid")
+
                             "2" -> do
-                                putStr"Enter id flag: "
+                                putStr "Enter id flag: "
                                 flag <- getLine
                                 if flag /= ""
                                     then void (system ("id " ++ flag))
-                                    else void (system ("id"))                                               
+                                    else void (system "id")
 
                             _ -> exitSuccess
 
-
-
-
                     _ -> exitSuccess
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
             "0" -> do
                 let command_list :: [String]
@@ -169,10 +150,8 @@ main = do
                 command <- getLine
                 if command `elem` command_list
                     then void (system ("man " ++ command))
-                    else do 
+                    else do
                         putStrLn (command ++ " not found in command list")
                         exitSuccess
 
-
-	    _ -> exitSuccess
- 
+            _ -> exitSuccess
