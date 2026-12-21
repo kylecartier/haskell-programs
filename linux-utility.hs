@@ -44,10 +44,10 @@ main = do
 
 	case category of
 	    "1" -> do
-                putStrLn "\nAdministatration Tools"
-                putStrLn "-------------------------------------"
-                putStrLn "1.  df"
-                putStrLn "2.  echo"
+            putStrLn "\nAdministatration Tools"
+            putStrLn "-------------------------------------"
+            putStrLn "1.  df"
+            putStrLn "2.  echo"
     		putStrLn "3.  free"
     		putStrLn "4.  hostnamectl"
     		putStrLn "5.  htop"
@@ -62,7 +62,7 @@ main = do
     		putStrLn "14. systemctl"
     		putStrLn "15. timedatectl"
     		putStrLn "16. top"
-   		putStrLn "17. uname"
+   		    putStrLn "17. uname"
     		putStrLn "18. uptime"
     		putStrLn "19. user accounts"
     		putStrLn "20. whoami"
