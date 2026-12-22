@@ -328,11 +328,121 @@ main = do
                                     then void (system ("journalctl " ++ flag))
                                     else void (system ("journalctl"))
 
-                            
-                            
+                            "4" -> do
+                                void (system ("cat /etc/shells"))
+                                putStrLn " "
+                                void (system ("echo Current shell:"))
+                                void (system ("echo $SHELL"))
+                                putStrLn " "
+                                putStr "Change login shell?: "
+                                chsh_or_not <- getLine
+                                case chsh_or_not of
+                                    "y" -> do
+                                        putStr "Change shell to: "
+                                        shell <- getLine
+                                        if shell /= ""
+                                            then do 
+                                                void (system ("chsh -s " ++ shell))
+                                                void (system ("shutdown -r 1"))
+                                                void (system ("echo " ++ shell ++ " will be the login shell upon reboot!"))
+                                            else exitSuccess
+                                    _ -> exitSuccess
 
+                            "5" -> do
+                                putStrLn "\nCommands"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. install nmcli (network-manager)"
+                                putStrLn "2. options"
+                                putStrLn "3. uninstall nmcli (network-manager)"
                         
+                                putStr "\nChoose an option: "
+                                nmcli_command <- getLine
 
+                                case nmcli_command of
+                                    "1" -> do
+                                        putStrLn "\nPackage Managers"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. apt"
+                                        putStrLn "2. dnf"
+                                        putStrLn "3. pacman"
+
+                                        putStr "\n Choose an option: "
+                                        package_manaager <- getLine
+
+                                        case package_manaager of 
+                                            "1" -> do
+                                                void (system ("sudo apt install network-manager"))
+                                                void (system ("sudo systemctl enable --now NetworkManager"))
+                                                void (system ("sudo systemctl is-active NetworkManager && sudo systemctl is-enabled NetworkManager"))
+
+                                            "2" -> do
+                                                void (system ("sudo dnf install network-manager"))
+                                                void (system ("sudo systemctl enable --now NetworkManager"))
+                                                void (system ("sudo systemctl is-active NetworkManager && sudo systemctl is-enabled NetworkManager"))
+
+                                            "3" -> do
+                                                void (system ("sudo pacman -S network-manager"))
+                                                void (system ("sudo systemctl enable --now NetworkManager"))
+                                                void (system ("sudo systemctl is-active NetworkManager && sudo systemctl is-enabled NetworkManager"))
+
+                                            _ -> exitSuccess
+
+                                    "2" -> do
+                                        putStrLn "\nCommands"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. connection show"
+                                        putStrLn "2. device status"
+                                        putStrLn "3. put interface down"
+                                        putStrLn "4. put interface up"
+
+                                        putStr "\nChoose an option: "
+                                        nmcli_options_command <- getLine
+
+                                        case nmcli_options_command of
+                                            "1" -> do 
+                                                void (system ("nmcli connection show"))
+
+                                            "2" -> do
+                                                void (system ("nmcli device status"))
+
+                                            "3" -> do
+                                                void (system ("nmcli device status"))
+                                                putStr "\nEnter interface: "
+                                                interface <- getLine
+                                                if interface /= "" && interface /= "lo"
+                                                    then void (system ("nmcli device disconnect " ++ interface))
+                                                    else exitSuccess
+
+                                            "4" -> do
+                                                void (system ("nmcli device status"))
+                                                putStr "\nEnter interface: "
+                                                interface <- getLine
+                                                if interface /= "" && interface /= "lo"
+                                                    then void (system ("nmcli device connect " ++ interface))
+                                                    else exitSuccess
+
+                                            _ -> exitSuccess        
+
+                                    "3" -> do
+                                        putStrLn "\nPackage Managers"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. apt"
+                                        putStrLn "2. dnf"
+                                        putStrLn "3. pacman"
+
+                                        putStr "\n Choose an option: "
+                                        package_manaager <- getLine
+
+                                        case package_manaager of 
+                                            "1" -> void (system ("sudo apt install network-manager"))
+
+                                            "2" -> void (system ("sudo dnf install network-manager"))
+
+                                            "3" -> void (system ("sudo pacman -S network-manager"))
+
+                                            _ -> exitSuccess
+
+                                    _ -> exitSuccess
 
                             _ -> exitSuccess
 
