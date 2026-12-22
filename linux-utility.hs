@@ -444,8 +444,6 @@ main = do
 
                                     _ -> exitSuccess
 
-
-
                             "6" -> do
                                 putStrLn "\nPackage Managers"
                                 putStrLn "-------------------------------------"
@@ -506,3 +504,5 @@ main = do
                         exitSuccess
 
             _ -> exitSuccess
+
+-- End of Code
