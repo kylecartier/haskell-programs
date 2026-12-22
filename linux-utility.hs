@@ -594,7 +594,95 @@ main = do
 
                                     _ -> exitSuccess
 
-                               -- "8" -> do
+                            "8" -> do
+                                putStrLn "\nCommands"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. Installation"
+                                putStrLn "2. Options"
+                                putStrLn "3. Uninstall"
+                                putStrLn " "
+                                putStrLn "Need some help?"
+                                putStrLn "-------------------------------------"
+                                putStrLn "0. Man Page"
+
+                                putStr "\nChoose an option: "
+                                timeshift_command <- getLine
+
+                                case timeshift_command of
+                                    "1" -> do
+                                        putStrLn "\nPackage Managers"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. apt"
+                                        putStrLn "2. dnf"
+                                        putStrLn "3. pacman"
+
+                                        putStr "\nChoose an option"
+                                        package_manaager <- getLine
+
+                                        case package_manaager of
+                                            "1" -> void (system ("sudo apt install timeshift"))
+
+                                            "2" -> void (system ("sudo dnf install timehift"))
+                                            
+                                            "3" -> void (system ("sudo pacman -S timeshift"))
+
+                                            _ -> exitSuccess
+
+                                    "2" -> do
+                                        putStrLn "\nOptions"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. check timeshift status"
+                                        putStrLn "2. delete snapshots"
+                                        putStrLn "3. list snapshots"
+                                        putStrLn "4. show timeshift version"
+
+                                        putStr "\nChoose an option: "
+                                        options_command <- getLine
+
+                                        case options_command of
+                                            "1" -> void (system ("sudo timeshift --check"))
+
+                                            "2" -> do
+                                                putStrLn "\nCommands"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. delete a snapshot"
+                                                putStrLn "2. delete all snapshots"
+
+                                                putStr "\nChoose an option: "
+                                                delete_command <- getLine
+
+                                                case delete_command of
+                                                    "1" -> void (system ("sudo timeshift --delete"))
+
+                                                    "2" -> void (system ("sudo timeshift --delete-all"))
+
+                                                    _ -> exitSuccess
+
+                                    "3" -> do
+                                        putStrLn "\nPackage Managers"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. apt"
+                                        putStrLn "2. dnf"
+                                        putStrLn "3. pacman"
+
+                                        putStr "\nChoose an option"
+                                        package_manaager <- getLine
+
+                                        case package_manaager of
+                                            "1" -> void (system ("sudo apt install timeshift"))
+
+                                            "2" -> void (system ("sudo dnf install timehift"))
+                                                
+                                            "3" -> void (system ("sudo pacman -S timeshift"))
+
+                                            _ -> exitSuccess
+
+                                    "0" -> void (system ("sudo timeshift"))     
+
+                                    _ -> exitSuccess
+
+
+                        
 
 
 
