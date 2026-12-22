@@ -141,6 +141,140 @@ main = do
 
                             _ -> exitSuccess
 
+
+                    "7" -> do
+                        void (system ("localectl"))   
+
+                    "8" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1.  ls"
+                        putStrLn "2.  lsblk"
+                        putStrLn "3.  lscpu"
+                        putStrLn "4.  lshw"
+                        putStrLn "5.  lsmem"
+                        putStrLn "6.  lsmod"
+                        putStrLn "7.  lspci"
+                        putStrLn "8.  lsusb"
+
+                        putStr "\nChoose an option: "
+                        ls_command <- getLine
+
+                        case ls_command of
+                            "1" -> do
+                                putStr "Enter ls flag: "
+                                flag <- getLine
+                                putStr "Enter directory: "
+                                directory <- getLine
+                                if flag /= "" && directory /= ""
+                                    then void (system ("ls " ++ flag ++ " " ++ directory))
+                                    else if flag == "" && directory /= ""
+                                    then void (system ("ls " ++ directory))
+                                    else if flag /= "" && directory == ""
+                                    then void (system ("ls " ++ flag))
+                                    else void (system ("ls"))
+
+                            "2" -> do
+                                putStr "Enter lsblk flag: "
+                                flag <- getLine
+                                if flag /= ""
+                                    then void (system ("lsblk " ++ flag))
+                                    else void (system ("lsblk"))
+
+                            "3" -> do
+                                putStr "Enter lscpu flag: "
+                                flag <- getLine
+                                if flag /= ""
+                                    then void (system ("lscpu " ++ flag))
+                                    else void (system ("lscpu"))
+
+                            "4" -> do
+                                putStrLn "\nCommands"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. install lshw"
+                                putStrLn "2. run lshw"
+                                putStrLn "3. uninstall lshw"
+
+                                putStr "\nChoose an option: "
+                                lshw_option <- getLine
+
+                                case lshw_option of
+                                    "1" -> do
+                                        putStrLn "\nPackage Managers"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. apt"
+                                        putStrLn "2. dnf"
+                                        putStrLn "3. pacman"
+
+                                        putStr "\nChoose an option: "
+                                        package_manaager <- getLine
+
+                                        case package_manaager of
+                                            "1" -> void (system ("sudo apt install lshw"))
+                                            "2" -> void (system ("sudo dnf install lshw"))
+                                            "3" -> void (system ("sudo pacman -S lshw"))
+                                            _ -> exitSuccess
+
+                                    "2" -> do
+                                        putStr "Enter lshw flag: "
+                                        flag <- getLine
+                                        if flag /= ""
+                                            then void (system ("lshw " ++ flag))
+                                            else void (system ("lshw"))
+
+                                    "3" -> do
+                                        putStrLn "\nPackage Managers"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. apt"
+                                        putStrLn "2. dnf"
+                                        putStrLn "3. pacman"
+
+                                        putStr "\nChoose an option: "
+                                        package_manaager <- getLine
+
+                                        case package_manaager of
+                                            "1" -> void (system ("sudo apt remove lshw"))
+                                            "2" -> void (system ("sudo dnf remove lshw"))
+                                            "3" -> void (system ("sudo pacman -Rns lshw"))
+                                            _ -> exitSuccess
+
+                            "5" -> do
+                                putStr "Enter lsmem flag: "
+                                flag <- getLine
+                                if flag /= ""
+                                    then void (system ("lsmem " ++ flag))
+                                    else void (system ("lsmem"))
+
+                            "6" -> void (system ("lsmod"))
+
+                            "7" -> do 
+                                putStr "Enter lspci flag: "
+                                flag <- getLine
+                                if flag /= ""
+                                    then void (system ("lspci " ++ flag))
+                                    else void (system ("lspci"))
+
+                            "8" -> do
+                                putStr "Enter lsusb flag: "
+                                flag <- getLine
+                                if flag /= ""
+                                    then void (system ("lsusb " ++ flag))
+                                    else void (system ("lsusb"))
+
+                        
+
+
+                            
+
+                        
+
+
+                            _ -> exitSuccess
+
+
+
+
+
                     _ -> exitSuccess
 
             "0" -> do
