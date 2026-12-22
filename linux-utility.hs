@@ -261,7 +261,61 @@ main = do
                                     then void (system ("lsusb " ++ flag))
                                     else void (system ("lsusb"))
 
-                        
+                    "9" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1.  dmesg"
+                        putStrLn "2.  history"
+                        putStrLn "3.  journalctl"
+                        putStrLn "4.  list available shells (change shell too!)"
+                        putStrLn "5.  nmcli"
+                        putStrLn "6.  search for packages"
+                        putStrLn "7.  ssh"
+                        putStrLn "8.  timeshift"
+                        putStrLn "9.  update repositories, upgrade packages, and remove no longer needed packages"
+                        putStrLn "10  verify currently installed distribution"
+                        putStrLn "11. version of a package"
+                        putStrLn "12. visudo"
+
+                        putStr "\nChoose an option: "
+                        maintenance_command <- getLine
+
+                        case maintenance_command of
+                            "1" -> do
+                                putStr "Enter dmesg flag: "
+                                flag <- getLine
+                                if flag /= ""
+                                    then void (system ("sudo dmesg " ++ flag))
+                                    else void (system ("sudo dmesg"))             -- Change to sudo in Python Linux Utility!
+
+                            "2" -> do
+                                putStrLn "\nCommands"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. history"
+                                putStrLn "2. history with numbers"
+                                putStrLn "3. pick a number in history (!)"
+                                putStrLn "4. run last command in history (!!)"
+
+                                putStr "\nChoose an option: "
+                                history_command <- getLine
+
+                                case history_command of
+                                    "1" -> void (system ("history"))
+
+                                    "2" -> void (system ("cat -n $HOME/.bash_history"))
+
+                                    "3" -> do
+                                        let symbol :: [String]
+                                            symbol = [",", ".", "/", "//", "<", ">", "?", ";", ":", "'", "\"", "_", "=", "+", "`", "~", "!", "!!", "@", "#", "$", "%", "^", "&", "*", "()", "(", ")", "\\", "|", "||"]
+                                        putStr "Enter number: "
+                                        history_number <- getLine
+                                        if history_number `notElem` symbol && history_number /= ""
+                                            then void (system ("!" ++ history_number))
+                                            else exitSuccess
+
+                                    "4" -> void (system ("!!"))
+                                    
+                                    _ -> exitSuccess
 
 
                             
