@@ -434,11 +434,11 @@ main = do
                                         package_manaager <- getLine
 
                                         case package_manaager of 
-                                            "1" -> void (system ("sudo apt install network-manager"))
+                                            "1" -> void (system ("sudo apt remove network-manager"))
 
-                                            "2" -> void (system ("sudo dnf install network-manager"))
+                                            "2" -> void (system ("sudo dnf remove network-manager"))
 
-                                            "3" -> void (system ("sudo pacman -S network-manager"))
+                                            "3" -> void (system ("sudo pacman -Rns network-manager"))
 
                                             _ -> exitSuccess
 
@@ -557,7 +557,7 @@ main = do
                                                 case package_manaager of
                                                     "1" -> void (system ("sudo apt remove ssh"))
 
-                                                    "2" -> void (system ("sudo dnf remvove ssh"))
+                                                    "2" -> void (system ("sudo dnf remove ssh"))
 
                                                     "3" -> void (system ("sudo pacman -Rns ssh"))
 
@@ -586,7 +586,7 @@ main = do
                                                 void (system ("sudo systemctl is-active ssh.socket"))
                                                 void (system ("sudo systemctl is-enabled ssh.socket"))
 
-                                            "4" -> void (system ("sudo sytemctl start ssh.socket"))
+                                            "4" -> void (system ("sudo systemctl start ssh.socket"))
 
                                             "5" -> void (system ("sudo systemctl stop ssh.socket"))
 
@@ -622,7 +622,7 @@ main = do
                                         case package_manaager of
                                             "1" -> void (system ("sudo apt install timeshift"))
 
-                                            "2" -> void (system ("sudo dnf install timehift"))
+                                            "2" -> void (system ("sudo dnf install timeshift"))
                                             
                                             "3" -> void (system ("sudo pacman -S timeshift"))
 
@@ -669,11 +669,11 @@ main = do
                                         package_manaager <- getLine
 
                                         case package_manaager of
-                                            "1" -> void (system ("sudo apt install timeshift"))
+                                            "1" -> void (system ("sudo apt remove timeshift"))
 
-                                            "2" -> void (system ("sudo dnf install timehift"))
+                                            "2" -> void (system ("sudo dnf remove timeshift"))
                                                 
-                                            "3" -> void (system ("sudo pacman -S timeshift"))
+                                            "3" -> void (system ("sudo pacman -Rns timeshift"))
 
                                             _ -> exitSuccess
 
@@ -728,9 +728,25 @@ main = do
 
                             _ -> exitSuccess
 
+                    "10" -> do
+                        putStrLn "\nPackage Format"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. flatpak"
+                        putStrLn "2. package managers"
+                        putStrLn "3. snap"
+                        putStrLn "4. yay (aur)"
+
+                        putStr "\nChoose an option: "
+                        package <- getLine
+
+                        case package of
+                            "1" -> do
+                                putStr "\nIs flathub installed?: "
+                                flatpak_installed <- getLine
+                                
 
 
-
+                            _ -> exitSuccess
 
                     _ -> exitSuccess
 
