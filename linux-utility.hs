@@ -456,7 +456,7 @@ main = do
 
                                 case package_manaager of
                                     "1" -> do
-                                        putStr "Enter name of package to serach: "
+                                        putStr "Enter name of package to search: "
                                         package <- getLine
                                         if package /= ""
                                             then void (system ("apt search " ++ package))
@@ -594,6 +594,7 @@ main = do
 
                                     _ -> exitSuccess
 
+                               -- "8" -> do
 
 
 
