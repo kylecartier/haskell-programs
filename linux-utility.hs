@@ -478,8 +478,121 @@ main = do
 
                                     _ -> exitSuccess
 
+                            "7" -> do
+                                putStrLn "\nCommands"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. ssh service"
+                                putStrLn "2. ssh socket"
 
+                                putStr "\nChoose an option"
+                                ssh_option <- getLine
 
+                                case ssh_option of
+                                    "1" -> do
+                                        putStrLn "\nCommands"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. disable ssh service"
+                                        putStrLn "2. enable ssh service"
+                                        putStrLn "3. identify status of ssh service"
+                                        putStrLn "4. install ssh service"
+                                        putStrLn "5. run ssh service"
+                                        putStrLn "6. start ssh service"
+                                        putStrLn "7. stop ssh service"
+                                        putStrLn "8. uninstall ssh service"
+
+                                        putStr "\nChoose an option: "
+                                        ssh_command <- getLine
+
+                                        case ssh_command of
+                                            "1" -> void (system ("sudo systemctl disable ssh"))
+
+                                            "2" -> void (system ("sudo systemctl enable ssh"))
+
+                                            "3" -> do 
+                                                void (system ("sudo systemctl is-active ssh")) 
+                                                void (system ("sudo systemctl is-enabled ssh"))
+
+                                            "4" -> do
+                                                putStrLn "\nPackage Managers"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. apt"
+                                                putStrLn "2. dnf"
+                                                putStrLn "3. pacman"
+
+                                                putStr "\nChoose an option: "
+                                                package_manaager <- getLine
+
+                                                case package_manaager of
+                                                    "1" -> void (system ("sudo apt install ssh"))
+
+                                                    "2" -> void (system ("sudo dnf install ssh"))
+
+                                                    "3" -> void (system ("sudo pacman -S ssh"))
+
+                                                    _ -> exitSuccess
+
+                                            "5" -> do
+                                                putStr "What is the username?: "
+                                                username <- getLine
+                                                putStr "What is the ip address?: "
+                                                ip_address <- getLine
+                                                if username /= "" && ip_address /= ""
+                                                    then void (system ("ssh " ++ username ++ "@" ++ ip_address))
+                                                    else exitSuccess
+
+                                            "6" -> void (system ("sudo systemctl start ssh"))
+
+                                            "7" -> void (system ("sudo systemctl stop ssh"))
+                                                
+                                            "8" -> do
+                                                putStrLn "\nPackage Managers"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. apt"
+                                                putStrLn "2. dnf"
+                                                putStrLn "3. pacman"
+
+                                                putStr "\nChoose an option: "
+                                                package_manaager <- getLine
+
+                                                case package_manaager of
+                                                    "1" -> void (system ("sudo apt remove ssh"))
+
+                                                    "2" -> void (system ("sudo dnf remvove ssh"))
+
+                                                    "3" -> void (system ("sudo pacman -Rns ssh"))
+
+                                                    _ -> exitSuccess
+
+                                            _ -> exitSuccess
+
+                                    "2" -> do 
+                                        putStrLn "\nCommands"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. disable ssh socket"
+                                        putStrLn "2. enable ssh socket"
+                                        putStrLn "3. identify status of ssh socket"
+                                        putStrLn "4. start ssh socket"
+                                        putStrLn "5. stop ssh socket"     
+
+                                        putStr "\nChoose an option: "
+                                        ssh_socket <- getLine
+                                        
+                                        case ssh_socket of
+                                            "1" -> void (system ("sudo systemctl disable ssh.socket"))
+
+                                            "2" -> void (system ("sudo systemctl enable ssh.socket"))
+
+                                            "3" -> do
+                                                void (system ("sudo systemctl is-active ssh.socket"))
+                                                void (system ("sudo systemctl is-enabled ssh.socket"))
+
+                                            "4" -> void (system ("sudo sytemctl start ssh.socket"))
+
+                                            "5" -> void (system ("sudo systemctl stop ssh.socket"))
+
+                                            _ -> exitSuccess
+
+                                    _ -> exitSuccess
 
 
 
