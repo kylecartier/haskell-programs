@@ -681,10 +681,50 @@ main = do
 
                                     _ -> exitSuccess
 
-
+                            "9" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman" 
                         
+                                putStr "\nChoose an option: "
+                                package_manaager <- getLine
 
+                                case package_manaager of
+                                    "1" -> do
+                                        void (system ("sudo apt update && sudo apt upgrade"))
+                                        void (system ("sudo apt autoremove"))
 
+                                    "2" -> do
+                                        void (system ("sudo dnf update && sudo dnf autoremove"))
+
+                                    "3" -> do
+                                        void (system ("sudo pacman -Syu"))
+                                        void (system ("sudo pacman -Rns $(pacman -Qtdq)"))
+
+                                    _ -> exitSuccess
+
+                            "10" -> do
+                                void (system ("cat /etc/os-release"))
+
+                            "11" -> do
+                                putStr "Enter package: "
+                                package <- getLine
+                                if package /= ""
+                                    then void (system (package ++ " --version"))
+                                    else exitSuccess
+
+                            "12" -> do
+                                putStr "Check status?: "
+                                visudo_status <- getLine
+                                putStr "Edit visudo?: "
+                                visudo_edit <- getLine
+                                if visudo_status == "y" && visudo_edit == "n"
+                                    then void (system ("sudo visudo -c"))
+                                    else if visudo_status == "n" && visudo_edit == "y"
+                                    then void (system ("sudo visudo"))
+                                    else exitSuccess
 
                             _ -> exitSuccess
 
