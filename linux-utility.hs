@@ -444,6 +444,48 @@ main = do
 
                                     _ -> exitSuccess
 
+
+
+                            "6" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manaager <- getLine
+
+                                case package_manaager of
+                                    "1" -> do
+                                        putStr "Enter name of package to serach: "
+                                        package <- getLine
+                                        if package /= ""
+                                            then void (system ("apt search " ++ package))
+                                            else exitSuccess
+
+                                    "2" -> do 
+                                        putStr "Entger name of package to search: "
+                                        package <- getLine
+                                        if package /= ""
+                                            then void (system ("dnf search " ++ package))
+                                            else exitSuccess
+
+                                    "3" -> do 
+                                        putStr "Entger name of package to search: "
+                                        package <- getLine
+                                        if package /= ""
+                                            then void (system ("pacman -Ss " ++ package))
+                                            else exitSuccess
+
+                                    _ -> exitSuccess
+
+
+
+
+
+
+
                             _ -> exitSuccess
 
 
