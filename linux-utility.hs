@@ -342,9 +342,9 @@ main = do
                                         shell <- getLine
                                         if shell /= ""
                                             then do 
-                                                void (system ("chsh -s " ++ shell))
-                                                void (system ("shutdown -r 1"))
-                                                void (system ("echo " ++ shell ++ " will be the login shell upon reboot!"))
+                                            void (system ("chsh -s " ++ shell))
+                                            void (system ("shutdown -r 1"))
+                                            void (system ("echo " ++ shell ++ " will be the login shell upon reboot!"))
                                             else exitSuccess
                                     _ -> exitSuccess
 
@@ -737,14 +737,96 @@ main = do
                         putStrLn "4. yay (aur)"
 
                         putStr "\nChoose an option: "
-                        package <- getLine
+                        package_format <- getLine
 
-                        case package of
+                        case package_format of                 -- Chagne from package to package_format in Python linux utiltiy!
                             "1" -> do
-                                putStr "\nIs flathub installed?: "
+                                putStr "Is flathub installed?: "
                                 flatpak_installed <- getLine
                                 
+                                case flatpak_installed of
+                                    "y" -> do
+                                        putStr "Do you want to update flatpaks?: "
+                                        update <- getLine
+                                        putStr "Do you want to list flatpaks?: "
+                                        list <- getLine
+                                        if update == "y" && list == "n"
+                                            then void (system ("flatpak update"))
+                                            else if update == "n" && list == "y"
+                                            then void (system ("flatpak list"))
+                                            else exitSuccess
 
+                                    "n" -> do
+                                        let debian_distros :: [String]
+                                            debian_distros = ["ubuntu", "debian", "raspberry pi"]
+                                        let no_setup :: [String]
+                                            no_setup = ["linux mint", "manjaro", "fedora", "pop!_os", "zorin os"]
+                                        putStr "What distribution is installed?: "
+                                        distribution <- getLine
+                                        if distribution `elem` debian_distros 
+                                            then do 
+                                            void (system ("sudo apt install flatpak"))
+                                            void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                            else if distribution == "endeavouros"
+                                            then do 
+                                            void (system ("sudo pacman -S flatpak"))
+                                            void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                            else if distribution == "rocky"
+                                            then do 
+                                            void (system ("sudo dnf install flatpak"))
+                                            void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                            else if distribution `elem` no_setup
+                                            then putStrLn "There is no need for setup."
+                                            else exitSuccess
+
+                                    _ -> exitSuccess
+
+                            "2" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manaager <- getLine
+                                putStr "Enter name of package: "
+                                package <- getLine
+                                putStr "Want to install or remove package?: "
+                                command <- getLine
+
+                                case package_manaager of                                                -- Add package to if statement in python linux utilty!
+                                    "1" -> do
+                                        if command == "install" && package /= ""
+                                            then void (system ("sudo apt install " ++ package))
+                                            else if command == "remove" && package /= ""
+                                            then void (system ("sudo apt remove " ++ package))
+                                            else exitSuccess
+
+                                    "2" -> do
+                                        if command == "install" && package /= ""
+                                            then void (system ("sudo dnf install " ++ package))
+                                            else if command == "remove" && package /= ""
+                                            then void (system ("sudo dnf remove " ++ package))
+                                            else exitSuccess
+
+                                    "3" -> do
+                                        if command == "install" && package /= ""
+                                            then void (system ("sudo pacman -S " ++ package))
+                                            else if command == "remove" && package /= ""
+                                            then void (system ("sudo pacman -Rns " ++ package))
+                                            else exitSuccess
+                                    
+                                    _ -> exitSuccess
+
+                            "3" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                
 
                             _ -> exitSuccess
 
@@ -758,8 +840,8 @@ main = do
                 if command `elem` command_list
                     then void (system ("man " ++ command))
                     else do
-                        putStrLn (command ++ " not found in command list")
-                        exitSuccess
+                    putStrLn (command ++ " not found in command list")
+                    exitSuccess
 
             _ -> exitSuccess
 
