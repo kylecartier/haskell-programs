@@ -484,7 +484,7 @@ main = do
                                 putStrLn "1. ssh service"
                                 putStrLn "2. ssh socket"
 
-                                putStr "\nChoose an option"
+                                putStr "\nChoose an option: "
                                 ssh_option <- getLine
 
                                 case ssh_option of
