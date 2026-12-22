@@ -314,10 +314,21 @@ main = do
                                             else exitSuccess
 
                                     "4" -> void (system ("!!"))
-                                    
+
                                     _ -> exitSuccess
 
+                            "3" -> do
+                                putStr "Enter journalctl flag: "
+                                flag <- getLine
+                                putStr "Enter service: "
+                                service <- getLine
+                                if flag /= "" && service /= ""
+                                    then void (system ("journalctl " ++ flag ++ " " ++ service))
+                                    else if flag /= "" && service == ""
+                                    then void (system ("journalctl " ++ flag))
+                                    else void (system ("journalctl"))
 
+                            
                             
 
                         
