@@ -914,7 +914,55 @@ main = do
                     "11" -> do
                         void (system ("pwd"))
 
-                    
+                    -- "12" -> do
+
+
+
+                    "16" -> do
+                        putStr "Enter top flag: "
+                        flag <- getLine
+                        if flag /= ""
+                            then void (system ("top " ++ flag))
+                            else if flag == ""
+                            then void (system ("top"))
+                            else exitSuccess
+
+                    "17" -> do
+                        putStr "Enter uname flag: "
+                        flag <- getLine
+                        if flag /= ""
+                            then void (system ("uname " ++ flag))
+                            else if flag == ""
+                            then void (system ("uname"))
+                            else exitSuccess
+
+                    "18" -> do
+                        putStr "Enter uptime flag: "
+                        flag <- getLine
+                        if flag /= ""
+                            then void (system ("uptime " ++ flag))
+                            else if flag == ""
+                            then void (system ("uptime"))
+                            else exitSuccess
+
+                    -- "19" -> do
+
+
+
+
+
+
+                    "20" -> do
+                        putStr "Enter whoami flag: "
+                        flag <- getLine
+                        if flag == "--version"
+                            then void (system ("whoami " ++ flag))
+                            else if flag == ""
+                            then void (system ("whoami"))
+                            else exitSuccess
+                                
+
+
 
 
 
