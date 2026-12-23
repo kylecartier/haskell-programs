@@ -929,8 +929,10 @@ main = do
                                 minutes <- getLine 
                                 if ':' `notElem` minutes && minutes /= ""  
                                     then void (system ("sudo shutdown -r " ++ minutes))
-                                    else if ':' `elem` minutes && minutes /= "" || minutes == ""
-                                    then void (system ("sudo reboot now"))  
+                                    else if ':' `elem` minutes && minutes /= ""
+                                    then void (system ("echo Minutes is not in the correct format."))
+                                    else if ':' `notElem` minutes && minutes /= ""
+                                    then void (system ("sudo reboot now"))
                                     else exitSuccess
 
                             "2" -> do
@@ -938,8 +940,10 @@ main = do
                                 time <- getLine 
                                 if ':' `elem` time && time /= ""  
                                     then void (system ("sudo shutdown -r " ++ time))
-                                    else if ':' `notElem` time && time /= "" || time == "" 
-                                    then void (system ("sudo reboot now")) 
+                                    else if ':' `notElem` time && time /= ""
+                                    then void (system ("echo Time is not in the correct format.")) 
+                                    else if ':' `elem` time && time /= ""
+                                    then void (system ("sudo reboot now"))
                                     else exitSuccess                                 
 
                             _ -> exitSuccess 
@@ -959,8 +963,10 @@ main = do
                                 minutes <- getLine 
                                 if ':' `notElem` minutes && minutes /= ""  
                                     then void (system ("sudo shutdown -h " ++ minutes))
-                                    else if ':' `elem` minutes && minutes /= "" || minutes == ""
-                                    then void (system ("sudo shutdown now"))  
+                                    else if ':' `elem` minutes && minutes /= ""
+                                    then void (system ("echo Minutes is not in the correct format."))
+                                    else if ':' `notElem` minutes && minutes /= ""
+                                    then void (system ("sudo shutdown now"))
                                     else exitSuccess
 
                             "2" -> do
@@ -968,9 +974,11 @@ main = do
                                 time <- getLine 
                                 if ':' `elem` time && time /= ""  
                                     then void (system ("sudo shutdown -h " ++ time))
-                                    else if ':' `notElem` time && time /= "" || time == "" 
-                                    then void (system ("sudo shutdown now")) 
-                                    else exitSuccess                                 
+                                    else if ':' `notElem` time && time /= ""
+                                    then void (system ("echo Time is not in the correct format.")) 
+                                    else if ':' `elem` time && time /= ""
+                                    then void (system ("sudo shutdown now"))
+                                    else exitSuccess                                      
 
                             _ -> exitSuccess 
 
