@@ -840,9 +840,9 @@ main = do
                                                 update <- getLine
                                                 putStr "Do you want to list snaps?: "
                                                 list <- getLine
-                                                if update == "y" && update == "n"
+                                                if update == "y" && list == "n"
                                                     then void (system ("sudo snap refresh"))
-                                                    else if update == "n" && update == "y"
+                                                    else if update == "n" && list == "y"
                                                     then void (system ("snap list"))
                                                     else exitSuccess
                                         
@@ -900,7 +900,7 @@ main = do
                                         case yay of 
                                             "y" -> do 
                                                 void (system ("sudo pacman -S --needed git base-devel"))
-                                                void (system ("git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .. && echo'\nYay is now installed! && yay --version"))
+                                                void (system ("git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .. && echo '\n Yay is now installed!' && yay --version"))
 
                                             "n" -> do
                                                 exitSuccess
