@@ -895,7 +895,7 @@ main = do
                                             else exitSuccess
 
                                     "n" -> do 
-                                        putStr "Do you want to install yay?: "
+                                        putStr "Do you want to install yay?: "     -- Add this section to the Python linux utility!
                                         yay <- getLine
                                         case yay of 
                                             "y" -> do 
