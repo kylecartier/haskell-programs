@@ -1098,7 +1098,21 @@ main = do
                     "1" -> do
                         void (system ("sudo pacman -Syu && yay -Sua"))
                         void (system ("yay -Yc"))
-
+                        -- os.system('sudo pacman -Rns $(pacman -Qtdq)')
+                        putStr "Do you want to clear package cache?: "
+                        clear_cache <- getLine
+                        putStr "Do you want to install / configure / remove NextDNS?: "
+                        next_dns <- getLine
+                        putStr "Do you want to install Microsoft fonts?: "
+                        ms_fonts <- getLine
+                        putStr "Do you want to run my post installation script?: "
+                        post_install <- getLine
+                        case clear_cache of
+                            "y" -> do
+                                putStrLn "\nPackage Cache"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. aur cache"
+                                putStrLn "2. pacman cache"
                     
 
 
