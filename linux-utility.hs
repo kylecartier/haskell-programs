@@ -914,12 +914,65 @@ main = do
                     "11" -> do
                         void (system ("pwd"))
 
-                    -- "12" -> do
+                    "12" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. minutes"
+                        putStrLn "2. time"
 
-                    
-                    
-                    
-                    -- "13" -> do
+                        putStr "\nChoose an option: "
+                        minutes_time <- getLine
+
+                        case minutes_time of
+                            "1" -> do
+                                putStr "Enter minutes: "
+                                minutes <- getLine 
+                                if ':' `notElem` minutes && minutes /= ""  
+                                    then void (system ("sudo shutdown -r " ++ minutes))
+                                    else if ':' `elem` minutes && minutes /= "" || minutes == ""
+                                    then void (system ("sudo reboot now"))  
+                                    else exitSuccess
+
+                            "2" -> do
+                                putStr "Enter time: "
+                                time <- getLine 
+                                if ':' `elem` time && time /= ""  
+                                    then void (system ("sudo shutdown -r " ++ time))
+                                    else if ':' `notElem` time && time /= "" || time == "" 
+                                    then void (system ("sudo reboot now")) 
+                                    else exitSuccess                                 
+
+                            _ -> exitSuccess 
+
+                    "13" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. minutes"
+                        putStrLn "2. time"
+
+                        putStr "\nChoose an option: "
+                        minutes_time <- getLine
+
+                        case minutes_time of
+                            "1" -> do
+                                putStr "Enter minutes: "
+                                minutes <- getLine 
+                                if ':' `notElem` minutes && minutes /= ""  
+                                    then void (system ("sudo shutdown -h " ++ minutes))
+                                    else if ':' `elem` minutes && minutes /= "" || minutes == ""
+                                    then void (system ("sudo shutdown now"))  
+                                    else exitSuccess
+
+                            "2" -> do
+                                putStr "Enter time: "
+                                time <- getLine 
+                                if ':' `elem` time && time /= ""  
+                                    then void (system ("sudo shutdown -h " ++ time))
+                                    else if ':' `notElem` time && time /= "" || time == "" 
+                                    then void (system ("sudo shutdown now")) 
+                                    else exitSuccess                                 
+
+                            _ -> exitSuccess 
 
 
                     
