@@ -931,7 +931,7 @@ main = do
                                     then void (system ("sudo shutdown -r " ++ minutes))
                                     else if ':' `elem` minutes && minutes /= ""
                                     then void (system ("echo Minutes is not in the correct format."))
-                                    else if ':' `notElem` minutes && minutes /= ""
+                                    else if minutes == ""
                                     then void (system ("sudo reboot now"))
                                     else exitSuccess
 
@@ -942,7 +942,7 @@ main = do
                                     then void (system ("sudo shutdown -r " ++ time))
                                     else if ':' `notElem` time && time /= ""
                                     then void (system ("echo Time is not in the correct format.")) 
-                                    else if ':' `elem` time && time /= ""
+                                    else if time == ""
                                     then void (system ("sudo reboot now"))
                                     else exitSuccess                                 
 
@@ -965,7 +965,7 @@ main = do
                                     then void (system ("sudo shutdown -h " ++ minutes))
                                     else if ':' `elem` minutes && minutes /= ""
                                     then void (system ("echo Minutes is not in the correct format."))
-                                    else if ':' `notElem` minutes && minutes /= ""
+                                    else if minutes == ""
                                     then void (system ("sudo shutdown now"))
                                     else exitSuccess
 
@@ -976,7 +976,7 @@ main = do
                                     then void (system ("sudo shutdown -h " ++ time))
                                     else if ':' `notElem` time && time /= ""
                                     then void (system ("echo Time is not in the correct format.")) 
-                                    else if ':' `elem` time && time /= ""
+                                    else if time == ""
                                     then void (system ("sudo shutdown now"))
                                     else exitSuccess                                      
 
