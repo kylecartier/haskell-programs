@@ -977,12 +977,7 @@ main = do
                             else if flag == ""
                             then void (system ("whoami"))
                             else exitSuccess
-                                
-
-
-
-
-
+                            
                     _ -> exitSuccess
 
             "0" -> do
