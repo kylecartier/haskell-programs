@@ -463,14 +463,14 @@ main = do
                                             else exitSuccess
 
                                     "2" -> do 
-                                        putStr "Entger name of package to search: "
+                                        putStr "Enter name of package to search: "
                                         package <- getLine
                                         if package /= ""
                                             then void (system ("dnf search " ++ package))
                                             else exitSuccess
 
                                     "3" -> do 
-                                        putStr "Entger name of package to search: "
+                                        putStr "Enter name of package to search: "
                                         package <- getLine
                                         if package /= ""
                                             then void (system ("pacman -Ss " ++ package))
@@ -826,7 +826,7 @@ main = do
                                 putStrLn "2. dnf"
                                 putStrLn "3. pacman"
 
-                                putStr "\nChooe an option: "
+                                putStr "\nChoose an option: "
                                 package_manaager <- getLine
 
                                 case package_manaager of
