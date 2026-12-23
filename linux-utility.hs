@@ -888,7 +888,7 @@ main = do
                                         install <- getLine
                                         putStr "What packages do you want to install?: "
                                         packages <- getLine
-                                        if update == "y" && install == "n" && packages /= ""
+                                        if update == "y" && install == "n" && packages == ""
                                             then void (system ("yay -Sua"))
                                             else if update == "n" && install == "y" && packages /= ""
                                             then void (system ("yay -S " ++ packages)) 
