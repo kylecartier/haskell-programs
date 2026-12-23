@@ -1107,8 +1107,8 @@ main = do
                         ms_fonts <- getLine
                         putStr "Do you want to run my post installation script?: "
                         post_install <- getLine
-                        case clear_cache of
-                            "y" -> do
+                        if clear_cache == "y"
+                            then do
                                 putStrLn "\nPackage Cache"
                                 putStrLn "-------------------------------------"
                                 putStrLn "1. aur cache"
@@ -1121,32 +1121,24 @@ main = do
                                     "2" -> do
                                         void (system ("sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3"))
                                     _ -> exitSuccess
-                            _ -> exitSuccess
-                        case next_dns of 
-                            "y" -> do
-                                void (system ("sh -c '$(curl -sL https://nextdns.io/install)'"))
-                            _ -> exitSuccess
-                        case ms_fonts of
-                            "y" -> do 
-                                void (system ("sudo pacman -S --needed ttf-ms-fonts"))
-                            _ -> exitSuccess
-                        case post_install of
-                            "y" -> do
+                        else if next_dns == "y"
+                            then void (system ("sh -c '$(curl -sL https://nextdns.io/install)'"))
+                        else if ms_fonts == "y"  
+                            then void (system ("sudo pacman -S --needed ttf-ms-fonts"))
+                        else if post_install == "y"
+                            then do
                                 putStr "Do you want my wallpapers?: "
                                 wallpapers <- getLine
                                 case wallpapers of
-                                    "y" -> do
+                                    "y" -> do 
                                         void (system ("sudo pacman -S --needed git"))
                                         void (system ("git clone https://github.com/kylecartier/python-programs.git"))
                                         void (system ("cd python-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
                                         void (system ("gsettings set org.cinnamon.desktop.background picture-uri 'file://$HOME/Pictures/desktop-walls/warm-trees.jpg'"))
                                         void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
                                     _ -> exitSuccess
-                                    
-                
-                    
-
-
+                        else exitSuccess
+                        
                     -- Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
                     -- Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
 
