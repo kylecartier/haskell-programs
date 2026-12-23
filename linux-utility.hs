@@ -826,9 +826,97 @@ main = do
                                 putStrLn "2. dnf"
                                 putStrLn "3. pacman"
 
-                                
+                                putStr "\nChooe an option: "
+                                package_manaager <- getLine
 
+                                case package_manaager of
+                                    "1" -> do
+                                        putStr "Is snapd installed?: "
+                                        snapd_installed <- getLine
+
+                                        case snapd_installed of
+                                            "y" -> do
+                                                putStr "Do you want to update snaps?: "
+                                                update <- getLine
+                                                putStr "Do you want to list snaps?: "
+                                                list <- getLine
+                                                if update == "y" && update == "n"
+                                                    then void (system ("sudo snap refresh"))
+                                                    else if update == "n" && update == "y"
+                                                    then void (system ("snap list"))
+                                                    else exitSuccess
+                                        
+                                            "n" -> do
+                                                void (system ("sudo apt install snapd"))
+
+                                            _ -> exitSuccess
+
+                                    "2" -> do
+                                        putStr "Is snapd installed?: "
+                                        snapd_installed <- getLine
+
+                                        case snapd_installed of
+                                            "y" -> do
+                                                void (system ("snap list"))
+
+                                            "n" -> do
+                                                void (system ("sudo dnf install snapd"))
+
+                                            _ -> exitSuccess
+
+                                    "3" -> do
+                                        putStr "Is snapd installed?: "
+                                        snapd_installed <- getLine
+
+                                        case snapd_installed of
+                                            "y" -> do
+                                                void (system ("snap list"))
+
+                                            "n" -> do
+                                                void (system ("sudo pacman -S snapd"))
+
+                                            _ -> exitSuccess  
+
+                            "4" -> do
+                                putStr "Do you have yay installed?: "
+                                yay <- getLine
+                                case yay of
+                                    "y" -> do
+                                        putStr "Update aur packages?: "
+                                        update <- getLine
+                                        putStr "Install aur packages?: "
+                                        install <- getLine
+                                        putStr "What packages do you want to install?: "
+                                        packages <- getLine
+                                        if update == "y" && install == "n" && packages /= ""
+                                            then void (system ("sudo pacman -Syu"))
+                                            else if update == "n" && install == "y" && packages /= ""
+                                            then void (system ("yay -S " ++ packages)) 
+                                            else exitSuccess
+
+                                    "n" -> do 
+                                        putStr "Do you want to install yay?: "
+                                        yay <- getLine
+                                        case yay of 
+                                            "y" -> do 
+                                                void (system ("sudo pacman -S --needed git base-devel"))
+                                                void (system ("git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .. && echo'\nYay is now installed! && yay --version"))
+
+                                            "n" -> do
+                                                exitSuccess
+
+                                            _ -> exitSuccess                                             
+
+                                    _ -> exitSuccess
+                                
                             _ -> exitSuccess
+
+                    "11" -> do
+                        void (system ("pwd"))
+
+                    
+
+
 
                     _ -> exitSuccess
 
