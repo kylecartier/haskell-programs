@@ -1041,7 +1041,7 @@ main = do
                             
                     _ -> exitSuccess
 
--- Folders and Directories
+-- Files and Directories
 
             "2" -> do
                 putStrLn "\nFiles and Directories"
