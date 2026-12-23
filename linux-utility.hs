@@ -889,7 +889,7 @@ main = do
                                         putStr "What packages do you want to install?: "
                                         packages <- getLine
                                         if update == "y" && install == "n" && packages /= ""
-                                            then void (system ("sudo pacman -Syu"))
+                                            then void (system ("yay -Sua"))
                                             else if update == "n" && install == "y" && packages /= ""
                                             then void (system ("yay -S " ++ packages)) 
                                             else exitSuccess
