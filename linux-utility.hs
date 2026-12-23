@@ -1041,6 +1041,80 @@ main = do
                             
                     _ -> exitSuccess
 
+-- Folders and Directories
+
+            "2" -> do
+                putStrLn "\nFiles and Directories"
+                putStrLn "-------------------------------------"
+                putStrLn "1. add and delete files"
+                putStrLn "2. add and delete directories"
+                putStrLn "3. permissions"
+                putStrLn "4. read files"
+                putStrLn "5. search file"
+                putStrLn "6. stat of a file"
+                putStrLn "7. text editors"
+                putStrLn "8. tree"
+                putStrLn "9. wc"
+
+
+
+            
+-- Networking Tools
+
+            "3" -> do
+                putStrLn "\nNetworking Tools"
+                putStrLn "-------------------------------------"
+                putStrLn "1.  arp"
+                putStrLn "2.  dig"
+                putStrLn "3.  ifconfig"
+                putStrLn "4.  ip"
+                putStrLn "5.  netstat"
+                putStrLn "6.  nmap"
+                putStrLn "7.  nslookup"
+                putStrLn "8.  ping"
+                putStrLn "9.  tcpdump"
+                putStrLn "10. traceroute"
+                putStrLn "11. whois"
+
+
+
+-- Scripts
+            
+            "4" -> do
+                putStrLn "\nScripts"
+                putStrLn "-------------------------------------"
+                putStrLn "1. EndeavourOS post installation"
+                putStrLn "2. Linux Mint post installation"
+                putStrLn "3. Rocky Linux post installation"
+                putStrLn "4. Ubuntu post installation"
+
+
+
+
+-- Security Tools
+
+            "5" -> do
+                putStrLn "\nSecurity Tools"
+                putStrLn "-------------------------------------"
+                putStrLn "1. Defensive Tools"
+                putStrLn "2. Offensive Tools"
+
+
+
+-- Utilities
+
+            "6" -> do 
+                putStrLn "\nUtility Tools"
+                putStrLn "-------------------------------------"
+                putStrLn "1. bc"
+                putStrLn "2. calc"
+                putStrLn "3. ncal"
+                putStrLn "4. rofi"
+
+
+
+-- Man Page
+
             "0" -> do
                 let command_list :: [String]
                     command_list = ["sed", "visudo", "stat", "bc", "chsh", "nmcli", "NetworkManager", "plocate", "parted", "ps", "downgrade", "paccache", "grep", "rofi", "passwd", "usermod", "sudo", "su", "df", "free", "echo", "id", "hostnamectl", "htop", "apt", "dnf", "pacman", "localectl", "ls", "lsblk", "lscpu", "lshw", "lsmem", "lsmod", "lspci", "lsusb", "pwd", "shutdown", "systemctl", "timedatectl", "top", "touch", "rm", "rmdir", "chmod", "cat", "ufw", "gufw", "arp", "dig", "ifconfig", "ip", "netstat", "nmap", "nslookup", "ping", "tcpdump", "traceroute", "nano", "vi", "vim", "tree", "dmesg", "journalctl", "history", "blkid", "firewalld", "iptables", "ssh", "timeshift", "wc", "man", "flatpak", "snap", "ncal", "calc"]
