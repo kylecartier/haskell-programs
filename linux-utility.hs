@@ -35,12 +35,12 @@ main = do
         putStrLn "-                                                 -"
         putStrLn "---------------------------------------------------"
 
--- Prompts user to enter a category or exit
+        -- Prompts user to enter a category or exit
 
         putStr "\nChoose an option: "
         category <- getLine
 
--- Administration Tools
+        -- Administration Tools
 
         case category of
             "1" -> do
@@ -1041,7 +1041,7 @@ main = do
                             
                     _ -> exitSuccess
 
--- Files and Directories
+            -- Files and Directories
 
             "2" -> do
                 putStrLn "\nFiles and Directories"
@@ -1059,7 +1059,7 @@ main = do
 
 
             
--- Networking Tools
+            -- Networking Tools
 
             "3" -> do
                 putStrLn "\nNetworking Tools"
@@ -1078,7 +1078,7 @@ main = do
 
 
 
--- Scripts
+            -- Scripts
             
             "4" -> do
                 putStrLn "\nScripts"
@@ -1088,10 +1088,53 @@ main = do
                 putStrLn "3. Rocky Linux post installation"
                 putStrLn "4. Ubuntu post installation"
 
+                putStr "\nChoose an option: "
+                run_script <- getLine
+
+                case run_script of
+
+                    -- EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app, do so before running script and download all wallpapers)
+
+                    "1" -> do
+                        void (system ("sudo pacman -Syu && yay -Sua"))
+                        void (system ("yay -Yc"))
+
+                    
+
+
+                    -- Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
+                    -- Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
+
+                    "2" -> do
+                        void (system ("sudo apt update && sudo apt upgrade"))
+                        void (system ("sudo apt autoremove"))
+                        void (system ("sudo apt install --no-upgrade mint-meta-codecs"))
 
 
 
--- Security Tools
+
+                    -- Rocky Linux script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
+                    -- Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
+
+                    "3" -> do
+                        void (system ("sudo dnf update && sudo dnf autoremove"))                                   
+
+
+
+
+                    -- Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
+
+                    "4" -> do
+                        void (system ("sudo apt update && sudo apt autoremove"))
+                        void (system ("sudo apt autoremove"))
+                        void (system ("sudo apt install ubuntu-restricted-extras"))
+
+
+
+
+                    _ -> exitSuccess
+
+            -- Security Tools
 
             "5" -> do
                 putStrLn "\nSecurity Tools"
@@ -1101,7 +1144,7 @@ main = do
 
 
 
--- Utilities
+            -- Utilities
 
             "6" -> do 
                 putStrLn "\nUtility Tools"
@@ -1113,7 +1156,7 @@ main = do
 
 
 
--- Man Page
+            -- Man Page
 
             "0" -> do
                 let command_list :: [String]
