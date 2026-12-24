@@ -1122,7 +1122,7 @@ main = do
                                         void (system ("sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3"))
                                     _ -> exitSuccess
                         else if next_dns == "y"
-                            then void (system ("sh -c '$(curl -sL https://nextdns.io/install)'"))
+                            then void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
                         else if ms_fonts == "y"  
                             then void (system ("sudo pacman -S --needed ttf-ms-fonts"))
                         else if post_install == "y"
@@ -1133,9 +1133,9 @@ main = do
                                     "y" -> do 
                                         void (system ("sudo pacman -S --needed git"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
                                         void (system ("gsettings set org.cinnamon.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
-                                        void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
+                                        void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
                                         putStr "Do you have a nvidia card?: "
                                         nvidia <- getLine
                                         case nvidia of
@@ -1242,7 +1242,7 @@ main = do
                         else if clear_disk_space == "y"
                             then void (system ("sudo apt clean"))
                         else if next_dns == "y"
-                            then void (system ("sh -c '$(curl -sL https://nextdns.io/install)'"))
+                            then void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
                         else if ms_fonts == "y"
                             then void (system ("sudo apt install ttf-mscorefonts-installer"))
                         else if virtualbox == "y"
@@ -1259,9 +1259,9 @@ main = do
                                     "y" -> do
                                         void (system ("sudo apt install --no-upgrade git"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
                                         void (system ("gsettings set org.cinnamon.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
-                                        void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
+                                        void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
                                         void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
                                         void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
                                         void (system ("gsettings set org.cinnamon.desktop.interface gtk-theme \"Arc-Dark\""))
@@ -1325,10 +1325,56 @@ main = do
                     -- Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
 
                     "3" -> do
-                        void (system ("sudo dnf update && sudo dnf autoremove"))                                   
+                        void (system ("sudo dnf update && sudo dnf autoremove"))   
+                        putStr "Do you want to clear package cache?: "
+                        clear_cache <- getLine
+                        putStr "Do you want to install / configure / remove NextDNS?: "
+                        next_dns <- getLine
+                        putStr "Do you have LibreOffice downloaded?: "
+                        libreoffice <- getLine
+                        putStr "Do you have VirtualBox downloaded?: "
+                        virtualbox <- getLine
+                        putStr "Do you have VSCode downloaded?: "
+                        vscode <- getLine
+                        putStr "Do you have VeraCrypt downloaded?: "
+                        veracrypt <- getLine
+                        putStr "Do you want to run my post installation script?: "
+                        post_install <- getLine
+                        if clear_cache == "y"
+                            then void (system ("sudo dnf clean all"))
+                        else if next_dns == "y"
+                            then void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
+                        else if libreoffice == "y"
+                            then do 
+                                void (system ("ls LibreOffice*.tar.gz"))
+                                putStr "What version are you installing?: "
+                                version <- getLine
+                                if version /= ""
+                                    then void (system ("tar -xvf LibreOffice_" ++ version ++ "_Linux_x86-64_rpm.tar.gz && cd LibreOffice_" ++ version ++ "_Linux_x86-64_rpm/RPMS && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_" ++ version ++ "_Linux_x86-64_rpm/ && rm LibreOffice_" ++ version ++ "_Linux_x86-64_rpm.tar.gz"))
+                                else exitSuccess
+                        else if virtualbox == "y"
+                            then void (system ("sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers kyle"))
+                        else if vscode == "y"
+                            then void (system ("sudo dnf install ./vscode*.rpm"))
+                        else if veracrypt == "y"
+                            then void (system ("sudo dnf install ./veracrypt*.rpm"))
+                        else if post_install == "y"
+                            then do 
+                                putStr "Do you want my wallpapers?: "
+                                wallpapers <- getLine
+                                case wallpapers of
+                                    "y" -> do
+                                        void (system ("sudo dnf install git"))
+                                        void (system ("git clone https://github.com/kylecartier/python-programs.git"))
+                                        void (system ("cd python-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/Pictures/\"desktop-walls\"/README.md"))
+                                        void (system ("gsettings set org.gnome.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
+                                        void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
 
 
 
+                                    _ -> exitSuccess
+
+                        else exitSuccess
 
                     -- Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
 
@@ -1357,7 +1403,7 @@ main = do
                         else if clear_disk_space == "y"
                             then void (system ("sudo apt clean"))
                         else if next_dns == "y"
-                            then void (system ("sh -c '$(curl -sL https://nextdns.io/install)'"))
+                            then void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
                         else if ms_fonts == "y"
                             then void (system ("sudo apt install ttf-mscorefonts-installer"))
                         else if virtualbox == "y"
@@ -1374,9 +1420,9 @@ main = do
                                     "y" -> do
                                         void (system ("sudo apt install --no-upgrade git"))
                                         void (system ("git clone https://github.com/kylecartier/python-programs.git"))
-                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
                                         void (system ("gsettings set org.gnome.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
-                                        void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
+                                        void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
                                         void (system ("sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  "))
                                         void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
                                         void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
