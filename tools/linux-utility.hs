@@ -1174,7 +1174,7 @@ main = do
                                             _ -> exitSuccess
                                     "n" -> do 
                                         void (system ("sudo pacman -S --needed git"))
-                                        void (system ("cd .. && git clone https://github.com/kylecartier/haskell-programs.git"))
+                                        void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                         putStr "Do you have a nvidia card?: "
                                         nvidia <- getLine
                                         case nvidia of
