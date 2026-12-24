@@ -37,6 +37,9 @@ main = do
 
         -- Prompts user to enter a category or exit
 
+        let exit_string :: [String]
+            exit_string = ["Q", "q"]
+
         putStr "\nChoose an option: "
         category <- getLine
 
@@ -1511,6 +1514,13 @@ main = do
                     putStrLn (command ++ " not found in command list")
                     exitSuccess
 
-            _ -> exitSuccess
+            exit | exit `elem` exit_string -> do
+                putStrLn "You exited correctly!"
+                exitSuccess
+
+            exit | exit `notElem` exit_string -> do
+                putStrLn "You did not exit correctly!"
+                
+
 
 -- End of Code
