@@ -1134,7 +1134,7 @@ main = do
                                         void (system ("sudo pacman -S --needed git"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                         void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
-                                        void (system ("gsettings set org.cinnamon.desktop.background picture-uri 'file://$HOME/Pictures/desktop-walls/warm-trees.jpg'"))
+                                        void (system ("gsettings set org.cinnamon.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
                                         void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
                                         putStr "Do you have a nvidia card?: "
                                         nvidia <- getLine
