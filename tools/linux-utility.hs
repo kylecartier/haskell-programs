@@ -1128,7 +1128,7 @@ main = do
                             putStr "Do you want my wallpapers?: "
                             wallpapers <- getLine
                             case wallpapers of
-                                "y" -> do 
+                                answer | answer == "Y" || answer == "y" -> do 
                                     void (system ("sudo pacman -S --needed git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -1137,7 +1137,7 @@ main = do
                                     putStr "Do you have a nvidia card?: "
                                     nvidia <- getLine
                                     case nvidia of
-                                        "y" -> do
+                                        answer | answer == "Y" || answer == "y" -> do
                                             void (system ("sudo usermod -L root"))
                                             void (system ("sudo pacman -S --needed nvidia-inst"))
                                             void (system ("sudo nvidia-inst --32"))
@@ -1154,7 +1154,7 @@ main = do
                                             void (system ("sudo usermod -aG vboxusers kyle"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        "n" -> do
+                                        answer | answer == "N" || answer == "n" -> do
                                             void (system ("sudo usermod -L root"))
                                             void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
@@ -1170,13 +1170,13 @@ main = do
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
                                         _ -> exitSuccess
-                                "n" -> do 
+                                answer | answer == "N" || answer == "n" -> do 
                                     void (system ("sudo pacman -S --needed git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     putStr "Do you have a nvidia card?: "
                                     nvidia <- getLine
                                     case nvidia of
-                                        "y" -> do
+                                        answer | answer == "Y" || answer == "y" -> do
                                             void (system ("sudo usermod -L root"))
                                             void (system ("sudo pacman -S --needed nvidia-inst"))
                                             void (system ("sudo nvidia-inst --32"))
@@ -1193,7 +1193,7 @@ main = do
                                             void (system ("sudo usermod -aG vboxusers kyle"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        "n" -> do
+                                        answer | answer == "N" || answer == "n" -> do
                                             void (system ("sudo usermod -L root"))
                                             void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
@@ -1252,7 +1252,7 @@ main = do
                             putStr "Do you want my wallpapers?: "
                             wallpapers <- getLine
                             case wallpapers of 
-                                "y" -> do
+                                answer | answer == "Y" || answer == "y" -> do
                                     void (system ("sudo apt install --no-upgrade git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -1285,7 +1285,7 @@ main = do
                                     void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
                                     void (system ("sudo updatedb"))
                                     void (system ("sudo shutdown -r 1"))
-                                "n" -> do 
+                                answer | answer == "N" || answer == "n" -> do 
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
@@ -1356,7 +1356,7 @@ main = do
                             putStr "Do you want my wallpapers?: "
                             wallpapers <- getLine
                             case wallpapers of
-                                "y" -> do
+                                answer | answer == "Y" || answer == "y" -> do
                                     void (system ("sudo dnf install git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     void (system ("cd python-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -1407,7 +1407,7 @@ main = do
                             putStr "Do you want my wallpapers?: "
                             wallpapers <- getLine
                             case wallpapers of 
-                                "y" -> do
+                                answer | answer == "Y" || answer == "y" -> do
                                     void (system ("sudo apt install --no-upgrade git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -1439,7 +1439,7 @@ main = do
                                     void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
                                     void (system ("sudo updatedb"))
                                     void (system ("sudo shutdown -r 1"))
-                                "n" -> do
+                                answer | answer == "N" || answer == "n" -> do
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     void (system ("sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  "))
                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
