@@ -1353,19 +1353,19 @@ main = do
                         when (veracrypt == "y") $
                             void (system ("sudo dnf install ./veracrypt*.rpm"))
                         when (post_install == "y") $ do
-                                putStr "Do you want my wallpapers?: "
-                                wallpapers <- getLine
-                                case wallpapers of
-                                    "y" -> do
-                                        void (system ("sudo dnf install git"))
-                                        void (system ("git clone https://github.com/kylecartier/python-programs.git"))
-                                        void (system ("cd python-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/Pictures/\"desktop-walls\"/README.md"))
-                                        void (system ("gsettings set org.gnome.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
-                                        void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
+                            putStr "Do you want my wallpapers?: "
+                            wallpapers <- getLine
+                            case wallpapers of
+                                "y" -> do
+                                    void (system ("sudo dnf install git"))
+                                    void (system ("git clone https://github.com/kylecartier/python-programs.git"))
+                                    void (system ("cd python-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/Pictures/\"desktop-walls\"/README.md"))
+                                    void (system ("gsettings set org.gnome.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
+                                    void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
 
 
 
-                                    _ -> exitSuccess
+                                _ -> exitSuccess
 
                         
 
