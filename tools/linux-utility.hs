@@ -1132,7 +1132,7 @@ main = do
                                 case wallpapers of
                                     "y" -> do 
                                         void (system ("sudo pacman -S --needed git"))
-                                        void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                        void (system ("cd .. && git clone https://github.com/kylecartier/haskell-programs.git"))
                                         void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
                                         void (system ("gsettings set org.cinnamon.desktop.background picture-uri 'file://$HOME/Pictures/desktop-walls/warm-trees.jpg'"))
                                         void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
@@ -1144,7 +1144,7 @@ main = do
                                                 void (system ("sudo pacman -S --needed nvidia-inst"))
                                                 void (system ("sudo nvidia-inst --32"))
                                                 void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
-                                                void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                                void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md && cd linux-utility"))
                                                 void (system ("gsettings set org.cinnamon.desktop.interface icon-theme 'Tela-circle-nord-dark'"))
                                                 void (system ("gsettings set org.cinnamon.theme name 'Faded-Dream'"))
                                                 void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
@@ -1159,7 +1159,7 @@ main = do
                                             "n" -> do
                                                 void (system ("sudo usermod -L root"))
                                                 void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
-                                                void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                                void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md && cd linux-utility"))
                                                 void (system ("gsettings set org.cinnamon.desktop.interface icon-theme 'Tela-circle-nord-dark'"))
                                                 void (system ("gsettings set org.cinnamon.theme name 'Faded-Dream'"))
                                                 void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
@@ -1174,7 +1174,7 @@ main = do
                                             _ -> exitSuccess
                                     "n" -> do 
                                         void (system ("sudo pacman -S --needed git"))
-                                        void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                        void (system ("cd .. && git clone https://github.com/kylecartier/haskell-programs.git"))
                                         putStr "Do you have a nvidia card?: "
                                         nvidia <- getLine
                                         case nvidia of
@@ -1183,7 +1183,7 @@ main = do
                                                 void (system ("sudo pacman -S --needed nvidia-inst"))
                                                 void (system ("sudo nvidia-inst --32"))
                                                 void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
-                                                void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                                void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md && cd linux-utility"))
                                                 void (system ("gsettings set org.cinnamon.desktop.interface icon-theme 'Tela-circle-nord-dark'"))
                                                 void (system ("gsettings set org.cinnamon.theme name 'Faded-Dream'"))
                                                 void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
@@ -1198,7 +1198,7 @@ main = do
                                             "n" -> do
                                                 void (system ("sudo usermod -L root"))
                                                 void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
-                                                void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                                void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md && cd linux-utility"))
                                                 void (system ("gsettings set org.cinnamon.desktop.interface icon-theme 'Tela-circle-nord-dark'"))
                                                 void (system ("gsettings set org.cinnamon.theme name 'Faded-Dream'"))
                                                 void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
