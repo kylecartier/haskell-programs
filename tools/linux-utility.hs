@@ -1319,17 +1319,7 @@ main = do
                                         void (system ("sudo updatedb"))
                                         void (system ("sudo shutdown -r 1"))
                                     _ -> exitSuccess
-                        
-
-
-
-
-
                         else exitSuccess
-
-
-
-
 
                     -- Rocky Linux script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
                     -- Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
@@ -1346,6 +1336,104 @@ main = do
                         void (system ("sudo apt update && sudo apt autoremove"))
                         void (system ("sudo apt autoremove"))
                         void (system ("sudo apt install ubuntu-restricted-extras"))
+                        putStr "Do you want to clear package cache?: "
+                        clear_cache <- getLine
+                        putStr "Do you need to clean up disk space?: "
+                        clear_disk_space <- getLine
+                        putStr "Do you want to install / configure / remove NextDNS?: "
+                        next_dns <- getLine
+                        putStr "Do you want to install Microsoft fonts?: "
+                        ms_fonts <- getLine
+                        putStr "Do you have VirtualBox downloaded?: "
+                        virtualbox <- getLine
+                        putStr "Do you have VSCode downloaded?: "
+                        vscode <- getLine
+                        putStr "Do you have VeraCrypt downloaded?: "
+                        veracrypt <- getLine
+                        putStr "Do you want to run my post installation script?: "
+                        post_install <- getLine
+                        if clear_cache == "y"
+                            then void (system ("sudo apt autoclean"))
+                        else if clear_disk_space == "y"
+                            then void (system ("sudo apt clean"))
+                        else if next_dns == "y"
+                            then void (system ("sh -c '$(curl -sL https://nextdns.io/install)'"))
+                        else if ms_fonts == "y"
+                            then void (system ("sudo apt install ttf-mscorefonts-installer"))
+                        else if virtualbox == "y"
+                            then void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle"))
+                        else if vscode == "y"
+                            then void (system ("sudo apt install ./vscode*.deb"))
+                        else if veracrypt == "y"
+                            then void (system ("sudo apt install ./veracrypt*.deb"))
+                        else if post_install == "y"
+                            then do 
+                                putStr "Do you want my wallpapers?: "
+                                wallpapers <- getLine
+                                case wallpapers of 
+                                    "y" -> do
+                                        void (system ("sudo apt install --no-upgrade git"))
+                                        void (system ("git clone https://github.com/kylecartier/python-programs.git"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
+                                        void (system ("gsettings set org.gnome.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
+                                        void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
+                                        void (system ("sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  "))
+                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                        void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                        void (system ("flatpak install zoom discord chrome"))
+                                        void (system ("curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg"))
+                                        void (system ("echo \"deb https://repository.spotify.com stable non-free\" | sudo tee /etc/apt/sources.list.d/spotify.list"))
+                                        void (system ("sudo apt-get update && sudo apt-get install spotify-client"))
+                                        void (system ("curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg"))
+                                        void (system ("cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null"))
+                                        void (system ("curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources"))
+                                        void (system ("cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null"))
+                                        void (system ("sudo apt update && sudo apt install signal-desktop"))
+                                        void (system ("sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/"))
+                                        void (system ("rm ~/Downloads/signal-desktop-keyring.gpg"))
+                                        void (system ("rm ~/Downloads/signal-desktop.sources"))
+                                        void (system ("git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git"))
+                                        void (system ("cd Tela-circle-icon-theme && ./install.sh -a"))
+                                        void (system ("rm -rf Tela-circle-icon-theme/"))
+                                        void (system ("gsettings set org.gnome.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                        void (system ("git clone https://github.com/geany/geany-themes.git"))
+                                        void (system ("cd geany-themes && ./install.sh"))
+                                        void (system ("rm -rf geany-themes/"))
+                                        void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                        void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                        void (system ("sudo updatedb"))
+                                        void (system ("sudo shutdown -r 1"))
+                                    "n" -> do
+                                        void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                        void (system ("sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  "))
+                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                        void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                        void (system ("flatpak install zoom discord chrome"))
+                                        void (system ("curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg"))
+                                        void (system ("echo \"deb https://repository.spotify.com stable non-free\" | sudo tee /etc/apt/sources.list.d/spotify.list"))
+                                        void (system ("sudo apt-get update && sudo apt-get install spotify-client"))
+                                        void (system ("curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg"))
+                                        void (system ("cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null"))
+                                        void (system ("curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources"))
+                                        void (system ("cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null"))
+                                        void (system ("sudo apt update && sudo apt install signal-desktop"))
+                                        void (system ("sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/"))
+                                        void (system ("rm ~/Downloads/signal-desktop-keyring.gpg"))
+                                        void (system ("rm ~/Downloads/signal-desktop.sources"))
+                                        void (system ("git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git"))
+                                        void (system ("cd Tela-circle-icon-theme && ./install.sh -a"))
+                                        void (system ("rm -rf Tela-circle-icon-theme/"))
+                                        void (system ("gsettings set org.gnome.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                        void (system ("git clone https://github.com/geany/geany-themes.git"))
+                                        void (system ("cd geany-themes && ./install.sh"))
+                                        void (system ("rm -rf geany-themes/"))
+                                        void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                        void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                        void (system ("sudo updatedb"))
+                                        void (system ("sudo shutdown -r 1"))
+                                    _ -> exitSuccess
+                        else exitSuccess
+
 
 
 
