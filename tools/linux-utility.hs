@@ -1221,6 +1221,55 @@ main = do
                         void (system ("sudo apt update && sudo apt upgrade"))
                         void (system ("sudo apt autoremove"))
                         void (system ("sudo apt install --no-upgrade mint-meta-codecs"))
+                        putStr "Do you want to clear package cache?: "
+                        clear_cache <- getLine
+                        putStr "Do you need to clean up disk space?: "
+                        clear_disk_space <- getLine
+                        putStr "Do you want to install / configure / remove NextDNS?: "
+                        next_dns <- getLine
+                        putStr "Do you want to install Microsoft fonts?: "
+                        ms_fonts <- getLine
+                        putStr "Do you have VirtualBox downloaded?: "
+                        virtualbox <- getLine
+                        putStr "Do you have VSCode downloaded?: "
+                        vscode <- getLine
+                        putStr "Do you have VeraCrypt downloaded?: "
+                        veracrypt <- getLine
+                        putStr "Do you want to run my post installation script?: "
+                        post_install <- getLine
+                        if clear_cache == "y"
+                            then void (system ("sudo apt autoclean"))
+                        else if clear_disk_space == "y"
+                            then void (system ("sudo apt clean"))
+                        else if next_dns == "y"
+                            then void (system ("sh -c '$(curl -sL https://nextdns.io/install)'"))
+                        else if ms_fonts == "y"
+                            then void (system ("sudo apt install ttf-mscorefonts-installer"))
+                        else if virtualbox == "y"
+                            then void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle"))
+                        else if vscode == "y"
+                            then void (system ("sudo apt install ./vscode*.deb"))
+                        else if veracrypt == "y"
+                            then void (system ("sudo apt install ./veracrypt*.deb"))
+                        else if post_install == "y"
+                            then do 
+                                putStr "Do you want my wallpapers?: "
+                                wallpapers <- getLine
+                                case wallpapers of 
+                                    "y" -> do
+                                        void (system ("sudo apt install --no-upgrade git"))
+
+                                    
+
+                                    _ -> exitSuccess
+                        
+
+
+
+
+
+                        else exitSuccess
+
 
 
 
