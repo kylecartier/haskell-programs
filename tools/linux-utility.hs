@@ -1107,7 +1107,7 @@ main = do
                         ms_fonts <- getLine
                         putStr "Do you want to run my post installation script?: "
                         post_install <- getLine
-                        when (clear_cache == "y") $ do
+                        when (clear_cache == "Y" || clear_cache == "y") $ do
                             putStrLn "\nPackage Cache"
                             putStrLn "-------------------------------------"
                             putStrLn "1. aur cache"
@@ -1120,11 +1120,11 @@ main = do
                                 "2" -> do
                                     void (system ("sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3"))
                                 _ -> exitSuccess
-                        when (next_dns == "y") $
+                        when (next_dns == "Y" || next_dns == "y") $
                             void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
-                        when (ms_fonts == "y") $  
+                        when (ms_fonts == "Y" || ms_fonts == "y") $  
                             void (system ("sudo pacman -S --needed ttf-ms-fonts"))
-                        when (post_install == "y") $ do 
+                        when (post_install == "Y" || post_install == "y") $ do 
                             putStr "Do you want my wallpapers?: "
                             wallpapers <- getLine
                             case wallpapers of
@@ -1234,21 +1234,21 @@ main = do
                         veracrypt <- getLine
                         putStr "Do you want to run my post installation script?: "
                         post_install <- getLine
-                        when (clear_cache == "y") $
+                        when (clear_cache == "Y" || clear_cache == "y") $
                             void (system ("sudo apt autoclean"))
-                        when (clear_disk_space == "y") $
+                        when (clear_disk_space == "Y" || clear_disk_space == "y") $
                             void (system ("sudo apt clean"))
-                        when (next_dns == "y") $
+                        when (next_dns == "Y" || next_dns == "y") $
                             void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
-                        when (ms_fonts == "y") $
+                        when (ms_fonts == "Y" || ms_fonts == "y") $
                             void (system ("sudo apt install ttf-mscorefonts-installer"))
-                        when (virtualbox == "y") $
+                        when (virtualbox == "Y" || virtualbox == "y") $
                             void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle"))
-                        when (vscode == "y") $
+                        when (vscode == "Y" || vscode == "y") $
                             void (system ("sudo apt install ./vscode*.deb"))
-                        when (veracrypt == "y") $
+                        when (veracrypt == "Y" || veracrypt == "y") $
                             void (system ("sudo apt install ./veracrypt*.deb"))
-                        when (post_install == "y") $ do
+                        when (post_install == "Y" || post_install == "y") $ do
                             putStr "Do you want my wallpapers?: "
                             wallpapers <- getLine
                             case wallpapers of 
@@ -1335,24 +1335,24 @@ main = do
                         veracrypt <- getLine
                         putStr "Do you want to run my post installation script?: "
                         post_install <- getLine
-                        when (clear_cache == "y") $
+                        when (clear_cache == "Y" || clear_cache == "y") $
                             void (system ("sudo dnf clean all"))
-                        when (next_dns == "y") $
+                        when (next_dns == "Y" || next_dns == "y") $
                             void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
-                        when (libreoffice == "y") $ do
+                        when (libreoffice == "Y" || libreoffice == "y") $ do
                                 void (system ("ls LibreOffice*.tar.gz"))
                                 putStr "What version are you installing?: "
                                 version <- getLine
                                 if version /= ""
                                     then void (system ("tar -xvf LibreOffice_" ++ version ++ "_Linux_x86-64_rpm.tar.gz && cd LibreOffice_" ++ version ++ "_Linux_x86-64_rpm/RPMS && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_" ++ version ++ "_Linux_x86-64_rpm/ && rm LibreOffice_" ++ version ++ "_Linux_x86-64_rpm.tar.gz"))
                                 else exitSuccess
-                        when (virtualbox == "y") $
+                        when (virtualbox == "Y" || virtualbox == "y") $
                             void (system ("sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers kyle"))
-                        when (vscode == "y") $
+                        when (vscode == "Y" || vscode == "y") $
                             void (system ("sudo dnf install ./vscode*.rpm"))
-                        when (veracrypt == "y") $
+                        when (veracrypt == "Y" || veracrypt == "y") $
                             void (system ("sudo dnf install ./veracrypt*.rpm"))
-                        when (post_install == "y") $ do
+                        when (post_install == "Y" || post_install == "y") $ do
                             putStr "Do you want my wallpapers?: "
                             wallpapers <- getLine
                             case wallpapers of
@@ -1389,21 +1389,21 @@ main = do
                         veracrypt <- getLine
                         putStr "Do you want to run my post installation script?: "
                         post_install <- getLine
-                        when (clear_cache == "y") $
+                        when (clear_cache == "Y" || clear_cache == "y") $
                             void (system ("sudo apt autoclean"))
-                        when (clear_disk_space == "y") $
+                        when (clear_disk_space == "Y" || clear_disk_space == "y") $
                             void (system ("sudo apt clean"))
-                        when (next_dns == "y") $
+                        when (next_dns == "Y" || next_dns == "y") $
                             void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
-                        when (ms_fonts == "y") $
+                        when (ms_fonts == "Y" || ms_fonts == "y") $
                             void (system ("sudo apt install ttf-mscorefonts-installer"))
-                        when (virtualbox == "y") $
+                        when (virtualbox == "Y" || virtualbox == "y") $
                             void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle"))
-                        when (vscode == "y") $
+                        when (vscode == "Y" || vscode == "y") $
                             void (system ("sudo apt install ./vscode*.deb"))
-                        when (veracrypt == "y") $
+                        when (veracrypt == "Y" || veracrypt == "y") $
                             void (system ("sudo apt install ./veracrypt*.deb"))
-                        when (post_install == "y") $ do
+                        when (post_install == "Y" || post_install == "y") $ do
                             putStr "Do you want my wallpapers?: "
                             wallpapers <- getLine
                             case wallpapers of 
