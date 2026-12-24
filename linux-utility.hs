@@ -1136,9 +1136,84 @@ main = do
                                         void (system ("cd python-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
                                         void (system ("gsettings set org.cinnamon.desktop.background picture-uri 'file://$HOME/Pictures/desktop-walls/warm-trees.jpg'"))
                                         void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
+                                        putStr "Do you have a nvidia card?: "
+                                        nvidia <- getLine
+                                        case nvidia of
+                                            "y" -> do
+                                                void (system ("sudo usermod -L root"))
+                                                void (system ("sudo pacman -S --needed nvidia-inst"))
+                                                void (system ("sudo nvidia-inst --32"))
+                                                void (system ("sudo pacman -S --needed xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
+                                                void (system ("cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                                void (system ("gsettings set org.cinnamon.desktop.interface icon-theme 'Tela-circle-nord-dark'"))
+                                                void (system ("gsettings set org.cinnamon.theme name 'Faded-Dream'"))
+                                                void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
+                                                void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                                void (system ("flatpak install chrome zoom"))
+                                                void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                                void (system ("sudo systemctl enable --now bluetooth"))
+                                                void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                                void (system ("sudo usermod -aG vboxusers kyle"))
+                                                void (system ("sudo updatedb"))
+                                                void (system ("sudo shutdown -r 1"))
+                                            "n" -> do
+                                                void (system ("sudo usermod -L root"))
+                                                void (system ("sudo pacman -S --needed xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
+                                                void (system ("cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                                void (system ("gsettings set org.cinnamon.desktop.interface icon-theme 'Tela-circle-nord-dark'"))
+                                                void (system ("gsettings set org.cinnamon.theme name 'Faded-Dream'"))
+                                                void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
+                                                void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                                void (system ("flatpak install chrome zoom"))
+                                                void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                                void (system ("sudo systemctl enable --now bluetooth"))
+                                                void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                                void (system ("sudo usermod -aG vboxusers kyle"))
+                                                void (system ("sudo updatedb"))
+                                                void (system ("sudo shutdown -r 1"))
+                                            _ -> exitSuccess
+                                    "n" -> do 
+                                        void (system ("sudo pacman -S --needed git"))
+                                        void (system ("git clone https://github.com/kylecartier/python-programs.git"))
+                                        putStr "Do you have a nvidia card?: "
+                                        nvidia <- getLine
+                                        case nvidia of
+                                            "y" -> do
+                                                void (system ("sudo usermod -L root"))
+                                                void (system ("sudo pacman -S --needed nvidia-inst"))
+                                                void (system ("sudo nvidia-inst --32"))
+                                                void (system ("sudo pacman -S --needed xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
+                                                void (system ("cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                                void (system ("gsettings set org.cinnamon.desktop.interface icon-theme 'Tela-circle-nord-dark'"))
+                                                void (system ("gsettings set org.cinnamon.theme name 'Faded-Dream'"))
+                                                void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
+                                                void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                                void (system ("flatpak install chrome zoom"))
+                                                void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                                void (system ("sudo systemctl enable --now bluetooth"))
+                                                void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                                void (system ("sudo usermod -aG vboxusers kyle"))
+                                                void (system ("sudo updatedb"))
+                                                void (system ("sudo shutdown -r 1"))
+                                            "n" -> do
+                                                void (system ("sudo usermod -L root"))
+                                                void (system ("sudo pacman -S --needed xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
+                                                void (system ("cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                                void (system ("gsettings set org.cinnamon.desktop.interface icon-theme 'Tela-circle-nord-dark'"))
+                                                void (system ("gsettings set org.cinnamon.theme name 'Faded-Dream'"))
+                                                void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
+                                                void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                                void (system ("flatpak install chrome zoom"))
+                                                void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                                void (system ("sudo systemctl enable --now bluetooth"))
+                                                void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                                void (system ("sudo usermod -aG vboxusers kyle"))
+                                                void (system ("sudo updatedb"))
+                                                void (system ("sudo shutdown -r 1"))
+                                            _ -> exitSuccess
                                     _ -> exitSuccess
                         else exitSuccess
-                        
+
                     -- Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
                     -- Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
 
