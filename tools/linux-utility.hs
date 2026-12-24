@@ -1258,7 +1258,37 @@ main = do
                                 case wallpapers of 
                                     "y" -> do
                                         void (system ("sudo apt install --no-upgrade git"))
-
+                                        void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers 'desktop-walls' && mv 'desktop-walls' ~/Pictures/ && cd ../../.. && rm ~/Pictures/'desktop-walls'/README.md"))
+                                        void (system ("gsettings set org.cinnamon.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
+                                        void (system ("sudo cp -r ~/Pictures/'desktop-walls'/ /usr/share/backgrounds/"))
+                                        void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
+                                        void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                        void (system ("gsettings set org.cinnamon.desktop.interface gtk-theme \"Arc-Dark\""))
+                                        void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
+                                        void (system ("flatpak install zoom discord chrome"))
+                                        void (system ("curl -sS https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/spotify.gpg"))
+                                        void (system ("echo \"deb https://repository.spotify.com stable non-free\" | sudo tee /etc/apt/sources.list.d/spotify.list"))
+                                        void (system ("sudo apt-get update && sudo apt-get install spotify-client"))
+                                        void (system ("curl https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg"))
+                                        void (system ("cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null"))
+                                        void (system ("curl -o signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources"))
+                                        void (system ("cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null"))
+                                        void (system ("sudo apt update && sudo apt install signal-desktop"))
+                                        void (system ("sudo cp ~/Downloads/signal-desktop-keyring.gpg /usr/share/keyrings/"))
+                                        void (system ("rm ~/Downloads/signal-desktop-keyring.gpg"))
+                                        void (system ("rm ~/Downloads/signal-desktop.sources"))
+                                        void (system ("git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git"))
+                                        void (system ("cd Tela-circle-icon-theme && ./install.sh -a"))
+                                        void (system ("rm -rf Tela-circle-icon-theme/"))
+                                        void (system ("gsettings set org.cinnamon.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                        void (system ("git clone https://github.com/geany/geany-themes.git"))
+                                        void (system ("cd geany-themes && ./install.sh"))
+                                        void (system ("rm -rf geany-themes/"))
+                                        void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                        void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                        void (system ("sudo updatedb"))
+                                        void (system ("sudo shutdown -r 1"))
                                     
 
                                     _ -> exitSuccess
