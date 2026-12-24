@@ -1367,8 +1367,6 @@ main = do
 
                                 _ -> exitSuccess
 
-                        
-
                     -- Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
 
                     "4" -> do
