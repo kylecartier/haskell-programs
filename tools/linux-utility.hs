@@ -1362,7 +1362,7 @@ main = do
                                 wallpapers | wallpapers == "Y" || wallpapers == "y" -> do
                                     void (system ("sudo dnf install git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                    void (system ("cd python-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/Pictures/\"desktop-walls\"/README.md"))
+                                    void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/Pictures/\"desktop-walls\"/README.md"))
                                     void (system ("gsettings set org.gnome.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
                                     void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
                                     putStr "Do you have a nvidia card?: "
@@ -1378,7 +1378,7 @@ main = do
                                             void (system ("sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks"))
                                             -- void (system ("git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme"))
                                             -- void (system ("./autogen.sh --prefix=/usr && sudo make install && cd .."))
-                                            -- void (system ("cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                            -- void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
                                             -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/"))"
                                             void (system ("sudo dnf install flatpak"))
                                             void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
@@ -1401,7 +1401,7 @@ main = do
                                             void (system ("sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks"))
                                             -- void (system ("git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme"))
                                             -- void (system ("./autogen.sh --prefix=/usr && sudo make install && cd .."))
-                                            -- void (system ("cd python-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                            -- void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
                                             -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/"))
                                             void (system ("sudo dnf install flatpak"))
                                             void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
@@ -1418,8 +1418,62 @@ main = do
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
                                         _ -> exitSuccess
-
-
+                                wallpapers | wallpapers == "N" || wallpapers == "n" -> do
+                                    void (system ("sudo dnf install git"))
+                                    -- void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                    putStr "Do you have a nvidia card?: "
+                                    nvidia <- getLine
+                                    case nvidia of 
+                                        nvidia | nvidia == "Y" || nvidia == "y" -> do
+                                            void (system ("sudo dnf install kernel-devel-matched kernel-headers"))
+                                            void (system ("sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release"))
+                                            void (system ("sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo"))
+                                            void (system ("sudo dnf module enable nvidia-driver:open-dkms"))
+                                            void (system ("sudo dnf install nvidia-open"))
+                                            void (system ("sudo dnf groupinstall \"Development Tools\" && sudo dnf install gtk3-devel"))
+                                            void (system ("sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks"))
+                                            -- void (system ("git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme"))
+                                            -- void (system ("./autogen.sh --prefix=/usr && sudo make install && cd .."))
+                                            -- void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/"))"
+                                            void (system ("sudo dnf install flatpak"))
+                                            void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                            void (system ("flatpak install zoom discord chrome spotify signal "))
+                                            void (system ("git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git"))
+                                            void (system ("cd Tela-circle-icon-theme && ./install.sh -a"))
+                                            void (system ("rm -rf Tela-circle-icon-theme/"))
+                                            void (system ("gsettings set org.gnome.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                            void (system ("git clone https://github.com/geany/geany-themes.git"))
+                                            void (system ("cd geany-themes && ./install.sh"))
+                                            void (system ("rm -rf geany-themes/"))
+                                            void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                            void (system ("sudo dnf install timeshift geany vlc ghc gparted"))
+                                            void (system ("sudo updatedb"))
+                                            void (system ("sudo shutdown -r 1"))
+                                        nvidia | nvidia == "N" || nvidia == "n" -> do
+                                            void (system ("sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release"))
+                                            void (system ("sudo dnf install intel-media-driver libva-utils"))
+                                            void (system ("sudo dnf groupinstall \"Development Tools\" && sudo dnf install gtk3-devel"))
+                                            void (system ("sudo dnf install ssh cmake gdb tree net-tools lshw htop vim calc traceroute tcpdump nmap gnome-tweaks"))
+                                            -- void (system ("git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme"))
+                                            -- void (system ("./autogen.sh --prefix=/usr && sudo make install && cd .."))
+                                            -- void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/"))
+                                            void (system ("sudo dnf install flatpak"))
+                                            void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                            void (system ("flatpak install zoom discord chrome spotify signal "))
+                                            void (system ("git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git"))
+                                            void (system ("cd Tela-circle-icon-theme && ./install.sh -a"))
+                                            void (system ("rm -rf Tela-circle-icon-theme/"))
+                                            void (system ("gsettings set org.gnome.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                            void (system ("git clone https://github.com/geany/geany-themes.git"))
+                                            void (system ("cd geany-themes && ./install.sh"))
+                                            void (system ("rm -rf geany-themes/"))
+                                            void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                            void (system ("sudo dnf install timeshift geany vlc ghc gparted "))
+                                            void (system ("sudo updatedb"))
+                                            void (system ("sudo shutdown -r 1"))
+                                        _ -> exitSuccess
                                 _ -> exitSuccess
 
                     -- Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
