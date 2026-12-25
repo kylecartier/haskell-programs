@@ -38,7 +38,7 @@ main = do
         -- Prompts user to enter a category or exit
 
         let exit_string :: [String]
-            exit_string = ["Q", "q"]
+            exit_string = ["Q", "q", "", "\n", " "]
 
         putStr "\nChoose an option: "
         category <- getLine
@@ -1365,7 +1365,7 @@ main = do
                                     void (system ("cd python-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/python-programs/ && rm ~/Pictures/\"desktop-walls\"/README.md"))
                                     void (system ("gsettings set org.gnome.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
                                     void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
-
+                                    
 
 
                                 _ -> exitSuccess
@@ -1514,13 +1514,13 @@ main = do
                     putStrLn (command ++ " not found in command list")
                     exitSuccess
 
+            -- Exit guards
+
             exit | exit `elem` exit_string -> do
                 putStrLn "You exited correctly!"
                 exitSuccess
 
             exit | exit `notElem` exit_string -> do
-                putStrLn "You did not exit correctly!"
-                
-
+                exitSuccess
 
 -- End of Code
