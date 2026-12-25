@@ -1593,7 +1593,65 @@ main = do
                 putStrLn "1. Defensive Tools"
                 putStrLn "2. Offensive Tools"
 
+                putStr "\nChoose an option: "
+                tools <- getLine
 
+                case tools of 
+                    "1" -> do
+                        putStrLn "\nDefensive Tools"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. firewalls"  
+
+                        putStr "\nChoose an option: "
+                        defensive_tool <- getLine
+
+                        case defensive_tool of
+                            "1" -> do 
+                                putStrLn "\nfirewalls"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. firewalld"
+                                putStrLn "2.   "
+                                putStrLn "3. ufw (gufw too!)"
+                                
+                                putStr "\nChoose an option: "
+                                firewall_option <- getLine
+
+                                case firewall_option of
+                                    "1" -> do
+                                        putStrLn "\nCommands"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. install firewalld"
+                                        putStrLn "2. run firewalld"
+                                        putStrLn "3. uninstall firewalld"
+
+                                        putStrLn "\nChoose an option: "
+                                        firewalld_option <- getLine
+
+                                        case firewalld_option of
+                                            "1" -> do 
+                                                putStrLn "\nPackage Managers"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. apt"
+                                                putStrLn "2. dnf"
+                                                putStrLn "3. pacman"
+
+
+
+                                            _ -> exitSuccess
+
+
+                                    --"2" -> do
+
+
+                                    _ -> exitSuccess          
+
+
+                            
+                            _ -> exitSuccess
+
+                    
+
+                    _ -> exitSuccess 
 
             -- Utilities
 
@@ -1611,7 +1669,7 @@ main = do
 
             "0" -> do
                 let command_list :: [String]
-                    command_list = ["sed", "visudo", "stat", "bc", "chsh", "nmcli", "NetworkManager", "plocate", "parted", "ps", "downgrade", "paccache", "grep", "rofi", "passwd", "usermod", "sudo", "su", "df", "free", "echo", "id", "hostnamectl", "htop", "apt", "dnf", "pacman", "localectl", "ls", "lsblk", "lscpu", "lshw", "lsmem", "lsmod", "lspci", "lsusb", "pwd", "shutdown", "systemctl", "timedatectl", "top", "touch", "rm", "rmdir", "chmod", "cat", "ufw", "gufw", "arp", "dig", "ifconfig", "ip", "netstat", "nmap", "nslookup", "ping", "tcpdump", "traceroute", "nano", "vi", "vim", "tree", "dmesg", "journalctl", "history", "blkid", "firewalld", "iptables", "ssh", "timeshift", "wc", "man", "flatpak", "snap", "ncal", "calc"]
+                    command_list = "sed" : "visudo" : "stat" : "bc" : "chsh" : "nmcli" : "NetworkManager" : "plocate" : "parted" : "ps" : "downgrade" : "paccache" : "grep" : "rofi" : "passwd" : "usermod" : "sudo" : "su" : "df" : "free" : "echo" : "id" : "hostnamectl" : "htop" : "apt" : "dnf" : "pacman" : "localectl" : "ls" : "lsblk" : "lscpu" : "lshw" : "lsmem" : "lsmod" : "lspci" : "lsusb" : "pwd" : "shutdown" : "systemctl" : "timedatectl" : "top" : "touch" : "rm" : "rmdir" : "chmod" : "cat" : "ufw" : "gufw" : "arp" : "dig" : "ifconfig" : "ip" : "netstat" : "nmap" : "nslookup" : "ping" : "tcpdump" : "traceroute" : "nano" : "vi" : "vim" : "tree" : "dmesg" : "journalctl" : "history" : "blkid" : "firewalld" : "iptables" : "ssh" : "timeshift" : "wc" : "man" : "flatpak" : "snap" : "ncal" : "calc" : []
                 putStr "Enter command: "
                 command <- getLine
                 if command `elem` command_list
