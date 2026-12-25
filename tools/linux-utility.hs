@@ -38,7 +38,7 @@ main = do
         -- Prompts user to enter a category or exit
 
         let exit_string :: [String]
-            exit_string = ["Q", "q", "", "\n", " "]
+            exit_string = []
 
         putStr "\nChoose an option: "
         category <- getLine
@@ -1515,10 +1515,6 @@ main = do
                     exitSuccess
 
             -- Exit guards
-
-            exit | exit `elem` exit_string -> do
-                putStrLn "You exited correctly!"
-                exitSuccess
 
             exit | exit `notElem` exit_string -> do
                 exitSuccess
