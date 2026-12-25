@@ -1514,7 +1514,7 @@ main = do
                     putStrLn (command ++ " not found in command list")
                     exitSuccess
 
-            -- Exit guards
+            -- Exit guard
 
             exit | exit `notElem` exit_string -> do
                 exitSuccess
