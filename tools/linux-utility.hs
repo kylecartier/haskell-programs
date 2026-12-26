@@ -212,9 +212,9 @@ main = do
                                         putStrLn "3. pacman"
 
                                         putStr "\nChoose an option: "
-                                        package_manaager <- getLine
+                                        package_manager <- getLine
 
-                                        case package_manaager of
+                                        case package_manager of
                                             "1" -> void (system ("sudo apt install lshw"))
 
                                             "2" -> void (system ("sudo dnf install lshw"))
@@ -238,9 +238,9 @@ main = do
                                         putStrLn "3. pacman"
 
                                         putStr "\nChoose an option: "
-                                        package_manaager <- getLine
+                                        package_manager <- getLine
 
-                                        case package_manaager of
+                                        case package_manager of
                                             "1" -> void (system ("sudo apt remove lshw"))
 
                                             "2" -> void (system ("sudo dnf remove lshw"))
@@ -378,9 +378,9 @@ main = do
                                         putStrLn "3. pacman"
 
                                         putStr "\n Choose an option: "
-                                        package_manaager <- getLine
+                                        package_manager <- getLine
 
-                                        case package_manaager of 
+                                        case package_manager of 
                                             "1" -> do
                                                 void (system ("sudo apt install network-manager"))
                                                 void (system ("sudo systemctl enable --now NetworkManager"))
@@ -442,9 +442,9 @@ main = do
                                         putStrLn "3. pacman"
 
                                         putStr "\n Choose an option: "
-                                        package_manaager <- getLine
+                                        package_manager <- getLine
 
-                                        case package_manaager of 
+                                        case package_manager of 
                                             "1" -> void (system ("sudo apt remove network-manager"))
 
                                             "2" -> void (system ("sudo dnf remove network-manager"))
@@ -463,9 +463,9 @@ main = do
                                 putStrLn "3. pacman"
 
                                 putStr "\nChoose an option: "
-                                package_manaager <- getLine
+                                package_manager <- getLine
 
-                                case package_manaager of
+                                case package_manager of
                                     "1" -> do
                                         putStr "Enter name of package to search: "
                                         package <- getLine
@@ -531,9 +531,9 @@ main = do
                                                 putStrLn "3. pacman"
 
                                                 putStr "\nChoose an option: "
-                                                package_manaager <- getLine
+                                                package_manager <- getLine
 
-                                                case package_manaager of
+                                                case package_manager of
                                                     "1" -> void (system ("sudo apt install ssh"))
 
                                                     "2" -> void (system ("sudo dnf install ssh"))
@@ -563,9 +563,9 @@ main = do
                                                 putStrLn "3. pacman"
 
                                                 putStr "\nChoose an option: "
-                                                package_manaager <- getLine
+                                                package_manager <- getLine
 
-                                                case package_manaager of
+                                                case package_manager of
                                                     "1" -> void (system ("sudo apt remove ssh"))
 
                                                     "2" -> void (system ("sudo dnf remove ssh"))
@@ -628,9 +628,9 @@ main = do
                                         putStrLn "3. pacman"
 
                                         putStr "\nChoose an option"
-                                        package_manaager <- getLine
+                                        package_manager <- getLine
 
-                                        case package_manaager of
+                                        case package_manager of
                                             "1" -> void (system ("sudo apt install timeshift"))
 
                                             "2" -> void (system ("sudo dnf install timeshift"))
@@ -677,9 +677,9 @@ main = do
                                         putStrLn "3. pacman"
 
                                         putStr "\nChoose an option"
-                                        package_manaager <- getLine
+                                        package_manager <- getLine
 
-                                        case package_manaager of
+                                        case package_manager of
                                             "1" -> void (system ("sudo apt remove timeshift"))
 
                                             "2" -> void (system ("sudo dnf remove timeshift"))
@@ -700,9 +700,9 @@ main = do
                                 putStrLn "3. pacman" 
                         
                                 putStr "\nChoose an option: "
-                                package_manaager <- getLine
+                                package_manager <- getLine
 
-                                case package_manaager of
+                                case package_manager of
                                     "1" -> do
                                         void (system ("sudo apt update && sudo apt upgrade"))
                                         void (system ("sudo apt autoremove"))
@@ -800,13 +800,13 @@ main = do
                                 putStrLn "3. pacman"
 
                                 putStr "\nChoose an option: "
-                                package_manaager <- getLine
+                                package_manager <- getLine
                                 putStr "Enter name of package: "
                                 package <- getLine
                                 putStr "Want to install or remove package?: "
                                 command <- getLine
 
-                                case package_manaager of                                                -- Add package to if statement in python linux utilty!
+                                case package_manager of                                                -- Add package to if statement in python linux utilty!
                                     "1" -> do
                                         if command == "install" && package /= ""
                                             then void (system ("sudo apt install " ++ package))
@@ -838,9 +838,9 @@ main = do
                                 putStrLn "3. pacman"
 
                                 putStr "\nChoose an option: "
-                                package_manaager <- getLine
+                                package_manager <- getLine
 
-                                case package_manaager of
+                                case package_manager of
                                     "1" -> do
                                         putStr "Is snapd installed?: "
                                         snapd_installed <- getLine
@@ -1644,9 +1644,9 @@ main = do
                                                 putStrLn "3. pacman"
 
                                                 putStr "\nChoose an option: "
-                                                package_manaager <- getLine
+                                                package_manager <- getLine
 
-                                                case package_manaager of                                
+                                                case package_manager of                                
                                                     "1" -> void (system ("sudo apt install firewalld"))
                                                     
                                                     "2" -> void (system ("sudo dnf install firewalld"))
@@ -1677,9 +1677,9 @@ main = do
                                                 putStrLn "3. pacman"
 
                                                 putStr "\nChoose an option: "
-                                                package_manaager <- getLine
+                                                package_manager <- getLine
 
-                                                case package_manaager of
+                                                case package_manager of
                                                     "1" -> void (system ("sudo apt remove firewalld && sudo apt autoremove"))
                                                     
                                                     "2" -> void (system ("sudo dnf remove firewalld"))
@@ -1753,9 +1753,9 @@ main = do
                                                 putStrLn "3. pacman"
 
                                                 putStr "\nChoose an option: "
-                                                package_manaager <- getLine
+                                                package_manager <- getLine
 
-                                                case package_manaager of
+                                                case package_manager of
                                                     "1" -> void (system ("sudo apt install ufw"))
 
                                                     "2" -> void (system ("sudo dnf install ufw"))
@@ -1772,9 +1772,9 @@ main = do
                                                 putStrLn "3. pacman"
 
                                                 putStr "\nChoose an option: "
-                                                package_manaager <- getLine
+                                                package_manager <- getLine
 
-                                                case package_manaager of
+                                                case package_manager of
                                                     "1" -> void (system ("sudo apt install gufw"))
 
                                                     "2" -> void (system ("sudo dnf install gufw"))
@@ -1791,9 +1791,9 @@ main = do
                                                 putStrLn "3. pacman"
 
                                                 putStr "\nChoose an option: "
-                                                package_manaager <- getLine
+                                                package_manager <- getLine
 
-                                                case package_manaager of
+                                                case package_manager of
                                                     "1" -> void (system ("sudo apt remove ufw"))
 
                                                     "2" -> void (system ("sudo dnf remove ufw"))
@@ -1810,9 +1810,9 @@ main = do
                                                 putStrLn "3. pacman"
 
                                                 putStr "\nChoose an option: "
-                                                package_manaager <- getLine
+                                                package_manager <- getLine
 
-                                                case package_manaager of
+                                                case package_manager of
                                                     "1" -> void (system ("sudo apt remove gufw"))
 
                                                     "2" -> void (system ("sudo dnf remove gufw"))
@@ -1847,8 +1847,213 @@ main = do
                 putStrLn "3. ncal"
                 putStrLn "4. rofi"
 
+                putStr "\nChoose an option: "
+                utility_tool <- getLine
 
+                case utility_tool of
+                    "1" -> do
+                        putStr "Enter bc flag: "
+                        flag <- getLine
+                        if flag /= ""
+                            then void (system ("bc " ++ flag))
+                            else void (system ("bc"))
+                        
+                    "2" -> do
+                        putStrLn "\nOptions"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. install calc"
+                        putStrLn "2. run calc"
+                        putStrLn "3. uninstall calc"
 
+                        putStr "\nChoose an option: "
+                        calc_option <- getLine
+
+                        case calc_option of
+                            "1" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of 
+                                    "1" -> void (system ("sudo apt install calc"))
+
+                                    "2" -> void (system ("sudo dnf install calc"))
+
+                                    "3" -> void (system ("sudo pacman -S calc"))
+
+                                    _ -> exitSuccess
+
+                            "2" -> do 
+                                putStr "\nEnter calc flag: "
+                                flag <-getLine 
+                                if flag /= ""
+                                    then void (system ("calc " ++ flag))
+                                    else void (system ("calc"))
+
+                            "3" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of 
+                                    "1" -> void (system ("sudo apt remove calc"))
+
+                                    "2" -> void (system ("sudo dnf remoRnse calc"))
+
+                                    "3" -> void (system ("sudo pacman -Rns calc"))
+
+                                    _ -> exitSuccess
+
+                            _ -> exitSuccess
+
+                    "3" -> do 
+                        putStrLn "\nOptions"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. install ncal"
+                        putStrLn "2. run ncal"
+                        putStrLn "3. uninstall ncal"
+
+                        putStr "\nChoose an option: "
+                        ncal_option <- getLine
+
+                        case ncal_option of
+                            "1" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of 
+                                    "1" -> void (system ("sudo apt install ncal"))
+
+                                    "2" -> void (system ("sudo dnf install ncal"))
+
+                                    "3" -> void (system ("sudo pacman -S bsdmainutils"))
+
+                                    _ -> exitSuccess
+
+                            "2" -> do 
+                                putStr "\nEnter ncal flag: "
+                                flag <-getLine 
+                                if flag /= ""
+                                    then void (system ("ncal " ++ flag))
+                                    else void (system ("ncal"))
+
+                            "3" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of 
+                                    "1" -> void (system ("sudo apt remove ncal"))
+
+                                    "2" -> void (system ("sudo dnf remoRnse ncal"))
+
+                                    "3" -> void (system ("sudo pacman -Rns bsdmainutils"))
+
+                                    _ -> exitSuccess
+
+                            _ -> exitSuccess
+
+                    "4" -> do 
+                        putStrLn "nOptions"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. install rofi"
+                        putStrLn "2. run rofi"
+                        putStrLn "3. uninstall rofi"
+
+                        -- Prompt user to install rofi, launch rofi for applications, files, and any open windows, change rofi theme, or uninstall rofi
+
+                        putStr "\nChoose an option: "
+                        rofi_command <- getLine
+
+                        case rofi_command of 
+                        
+                            -- Install rofi if it's not installed  (Debian, RHEL, or Arch based distributions)
+
+                            "1" -> do 
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+                    
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+                    
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt install rofi"))
+                        
+                                    "2" -> void (system ("sudo dnf install rofi"))
+
+                                    "3" -> void (system ("sudo pacman -S rofi"))
+
+                                    _ -> exitSuccess
+
+                            "2" -> do
+                                putStrLn "\nOptions"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. reload desktop drun cache"
+                                putStrLn "2. run rofi with icons"
+                                putStrLn "3. show open windows"
+                                putStrLn "4. theme selector"
+
+                                putStr "\nChoose an option: "
+                                options_command <- getLine
+
+                                case options_command of
+                                    "1" -> void (system ("rofi -drun-reload-desktop-cache -show drun"))
+
+                                    "2" -> void (system ("rofi -show drun -show-icons"))
+
+                                    "3" -> void (system ("rofi -show window -show-icons"))
+
+                                    "4" -> void (system ("rofi-theme-selector"))
+
+                                    _ -> exitSuccess
+
+                            "3" -> do 
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+                    
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+                    
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt install rofi && sudo apt autoremove"))
+                        
+                                    "2" -> void (system ("sudo dnf install rofi %% sudo dnf autoremove"))
+
+                                    "3" -> void (system ("sudo pacman -Rns rofi"))
+
+                                    _ -> exitSuccess
+
+                            _ -> exitSuccess
+                    
+                    _ -> exitSuccess
+                    
             -- Man Page
 
             "0" -> do
