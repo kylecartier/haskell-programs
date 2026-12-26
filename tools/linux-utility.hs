@@ -941,10 +941,8 @@ main = do
                                 if ':' `notElem` minutes && minutes /= ""  
                                     then void (system ("sudo shutdown -r " ++ minutes))
                                     else if ':' `elem` minutes && minutes /= ""
-                                    then void (system ("echo Minutes is not in the correct format."))
-                                    else if minutes == ""
-                                    then void (system ("sudo reboot now"))
-                                    else exitSuccess
+                                    then putStr "Minutes is not in the correct format."
+                                    else void (system ("sudo reboot now"))
 
                             "2" -> do
                                 putStr "Enter time: "
@@ -952,10 +950,8 @@ main = do
                                 if ':' `elem` time && time /= ""  
                                     then void (system ("sudo shutdown -r " ++ time))
                                     else if ':' `notElem` time && time /= ""
-                                    then void (system ("echo Time is not in the correct format.")) 
-                                    else if time == ""
-                                    then void (system ("sudo reboot now"))
-                                    else exitSuccess                                 
+                                    then putStr "Time is not in the correct format." 
+                                    else void (system ("sudo reboot now"))                                 
 
                             _ -> exitSuccess 
 
@@ -975,10 +971,8 @@ main = do
                                 if ':' `notElem` minutes && minutes /= ""  
                                     then void (system ("sudo shutdown -h " ++ minutes))
                                     else if ':' `elem` minutes && minutes /= ""
-                                    then void (system ("echo Minutes is not in the correct format."))
-                                    else if minutes == ""
-                                    then void (system ("sudo shutdown now"))
-                                    else exitSuccess
+                                    then putStr "Minutes is not in the correct format."
+                                    else void (system ("sudo shutdown now"))
 
                             "2" -> do
                                 putStr "Enter time: "
@@ -986,10 +980,8 @@ main = do
                                 if ':' `elem` time && time /= ""  
                                     then void (system ("sudo shutdown -h " ++ time))
                                     else if ':' `notElem` time && time /= ""
-                                    then void (system ("echo Time is not in the correct format.")) 
-                                    else if time == ""
-                                    then void (system ("sudo shutdown now"))
-                                    else exitSuccess                                      
+                                    then putStr "Time is not in the correct format."
+                                    else void (system ("sudo shutdown now"))                                     
 
                             _ -> exitSuccess 
 
@@ -1641,27 +1633,21 @@ main = do
                         flag <- getLine
                         if flag /= ""
                             then void (system ("top " ++ flag))
-                            else if flag == ""
-                            then void (system ("top"))
-                            else exitSuccess
+                            else void (system ("top"))
 
                     "17" -> do
                         putStr "Enter uname flag: "
                         flag <- getLine
                         if flag /= ""
                             then void (system ("uname " ++ flag))
-                            else if flag == ""
-                            then void (system ("uname"))
-                            else exitSuccess
-
+                            else void (system ("uname"))
+    
                     "18" -> do
                         putStr "Enter uptime flag: "
                         flag <- getLine
                         if flag /= ""
                             then void (system ("uptime " ++ flag))
-                            else if flag == ""
-                            then void (system ("uptime"))
-                            else exitSuccess
+                            else void (system ("uptime"))
 
                     "19" -> do
                         putStrLn "\nCommands"
@@ -1710,9 +1696,8 @@ main = do
                         flag <- getLine
                         if flag == "--version"
                             then void (system ("whoami " ++ flag))
-                            else if flag == ""
-                            then void (system ("whoami"))
-                            else exitSuccess
+                            else void (system ("whoami"))
+                           
                             
                     _ -> exitSuccess
 
@@ -1731,7 +1716,7 @@ main = do
                 putStrLn "8. tree"
                 putStrLn "9. wc"
 
-
+    
 
             
             -- Networking Tools
