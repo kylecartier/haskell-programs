@@ -769,9 +769,9 @@ main = do
 
                                     "n" -> do
                                         let debian_distros :: [String]
-                                            debian_distros = ["ubuntu", "debian", "raspberry pi"]
+                                            debian_distros = "ubuntu" : "debian" : "raspberry pi" : []
                                         let no_setup :: [String]
-                                            no_setup = ["linux mint", "manjaro", "fedora", "pop!_os", "zorin os"]
+                                            no_setup = "linux mint" : "manjaro" : "fedora" : "pop!_os" : "zorin os" : []
                                         putStr "What distribution is installed?: "
                                         distribution <- getLine
                                         if distribution `elem` debian_distros 
