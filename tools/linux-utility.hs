@@ -1811,7 +1811,7 @@ main = do
                                             void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
                                             void (system ("sudo systemctl enable --now bluetooth"))
                                             void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
-                                            void (system ("sudo usermod -aG vboxusers kyle"))
+                                            void (system ("sudo usermod -aG vboxusers $USER"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
                                         nvidia | nvidia == "N" || nvidia == "n" -> do
@@ -1826,7 +1826,7 @@ main = do
                                             void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
                                             void (system ("sudo systemctl enable --now bluetooth"))
                                             void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
-                                            void (system ("sudo usermod -aG vboxusers kyle"))
+                                            void (system ("sudo usermod -aG vboxusers $USER"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
                                         _ -> exitSuccess
@@ -1850,7 +1850,7 @@ main = do
                                             void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
                                             void (system ("sudo systemctl enable --now bluetooth"))
                                             void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
-                                            void (system ("sudo usermod -aG vboxusers kyle"))
+                                            void (system ("sudo usermod -aG vboxusers $USER"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
                                         nvidia | nvidia == "N" || nvidia == "n" -> do
@@ -1865,7 +1865,7 @@ main = do
                                             void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
                                             void (system ("sudo systemctl enable --now bluetooth"))
                                             void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
-                                            void (system ("sudo usermod -aG vboxusers kyle"))
+                                            void (system ("sudo usermod -aG vboxusers $USER"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
                                         _ -> exitSuccess
@@ -1903,7 +1903,7 @@ main = do
                         when (ms_fonts == "Y" || ms_fonts == "y") $
                             void (system ("sudo apt install ttf-mscorefonts-installer"))
                         when (virtualbox == "Y" || virtualbox == "y") $
-                            void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle"))
+                            void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER"))
                         when (vscode == "Y" || vscode == "y") $
                             void (system ("sudo apt install ./vscode*.deb"))
                         when (veracrypt == "Y" || veracrypt == "y") $
@@ -2007,7 +2007,7 @@ main = do
                                     then void (system ("tar -xvf LibreOffice_" ++ version ++ "_Linux_x86-64_rpm.tar.gz && cd LibreOffice_" ++ version ++ "_Linux_x86-64_rpm/RPMS && sudo rpm -ih *.rpm && cd ../.. && rm -rf LibreOffice_" ++ version ++ "_Linux_x86-64_rpm/ && rm LibreOffice_" ++ version ++ "_Linux_x86-64_rpm.tar.gz"))
                                 else exitSuccess
                         when (virtualbox == "Y" || virtualbox == "y") $
-                            void (system ("sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers kyle"))
+                            void (system ("sudo dnf install ./virtualbox*.rpm && sudo usermod -aG vboxusers $USER"))
                         when (vscode == "Y" || vscode == "y") $
                             void (system ("sudo dnf install ./vscode*.rpm"))
                         when (veracrypt == "Y" || veracrypt == "y") $
@@ -2164,7 +2164,7 @@ main = do
                         when (ms_fonts == "Y" || ms_fonts == "y") $
                             void (system ("sudo apt install ttf-mscorefonts-installer"))
                         when (virtualbox == "Y" || virtualbox == "y") $
-                            void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers kyle"))
+                            void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER"))
                         when (vscode == "Y" || vscode == "y") $
                             void (system ("sudo apt install ./vscode*.deb"))
                         when (veracrypt == "Y" || veracrypt == "y") $
