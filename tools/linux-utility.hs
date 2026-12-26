@@ -1129,7 +1129,7 @@ main = do
 
                             "4" -> do 
                                 let timezones :: [String]
-                                    timezones = "Africa/Abidjan"                 :
+                                    timezones = "Africa/Abidjan"             :
                                             "Africa/Accra"                   :
                                             "Africa/Addis_Ababa"             :
                                             "Africa/Algiers"                 :
