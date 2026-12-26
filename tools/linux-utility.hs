@@ -1747,12 +1747,42 @@ main = do
                                             then void (system ("touch " ++ file))
                                             else exitSuccess
 
-                                    
+                                    "2" -> do
+                                        putStr "Do you want to make a file from a command / file?: "
+                                        add_file <- getLine
+                                        case add_file of
+                                            "y" -> do
+                                                putStr "Enter file to make: "
+                                                file <- getLine
+                                                putStr "Enter command to copy output to a file: "
+                                                command <- getLine
+                                                case file of
+                                                    file | file /= "" && command /= "" -> void (system (command ++ " > " ++ file))
 
+                                                    _ -> exitSuccess
+
+                                            _ -> exitSuccess
+
+                                    "3" -> do
+                                        putStr "Do you want to append an existing file?: "
+                                        append_file <- getLine
+                                        case append_file of
+                                            "y" -> do
+                                                putStr "Enter file to modify: "
+                                                file <- getLine
+                                                putStr "Enter new command to copy output to the file: "
+                                                command <- getLine
+                                                case file of 
+                                                    file | file /= "" && command /= "" -> void (system (command ++ " >> " ++ file))
+
+                                                    _ -> exitSuccess
+
+                                            _ -> exitSuccess
 
                                     _ -> exitSuccess
 
-                                
+                            -- "2" -> do 
+
 
 
 
@@ -1761,7 +1791,7 @@ main = do
 
 
 
-                            
+
 
                     _ -> exitSuccess
             
