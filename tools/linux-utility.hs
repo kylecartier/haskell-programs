@@ -214,8 +214,11 @@ main = do
 
                                         case package_manaager of
                                             "1" -> void (system ("sudo apt install lshw"))
+
                                             "2" -> void (system ("sudo dnf install lshw"))
+
                                             "3" -> void (system ("sudo pacman -S lshw"))
+
                                             _ -> exitSuccess
 
                                     "2" -> do
@@ -237,8 +240,11 @@ main = do
 
                                         case package_manaager of
                                             "1" -> void (system ("sudo apt remove lshw"))
+
                                             "2" -> void (system ("sudo dnf remove lshw"))
+
                                             "3" -> void (system ("sudo pacman -Rns lshw"))
+
                                             _ -> exitSuccess
 
                             "5" -> do
@@ -1621,7 +1627,7 @@ main = do
                                         putStrLn "\nCommands"
                                         putStrLn "-------------------------------------"
                                         putStrLn "1. install firewalld"
-                                        putStrLn "2. run firewalld"
+                                        putStrLn "2. firewalld options"
                                         putStrLn "3. uninstall firewalld"
 
                                         putStrLn "\nChoose an option: "
@@ -1635,12 +1641,100 @@ main = do
                                                 putStrLn "2. dnf"
                                                 putStrLn "3. pacman"
 
+                                                putStr "\nChoose an option: "
+                                                package_manaager <- getLine
+
+                                                case package_manaager of                                
+                                                    "1" -> void (system ("sudo apt install firewalld"))
+                                                    
+                                                    "2" -> void (system ("sudo dnf install firewalld"))
+                                                    
+                                                    "3" -> void (system ("sudo pacman -S firewalld"))
+
+                                                    _ -> exitSuccess
+
+                                            "2" -> do                                          -- Add this section to Python linux utility and put firewalld options in menu 
+                                                putStrLn "1. check firewalld status"
+                                                putStrLn "2. run firewalld"
+                                                
+                                                putStr "\nChoose an option: "
+                                                firewalld_run_option <- getLine
+
+                                                case firewalld_run_option of
+                                                    "1" -> void (system ("sudo firewall-cmd --state")) 
+
+
+
+                                                    _ -> exitSuccess
+
+                                            "3" -> do 
+                                                putStrLn "\nPackage Managers"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. apt"
+                                                putStrLn "2. dnf"
+                                                putStrLn "3. pacman"
+
+                                                putStr "\nChoose an option: "
+                                                package_manaager <- getLine
+
+                                                case package_manaager of
+                                                    "1" -> void (system ("sudo apt remove firewalld && sudo apt autoremove"))
+                                                    
+                                                    "2" -> void (system ("sudo dnf remove firewalld"))
+                                                    
+                                                    "3" -> void (system ("sudo pacman -Rns firewalld"))
+
+                                                    _ -> exitSuccess
 
 
                                             _ -> exitSuccess
 
 
                                     --"2" -> do
+
+
+
+                                    "3" -> do 
+                                        putStrLn "\nCommands"
+                                        putStrLn "--------------------------------------"
+                                        putStrLn "1. allow, deny, limit, and reject rules"
+                                        putStrLn "2. disable ufw"
+                                        putStrLn "3. enable ufw"
+                                        putStrLn "4. identify ufw status"
+                                        putStrLn "5. install ufw"
+                                        putStrLn "6. install gufw (graphical ufw)"
+                                        putStrLn "7. uninstall ufw"
+                                        putStrLn "8. uninstall gufw (graphical ufw)"
+
+                                        putStr "\nChoose an option: "
+                                        ufw_command <- getLine
+
+                                        case ufw_command of 
+                                            "1" -> do
+                                                putStr "Enter a rule to modify: "
+                                                rule <- getLine
+                                                putStr "Wnat to allow, deny, limit, or reject the firewall rule?: "
+                                                command <- getLine
+                                                case command of 
+                                                    command | command == "Allow" || command == "allow"   -> void (system ("sudo ufw allow " ++ rule))
+                                                    
+                                                    command | command == "Deny" || command == "deny"     -> void (system ("sudo ufw deny " ++ rule))
+
+                                                    command | command == "Limit" || command == "limit"   -> void (system ("sudo ufw limit " ++ rule))
+
+                                                    command | command == "Reject" || command == "reject" -> void (system ("sudo ufw reject " ++ rule))
+
+                                                    _                                                    -> exitSuccess
+
+                                            "2" -> void (system ("sudo ufw disable"))
+
+                                            "3" -> void (system ("sudo ufw enable"))
+
+                                            "4" -> do
+                                                void (system ("sudo systemctl is-enabled ufw"))
+                                                void (system ("sudo systemctl is-active ufw"))
+
+                                            _ -> exitSuccess
 
 
                                     _ -> exitSuccess          
