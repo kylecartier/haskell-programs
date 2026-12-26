@@ -1485,7 +1485,7 @@ main = do
                     -- Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
 
                     "4" -> do
-                        void (system ("sudo apt update && sudo apt autoremove"))
+                        void (system ("sudo apt update && sudo apt upgrade"))
                         void (system ("sudo apt autoremove"))
                         void (system ("sudo apt install ubuntu-restricted-extras"))
                         putStr "Do you want to clear package cache?: "
@@ -1713,7 +1713,7 @@ main = do
                                             "1" -> do
                                                 putStr "Enter a rule to modify: "
                                                 rule <- getLine
-                                                putStr "Wnat to allow, deny, limit, or reject the firewall rule?: "
+                                                putStr "Want to allow, deny, limit, or reject the firewall rule?: "
                                                 command <- getLine
                                                 case command of 
                                                     command | command == "Allow" || command == "allow"   -> void (system ("sudo ufw allow " ++ rule))
@@ -1731,21 +1731,111 @@ main = do
                                             "3" -> void (system ("sudo ufw enable"))
 
                                             "4" -> do
-                                                void (system ("sudo systemctl is-enabled ufw"))
-                                                void (system ("sudo systemctl is-active ufw"))
+                                                putStr "Show in numbered format?: "
+                                                numbers_command <- getLine
+                                                if numbers_command == "y"
+                                                    then do 
+                                                    void (system ("sudo systemctl is-enabled ufw"))
+                                                    void (system ("sudo ufw status numbered"))
+                                                    else if numbers_command == "n"
+                                                    then do 
+                                                    void (system ("sudo systemctl is-enabled ufw"))
+                                                    void (system ("sudo ufw status"))  
+                                                    else exitSuccess
+
+                                            "5" -> do 
+                                                putStrLn "\nPackage Managers"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. apt"
+                                                putStrLn "2. dnf"
+                                                putStrLn "3. pacman"
+
+                                                putStr "\nChoose an option: "
+                                                package_manaager <- getLine
+
+                                                case package_manaager of
+                                                    "1" -> void (system ("sudo apt install ufw"))
+
+                                                    "2" -> void (system ("sudo dnf install ufw"))
+
+                                                    "3" -> void (system ("sudo pacman -S ufw"))
+
+                                                    _ -> exitSuccess
+
+                                            "6" -> do
+                                                putStrLn "\nPackage Managers"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. apt"
+                                                putStrLn "2. dnf"
+                                                putStrLn "3. pacman"
+
+                                                putStr "\nChoose an option: "
+                                                package_manaager <- getLine
+
+                                                case package_manaager of
+                                                    "1" -> void (system ("sudo apt install gufw"))
+
+                                                    "2" -> void (system ("sudo dnf install gufw"))
+
+                                                    "3" -> void (system ("sudo pacman -S gufw"))
+
+                                                    _ -> exitSuccess
+
+                                            "7" -> do
+                                                putStrLn "\nPackage Managers"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. apt"
+                                                putStrLn "2. dnf"
+                                                putStrLn "3. pacman"
+
+                                                putStr "\nChoose an option: "
+                                                package_manaager <- getLine
+
+                                                case package_manaager of
+                                                    "1" -> void (system ("sudo apt remove ufw"))
+
+                                                    "2" -> void (system ("sudo dnf remove ufw"))
+
+                                                    "3" -> void (system ("sudo pacman Rns ufw"))
+
+                                                    _ -> exitSuccess  
+
+                                            "8" -> do 
+                                                putStrLn "\nPackage Managers"
+                                                putStrLn "-------------------------------------"
+                                                putStrLn "1. apt"
+                                                putStrLn "2. dnf"
+                                                putStrLn "3. pacman"
+
+                                                putStr "\nChoose an option: "
+                                                package_manaager <- getLine
+
+                                                case package_manaager of
+                                                    "1" -> void (system ("sudo apt remove gufw"))
+
+                                                    "2" -> void (system ("sudo dnf remove gufw"))
+
+                                                    "3" -> void (system ("sudo pacman -Rns gufw"))
+
+                                                    _ -> exitSuccess
 
                                             _ -> exitSuccess
 
+                                    _ -> exitSuccess
 
-                                    _ -> exitSuccess          
+                            _ -> exitSuccess            
+
+                    "2" -> do
+                        putStrLn "\nOffensive Tools"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. "
+                                                
 
 
-                            
-                            _ -> exitSuccess
-
-                    
 
                     _ -> exitSuccess 
+
+
 
             -- Utilities
 
