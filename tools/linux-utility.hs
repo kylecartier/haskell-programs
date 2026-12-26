@@ -941,7 +941,7 @@ main = do
                                 if ':' `notElem` minutes && minutes /= ""  
                                     then void (system ("sudo shutdown -r " ++ minutes))
                                     else if ':' `elem` minutes && minutes /= ""
-                                    then putStr "Minutes is not in the correct format."
+                                    then putStrLn "Minutes is not in the correct format."
                                     else void (system ("sudo reboot now"))
 
                             "2" -> do
@@ -950,7 +950,7 @@ main = do
                                 if ':' `elem` time && time /= ""  
                                     then void (system ("sudo shutdown -r " ++ time))
                                     else if ':' `notElem` time && time /= ""
-                                    then putStr "Time is not in the correct format." 
+                                    then putStrLn "Time is not in the correct format." 
                                     else void (system ("sudo reboot now"))                                 
 
                             _ -> exitSuccess 
@@ -971,7 +971,7 @@ main = do
                                 if ':' `notElem` minutes && minutes /= ""  
                                     then void (system ("sudo shutdown -h " ++ minutes))
                                     else if ':' `elem` minutes && minutes /= ""
-                                    then putStr "Minutes is not in the correct format."
+                                    then putStrLn "Minutes is not in the correct format."
                                     else void (system ("sudo shutdown now"))
 
                             "2" -> do
@@ -980,7 +980,7 @@ main = do
                                 if ':' `elem` time && time /= ""  
                                     then void (system ("sudo shutdown -h " ++ time))
                                     else if ':' `notElem` time && time /= ""
-                                    then putStr "Time is not in the correct format."
+                                    then putStrLn "Time is not in the correct format."
                                     else void (system ("sudo shutdown now"))                                     
 
                             _ -> exitSuccess 
