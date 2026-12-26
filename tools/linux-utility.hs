@@ -1,3 +1,5 @@
+-- Started on December 21st, 2026 in the morning
+
 import System.IO (BufferMode(NoBuffering), hSetBuffering, hFlush, stdout)
 import System.Process (system)
 import System.Exit (exitSuccess)
@@ -1834,8 +1836,6 @@ main = do
 
 
                     _ -> exitSuccess 
-
-
 
             -- Utilities
 
