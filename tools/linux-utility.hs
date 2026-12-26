@@ -1663,12 +1663,47 @@ main = do
                             then void (system ("uptime"))
                             else exitSuccess
 
-                    -- "19" -> do
+                    "19" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. change password for user account"
+                        putStrLn "2. lock user account"
+                        putStrLn "3. switch to another user account"
+                        putStrLn "4. unlock user account"
 
+                        putStr "\nChoose an option: "
+                        user_command <- getLine
 
+                        case user_command of
+                            "1" -> do
+                                putStr "Enter user: "
+                                user <- getLine
+                                if user /= "root"
+                                    then void (system ("passwd " ++ user))
+                                    else void (system ("passwd root"))
 
+                            "2" -> do
+                                putStr "Enter user: "
+                                user <- getLine
+                                if user /= "root"
+                                    then void (system ("sudo usermod =L " ++ user))
+                                    else void (system ("sudo usermod -L root"))
+                            
+                            "3" -> do
+                                putStr "Enter user: "
+                                user <- getLine
+                                if user /= "root"
+                                    then void (system ("su " ++ user))
+                                    else void (system ("su"))
 
+                            "4" -> do
+                                putStr "Enter user: "
+                                user <- getLine
+                                if user /= "root"
+                                    then void (system ("sudo usermod -U " ++ user))
+                                    else void (system ("sudo usermod -U root"))
 
+                            _ -> exitSuccess
 
                     "20" -> do
                         putStr "Enter whoami flag: "
