@@ -2271,7 +2271,26 @@ main = do
                                             else exitSuccess
 
                                     _   -> exitSuccess
-                    
+                                    
+                            "3" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt remove nmap"))
+
+                                    "2" -> void (system ("sudo dnf remove nmap"))
+
+                                    "3" -> void (system ("sudo pacman -Rns nmap"))
+
+                                    _   -> exitSuccess
+                            
                     -- "7" -> do
 
 
