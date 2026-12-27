@@ -284,7 +284,7 @@ main = do
                         putStrLn "7.  ssh"
                         putStrLn "8.  timeshift"
                         putStrLn "9.  update repositories, upgrade packages, and remove no longer needed packages"
-                        putStrLn "10  verify currently installed distribution"
+                        putStrLn "10. verify currently installed distribution"
                         putStrLn "11. version of a package"
                         putStrLn "12. visudo"
 
@@ -1671,7 +1671,7 @@ main = do
                                 putStr "Enter user: "
                                 user <- getLine
                                 if user /= "root"
-                                    then void (system ("sudo usermod =L " ++ user))
+                                    then void (system ("sudo usermod -L " ++ user))
                                     else void (system ("sudo usermod -L root"))
                             
                             "3" -> do
@@ -1946,7 +1946,7 @@ main = do
                     "8" -> do 
                         putStr "Enter tree flag: "
                         flag <- getLine
-                        putStrLn "Enter directory: "
+                        putStr "Enter directory: "
                         directory <- getLine
                         case (flag, directory) of
                             result_of_command | flag == "" && directory /= "" -> void (system ("tree " ++ directory))
@@ -2087,8 +2087,8 @@ main = do
 
                         case ip_command of
                             "1" -> do
-                                putStr "\nAvailable Network Interfaces"
-                                putStr "-------------------------------------"
+                                putStrLn "\nAvailable Network Interfaces"
+                                putStrLn "-------------------------------------"
                                 void (system ("ip -br addr show"))
                                 putStr "\nChoose an option: "
                                 interface <- getLine
@@ -2097,21 +2097,21 @@ main = do
                                     else void (system ("ip addr show"))
 
                             "2" -> do
-                                putStr "\nAvailable Network Interfaces"
-                                putStr "-------------------------------------"
+                                putStrLn "\nAvailable Network Interfaces"
+                                putStrLn "-------------------------------------"
                                 void (system ("ip -br addr show"))
                                 putStr "\nChoose an option: "
                                 interface <- getLine
                                 putStr "Have interface up or down?: "
                                 up_or_down <- getLine
                                 case (interface, up_or_down) of
-                                    result_of_command | interface /= "" && up_or_down /= "up"   -> do
+                                    result_of_command | interface /= "" && up_or_down == "up"   -> do
                                         void (system ("sudo ip link set " ++ interface ++ " up"))
-                                        void (system ("echo" ++ interface ++ " is now up!"))
+                                        void (system ("echo " ++ interface ++ " is now up!"))
 
-                                    result_of_command | interface /= "" && up_or_down /= "down" -> do
+                                    result_of_command | interface /= "" && up_or_down == "down" -> do
                                         void (system ("sudo ip link set " ++ interface ++ " down"))
-                                        void (system ("echo" ++ interface ++ " is now down!"))
+                                        void (system ("echo " ++ interface ++ " is now down!"))
 
                                     _                                                           -> exitSuccess
 
@@ -2128,15 +2128,15 @@ main = do
                             "4" -> do
                                 let input :: [String]
                                     input = " " : []
-                                putStr "\nAvailable Network Interfaces"
-                                putStr "-------------------------------------"
+                                putStrLn "\nAvailable Network Interfaces"
+                                putStrLn "-------------------------------------"
                                 void (system ("ip -br addr show"))
                                 putStr "\nChoose an option: "
                                 interface <- getLine
                                 case interface of 
                                     result_of_command | interface /= "" && interface /= "lo"      -> void (system ("ip route show dev " ++ interface))
 
-                                    result_of_command | interface /= "" && interface == "lo"      -> void (system ("ip route show table local dev" ++ interface))
+                                    result_of_command | interface /= "" && interface == "lo"      -> void (system ("ip route show table local dev " ++ interface))
 
                                     result_of_command | interface == "" || interface `elem` input -> void (system ("ip route show")) 
 
@@ -2246,7 +2246,7 @@ main = do
                                         putStr "Enter ip address: "
                                         ip_address <- getLine
                                         if ip_address /= ""
-                                            then void (system ("nmap -sS " ++ ip_address))
+                                            then void (system ("sudo nmap -sS " ++ ip_address))
                                             else exitSuccess
 
                                     "5" -> do
@@ -2260,7 +2260,7 @@ main = do
                                         putStr "Enter ip address: "
                                         ip_address <- getLine
                                         if ip_address /= ""
-                                            then void (system ("nmap -sU " ++ ip_address))
+                                            then void (system ("sudo nmap -sU " ++ ip_address))
                                             else exitSuccess
 
                                     "7" -> do
@@ -2397,7 +2397,7 @@ main = do
                                 putStr "Enter network interface: "
                                 interface <- getLine
                                 case (flag, interface) of
-                                    result_of_command | flag /= "" && interface /= "" -> void (system ("sudo tcpdump " ++ flag ++ " " ++ interface))
+                                    result_of_command | flag /= "" && interface /= "" -> void (system ("sudo tcpdump " ++ flag ++ " -i " ++ interface))
 
                                     result_of_command | flag /= "" && interface == "" -> void (system ("sudo tcpdump " ++ flag))
 
@@ -3152,7 +3152,7 @@ main = do
 
                                                     "2" -> void (system ("sudo dnf remove ufw"))
 
-                                                    "3" -> void (system ("sudo pacman Rns ufw"))
+                                                    "3" -> void (system ("sudo pacman -Rns ufw"))
 
                                                     _   -> exitSuccess  
 
@@ -3262,7 +3262,7 @@ main = do
                                 case package_manager of 
                                     "1" -> void (system ("sudo apt remove calc"))
 
-                                    "2" -> void (system ("sudo dnf remoRnse calc"))
+                                    "2" -> void (system ("sudo dnf remove calc"))
 
                                     "3" -> void (system ("sudo pacman -Rns calc"))
 
@@ -3320,7 +3320,7 @@ main = do
                                 case package_manager of 
                                     "1" -> void (system ("sudo apt remove ncal"))
 
-                                    "2" -> void (system ("sudo dnf remoRnse ncal"))
+                                    "2" -> void (system ("sudo dnf remove ncal"))
 
                                     "3" -> void (system ("sudo pacman -Rns bsdmainutils"))
 
@@ -3329,7 +3329,7 @@ main = do
                             _   -> exitSuccess
 
                     "4" -> do 
-                        putStrLn "nOptions"
+                        putStrLn "\nOptions"
                         putStrLn "-------------------------------------"
                         putStrLn "1. install rofi"
                         putStrLn "2. run rofi"
@@ -3396,9 +3396,9 @@ main = do
                                 package_manager <- getLine
                     
                                 case package_manager of
-                                    "1" -> void (system ("sudo apt install rofi && sudo apt autoremove"))
+                                    "1" -> void (system ("sudo apt remove rofi && sudo apt autoremove"))
                         
-                                    "2" -> void (system ("sudo dnf install rofi %% sudo dnf autoremove"))
+                                    "2" -> void (system ("sudo dnf remove rofi && sudo dnf autoremove"))
 
                                     "3" -> void (system ("sudo pacman -Rns rofi"))
 
