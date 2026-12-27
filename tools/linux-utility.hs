@@ -379,7 +379,7 @@ main = do
                                         putStrLn "2. dnf"
                                         putStrLn "3. pacman"
 
-                                        putStr "\n Choose an option: "
+                                        putStr "\nChoose an option: "
                                         package_manager <- getLine
 
                                         case package_manager of 
@@ -443,7 +443,7 @@ main = do
                                         putStrLn "2. dnf"
                                         putStrLn "3. pacman"
 
-                                        putStr "\n Choose an option: "
+                                        putStr "\nChoose an option: "
                                         package_manager <- getLine
 
                                         case package_manager of 
@@ -629,7 +629,7 @@ main = do
                                         putStrLn "2. dnf"
                                         putStrLn "3. pacman"
 
-                                        putStr "\nChoose an option"
+                                        putStr "\nChoose an option: "
                                         package_manager <- getLine
 
                                         case package_manager of
@@ -684,7 +684,7 @@ main = do
                                         putStrLn "2. dnf"
                                         putStrLn "3. pacman"
 
-                                        putStr "\nChoose an option"
+                                        putStr "\nChoose an option: "
                                         package_manager <- getLine
 
                                         case package_manager of
@@ -758,7 +758,7 @@ main = do
                         putStr "\nChoose an option: "
                         package_format <- getLine
 
-                        case package_format of                 -- Chagne from package to package_format in Python linux utiltiy!
+                        case package_format of                 -- Change from package to package_format in Python linux utility!
                             "1" -> do
                                 putStr "Is flathub installed?: "
                                 flatpak_installed <- getLine
@@ -814,7 +814,7 @@ main = do
                                 putStr "Want to install or remove package?: "
                                 command <- getLine
 
-                                case package_manager of                                                -- Add package to if statement in python linux utilty!
+                                case package_manager of                                                -- Add package to if statement in python linux utility!
                                     "1" -> do
                                         if command == "install" && package /= ""
                                             then void (system ("sudo apt install " ++ package))
@@ -1879,7 +1879,7 @@ main = do
                                         
                                         _                                                      -> exitSuccess
 
-                                        else exitSuccess
+                                    else exitSuccess
 
                             _   -> exitSuccess
 
@@ -1922,11 +1922,11 @@ main = do
                             _                                            -> exitSuccess
 
                     "7" -> do 
-                        putStrLn"\nCommands"
-                        putStrLn"-------------------------------------"
-                        putStrLn"1. nano"
-                        putStrLn"2. vi"
-                        putStrLn"3. vim" 
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. nano"
+                        putStrLn "2. vi"
+                        putStrLn "3. vim" 
 
                         putStr "\nChoose an option: "
                         editor_command <- getLine
@@ -2367,7 +2367,7 @@ main = do
                         putStr "How many packets to capture?: "
                         packet_num <- getLine
                         case (address, packet_num) of
-                            result_of_command | address /= "" && packet_num /= "" -> void (system ("ping -c" ++ packet_num ++ " " ++ address))
+                            result_of_command | address /= "" && packet_num /= "" -> void (system ("ping -c " ++ packet_num ++ " " ++ address))
 
                             result_of_command | address /= "" && packet_num == "" -> void (system ("ping " ++ address))
 
@@ -2750,7 +2750,7 @@ main = do
                                             -- void (system ("git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme"))
                                             -- void (system ("./autogen.sh --prefix=/usr && sudo make install && cd .."))
                                             -- void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
-                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/"))"
+                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme Arc-Dark && rm -rf arc-theme/"))
                                             void (system ("sudo dnf install flatpak"))
                                             void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
                                             void (system ("flatpak install zoom discord chrome spotify signal "))
@@ -2773,7 +2773,7 @@ main = do
                                             -- void (system ("git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme"))
                                             -- void (system ("./autogen.sh --prefix=/usr && sudo make install && cd .."))
                                             -- void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
-                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/"))
+                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme Arc-Dark && rm -rf arc-theme/"))
                                             void (system ("sudo dnf install flatpak"))
                                             void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
                                             void (system ("flatpak install zoom discord chrome spotify signal "))
@@ -2806,7 +2806,7 @@ main = do
                                             -- void (system ("git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme"))
                                             -- void (system ("./autogen.sh --prefix=/usr && sudo make install && cd .."))
                                             -- void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
-                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/"))"
+                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme Arc-Dark && rm -rf arc-theme/"))
                                             void (system ("sudo dnf install flatpak"))
                                             void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
                                             void (system ("flatpak install zoom discord chrome spotify signal "))
@@ -2829,7 +2829,7 @@ main = do
                                             -- void (system ("git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme"))
                                             -- void (system ("./autogen.sh --prefix=/usr && sudo make install && cd .."))
                                             -- void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
-                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme "Arc-Dark" && rm -rf arc-theme/"))
+                                            -- void (system ("gsettings set org.gnome.desktop.interface gtk-theme Arc-Dark && rm -rf arc-theme/"))
                                             void (system ("sudo dnf install flatpak"))
                                             void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
                                             void (system ("flatpak install zoom discord chrome spotify signal "))
@@ -3253,7 +3253,7 @@ main = do
 
                             "2" -> do 
                                 putStr "\nEnter calc flag: "
-                                flag <-getLine 
+                                flag <- getLine 
                                 if flag /= ""
                                     then void (system ("calc " ++ flag))
                                     else void (system ("calc"))
@@ -3311,7 +3311,7 @@ main = do
 
                             "2" -> do 
                                 putStr "\nEnter ncal flag: "
-                                flag <-getLine 
+                                flag <- getLine 
                                 if flag /= ""
                                     then void (system ("ncal " ++ flag))
                                     else void (system ("ncal"))
