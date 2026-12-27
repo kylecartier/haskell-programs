@@ -2151,11 +2151,127 @@ main = do
                             then void (system ("netstat " ++ flag))
                             else void (system ("netstat"))
 
-                    -- "6" -> do
+                    "6" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. install nmap"
+                        putStrLn "2. run nmap"
+                        putStrLn "3. uninstall nmap"        
 
+                        putStr "\nChoose an option: "
+                        nmap_option <- getLine
 
+                        case nmap_option of
+                            "1" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
 
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
 
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt install nmap"))
+
+                                    "2" -> void (system ("sudo dnf install nmap"))
+
+                                    "3" -> void (system ("sudo pacman -S nmap"))
+
+                                    _   -> exitSuccess
+
+                            "2" -> do
+                                putStrLn "\nCommands"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. list scan (hosts)"
+                                putStrLn "2. os scan"
+                                putStrLn "3. port scan"
+                                putStrLn "4. stealth scan"
+                                putStrLn "5. tcp scan"
+                                putStrLn "6. udp scan"
+                                putStrLn "7. version scan" 
+
+                                putStr "\nChoose an option: "
+                                nmap_command <- getLine
+
+                                case nmap_command of 
+                                    "1" -> do
+                                        putStr "Enter ip address: "
+                                        ip_address <- getLine
+                                        if ip_address /= ""
+                                            then void (system ("nmap -sL " ++ ip_address))
+                                            else exitSuccess
+
+                                    "2" -> do
+                                        putStr "Enter ip address: "
+                                        ip_address <- getLine
+                                        if ip_address /= ""
+                                            then void (system ("sudo nmap -O " ++ ip_address))
+                                            else exitSuccess
+
+                                    "3" -> do
+                                        putStrLn "\nCommands"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. scan port"
+                                        putStrLn "2. scan port range"
+
+                                        putStr "\nChoose an option: "
+                                        nmap_port_option <- getLine
+
+                                        case nmap_port_option of
+                                            "1" -> do
+                                                putStr "Enter ip address: "
+                                                ip_address <- getLine
+                                                putStr "Enter port: "
+                                                port_number <- getLine
+                                                case (ip_address, port_number) of
+                                                    result_of_command | ip_address /= "" && port_number /= "" -> void (system ("nmap "  ++ ip_address ++ " -sV -p " ++ port_number))
+
+                                                    _                                                         -> exitSuccess
+
+                                            "2" -> do
+                                                putStr "Enter ip address: "
+                                                ip_address <- getLine
+                                                putStr "Enter port range: "
+                                                port_number_range <- getLine
+                                                case (ip_address, port_number_range) of
+                                                    result_of_command | ip_address /= "" && '-' `elem` port_number_range -> void (system ("nmap " ++ ip_address ++ " -sV -p " ++ port_number_range))
+
+                                                    _                                                                    -> exitSuccess
+
+                                            _   -> exitSuccess
+
+                                    "4" -> do
+                                        putStr "Enter ip address: "
+                                        ip_address <- getLine
+                                        if ip_address /= ""
+                                            then void (system ("nmap -sS " ++ ip_address))
+                                            else exitSuccess
+
+                                    "5" -> do
+                                        putStr "Enter ip address: "
+                                        ip_address <- getLine
+                                        if ip_address /= ""
+                                            then void (system ("nmap -sT " ++ ip_address))
+                                            else exitSuccess
+
+                                    "6" -> do
+                                        putStr "Enter ip address: "
+                                        ip_address <- getLine
+                                        if ip_address /= ""
+                                            then void (system ("nmap -sU " ++ ip_address))
+                                            else exitSuccess
+
+                                    "7" -> do
+                                        putStr "Enter ip address: "
+                                        ip_address <- getLine
+                                        if ip_address /= ""
+                                            then void (system ("nmap -sV " ++ ip_address))
+                                            else exitSuccess
+
+                                    _   -> exitSuccess
+                    
                     -- "7" -> do
 
 
