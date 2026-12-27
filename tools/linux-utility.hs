@@ -1793,7 +1793,7 @@ main = do
 
                             _ -> exitSuccess
 
-
+                    -- "2" -> do
 
 
 
@@ -2447,16 +2447,16 @@ main = do
                                                 rule <- getLine
                                                 putStr "Want to allow, deny, limit, or reject the firewall rule?: "
                                                 command <- getLine
-                                                case command of 
-                                                    command | command == "Allow" || command == "allow"   -> void (system ("sudo ufw allow " ++ rule))
+                                                case (rule, command) of 
+                                                    result_of_command | command == "Allow" || command == "allow"   -> void (system ("sudo ufw allow " ++ rule))
                                                     
-                                                    command | command == "Deny" || command == "deny"     -> void (system ("sudo ufw deny " ++ rule))
+                                                    result_of_command | command == "Deny" || command == "deny"     -> void (system ("sudo ufw deny " ++ rule))
 
-                                                    command | command == "Limit" || command == "limit"   -> void (system ("sudo ufw limit " ++ rule))
+                                                    result_of_command | command == "Limit" || command == "limit"   -> void (system ("sudo ufw limit " ++ rule))
 
-                                                    command | command == "Reject" || command == "reject" -> void (system ("sudo ufw reject " ++ rule))
+                                                    result_of_command | command == "Reject" || command == "reject" -> void (system ("sudo ufw reject " ++ rule))
 
-                                                    _                                                    -> exitSuccess
+                                                    _                                                              -> exitSuccess
 
                                             "2" -> void (system ("sudo ufw disable"))
 
