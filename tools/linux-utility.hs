@@ -1783,11 +1783,11 @@ main = do
 
                             "2" -> do
                                 let input :: [String]
-                                    input = []
+                                    input = ["", " "]
                                 putStr "Enter file to modify: "
                                 file <- getLine
                                 case file of 
-                                    result_of_command | file /= "" -> void (system ("rm " ++ file))
+                                    result_of_command | file /= "" && file `notElem` input -> void (system ("rm " ++ file))
 
                                     result_of_command | file == "" || file `elem` input -> exitSuccess 
 
