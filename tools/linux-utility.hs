@@ -2291,10 +2291,63 @@ main = do
 
                                     _   -> exitSuccess
                             
-                    -- "7" -> do
+                    "7" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. install nslookup (bind9-dnsutils)"
+                        putStrLn "2. run nslookup"
+                        putStrLn "3. uninstall nslookup (bind9-dnsutils)"
 
+                        putStr "\nChoose an option: "
+                        nslookup_option <- getLine
 
+                        case nslookup_option of
+                            "1" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
 
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt install bind9-dnsutils"))
+
+                                    "2" -> void (system ("sudo dnf install bind9-dnsutils"))
+
+                                    "3" -> void (system ("sudo pacman -S bind9-dnsutils"))
+
+                                    _   -> exitSuccess
+
+                            "2" -> do
+                                putStr "Enter ip address or url: "
+                                ip_or_url <- getLine
+                                if ip_or_url /= ""
+                                    then void (system ("nslookup " ++ ip_or_url))
+                                    else exitSuccess
+
+                            "3" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt remove bind9-dnsutils"))
+
+                                    "2" -> void (system ("sudo dnf remove bind9-dnsutils"))
+
+                                    "3" -> void (system ("sudo pacman -Rns bind9-dnsutils"))
+
+                                    _   -> exitSuccess
+
+                            _   -> exitSuccess
 
                     "8" -> do
                         putStr "Enter ip address: "
@@ -2308,10 +2361,71 @@ main = do
 
                             _                                                     -> exitSuccess
 
-                    -- "9"  -> do
+                    "9"  -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. install tcpdump"
+                        putStrLn "2. run tcpdump"
+                        putStrLn "3. uninstall tcpdump"
+
+                        putStr "\nChoose an option: "
+                        tcpdump_option <- getLine
+
+                        case tcpdump_option of
+                            "1" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt install tcpdump"))
+
+                                    "2" -> void (system ("sudo dnf install tcpdump"))
+
+                                    "3" -> void (system ("sudo pacman -S tcpdump"))
+
+                                    _   -> exitSuccess
+
+                            "2" -> do
+                                putStr "Enter tcpdump flag: "
+                                flag <- getLine
+                                putStr "Enter network interface: "
+                                interface <- getLine
+                                case (flag, interface) of
+                                    result_of_command | flag /= "" && interface /= "" -> void (system ("sudo tcpdump " ++ flag ++ " " ++ interface))
+
+                                    result_of_command | flag /= "" && interface == "" -> void (system ("sudo tcpdump " ++ flag))
+
+                                    _                                                 -> void (system ("sudo tcpdump"))
+
+                            "3" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt remove tcpdump"))
+
+                                    "2" -> void (system ("sudo dnf remove tcpdump"))
+
+                                    "3" -> void (system ("sudo pacman -Rns tcpdump"))
+
+                                    _   -> exitSuccess
 
 
 
+
+                            _   -> exitSuccess
 
                     "10" -> do
                         putStr "Enter ip address: "
