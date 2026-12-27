@@ -304,29 +304,19 @@ main = do
                             "2" -> do
                                 putStrLn "\nCommands"
                                 putStrLn "-------------------------------------"
-                                putStrLn "1. history"
-                                putStrLn "2. history with numbers"
-                                putStrLn "3. pick a number in history (!)"
-                                putStrLn "4. run last command in history (!!)"
+                                putStrLn "1. clear out history"
+                                putStrLn "2. history"
+                                putStrLn "3. history with numbers"
 
                                 putStr "\nChoose an option: "
                                 history_command <- getLine
 
                                 case history_command of
-                                    "1" -> void (system ("history"))
+                                    "1" -> void (system ("history -c && > $HOME/.bash_history"))
 
-                                    "2" -> void (system ("cat -n $HOME/.bash_history"))
+                                    "2" -> void (system ("cat $HOME/.bash_history"))
 
-                                    "3" -> do
-                                        let symbol :: [String]
-                                            symbol = "," : "." : "/" : "//" : "<" : ">" : "?" : ";" : ":" : "'" : "\"" : "_" : "=" : "+" : "`" : "~" : "!" : "!!" : "@" : "#" : "$" : "%" : "^" : "&" : "*" : "()" : "(" : ")" : "\\" : "|" : "||" : []
-                                        putStr "Enter number: "
-                                        history_number <- getLine
-                                        if history_number `notElem` symbol && history_number /= ""
-                                            then void (system ("!" ++ history_number))
-                                            else exitSuccess
-
-                                    "4" -> void (system ("!!"))
+                                    "3" -> void (system ("cat -n $HOME/.bash_history"))
 
                                     _   -> exitSuccess
 
