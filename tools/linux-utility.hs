@@ -2271,7 +2271,7 @@ main = do
                                             else exitSuccess
 
                                     _   -> exitSuccess
-                                    
+
                             "3" -> do
                                 putStrLn "\nPackage Managers"
                                 putStrLn "-------------------------------------"
@@ -2296,25 +2296,36 @@ main = do
 
 
 
-                    -- "8" -> do
+                    "8" -> do
+                        putStr "Enter ip address: "
+                        address <- getLine
+                        putStr "How many packets to capture?: "
+                        packet_num <- getLine
+                        case (address, packet_num) of
+                            result_of_command | address /= "" && packet_num /= "" -> void (system ("ping -c" ++ packet_num ++ " " ++ address))
 
+                            result_of_command | address /= "" && packet_num == "" -> void (system ("ping " ++ address))
 
-
+                            _                                                     -> exitSuccess
 
                     -- "9"  -> do
 
 
 
 
-                    -- "10" -> do
+                    "10" -> do
+                        putStr "Enter ip address: "
+                        address <- getLine
+                        if address /= "" 
+                            then void (system ("traceroute " ++ address))
+                            else exitSuccess
 
-
-
-
-                    -- "11"  -> do
-
-
-
+                    "11"  -> do
+                        putStr "Enter an ip or url: "
+                        ip_url <- getLine
+                        if ip_url /= "" 
+                            then void (system ("whois " ++ ip_url))
+                            else exitSuccess
 
                     _   -> exitSuccess
 
