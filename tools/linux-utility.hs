@@ -1622,11 +1622,10 @@ main = do
 
                                 putStr "Enter timezone: "
                                 timezone <- getLine
-                                if timezone `elem` timezones
-                                    then void (system ("sudo timedatectl set-timezone " ++ timezone))
-                                    else void (system ("timedatectl"))
-
-                            _ -> exitSuccess
+                                case timezone of
+                                    result_of_command | timezone `elem` timezones -> void (system ("sudo timedatectl set-timezone " ++ timezone ++ " && echo " ++ timezone ++ " is now your new timezone!"))
+                                
+                                    result_of_command | timezone `notElem` timezones -> exitSuccess
 
                     "16" -> do
                         putStr "Enter top flag: "
