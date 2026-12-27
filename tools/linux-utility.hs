@@ -2144,8 +2144,42 @@ main = do
 
                             _   -> exitSuccess
                     
-                    -- "5" -> do
-                        
+                    "5" -> do
+                        putStr "Enter netstat flag: "
+                        flag <- getLine 
+                        if flag /= ""
+                            then void (system ("netstat " ++ flag))
+                            else void (system ("netstat"))
+
+                    -- "6" -> do
+
+
+
+
+                    -- "7" -> do
+
+
+
+
+                    -- "8" -> do
+
+
+
+
+                    -- "9"  -> do
+
+
+
+
+                    -- "10" -> do
+
+
+
+
+                    -- "11"  -> do
+
+
+
 
                     _   -> exitSuccess
 
