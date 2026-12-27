@@ -1756,8 +1756,8 @@ main = do
                                                 file <- getLine
                                                 putStr "Enter command to copy output to a file: "
                                                 command <- getLine
-                                                case file of
-                                                    file | file /= "" && command /= "" -> void (system (command ++ " > " ++ file))
+                                                case (file, command) of
+                                                    result_of_command | file /= "" && command /= "" -> void (system (command ++ " > " ++ file))
 
                                                     _ -> exitSuccess
 
@@ -1772,8 +1772,8 @@ main = do
                                                 file <- getLine
                                                 putStr "Enter new command to copy output to the file: "
                                                 command <- getLine
-                                                case file of 
-                                                    file | file /= "" && command /= "" -> void (system (command ++ " >> " ++ file))
+                                                case (file, command) of 
+                                                    result_of_command | file /= "" && command /= "" -> void (system (command ++ " >> " ++ file))
 
                                                     _ -> exitSuccess
 
