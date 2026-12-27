@@ -1865,7 +1865,7 @@ main = do
                                     case file of
                                         result_of_command | file /= "" && file `notElem` input -> void (system ("chmod " ++ perm ++ " " ++ file))
                                         
-                                        _                                                                -> exitSuccess
+                                        _                                                      -> exitSuccess
 
                                         else exitSuccess
 
@@ -1877,11 +1877,11 @@ main = do
                         putStr "Enter cat flag: "
                         flag <- getLine
                         case (file, flag) of
-                            result_of_command | file /= "" && flag /= "" -> void (system ("cat " ++ flag ++ " " ++ file))
+                            result_of_command | file /= "" && flag /= ""  -> void (system ("cat " ++ flag ++ " " ++ file))
 
                             result_of_command |  file /= "" && flag == "" -> void (system ("cat " ++ file))
 
-                            _                                            -> exitSuccess
+                            _                                             -> exitSuccess
 
                     "5" -> do
                         putStr "Enter grep flag: "
@@ -1895,7 +1895,7 @@ main = do
 
                             result_of_command | flag == "" && grep_file_dir /= "" && grep_words /= "" -> void (system ("grep \"" ++ grep_words ++ "\" " ++ grep_file_dir))
 
-                            _                                                                              -> exitSuccess
+                            _                                                                         -> exitSuccess
 
                     "6" -> do
                         putStr "Enter stat flag: "
