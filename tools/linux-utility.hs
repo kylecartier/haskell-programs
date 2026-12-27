@@ -227,8 +227,8 @@ main = do
                                         putStr "Enter lshw flag: "
                                         flag <- getLine
                                         if flag /= ""
-                                            then void (system ("lshw " ++ flag))
-                                            else void (system ("lshw"))
+                                            then void (system ("sudo lshw " ++ flag))
+                                            else void (system ("sudo lshw"))
 
                                     "3" -> do
                                         putStrLn "\nPackage Managers"
@@ -271,6 +271,8 @@ main = do
                                 if flag /= ""
                                     then void (system ("lsusb " ++ flag))
                                     else void (system ("lsusb"))
+
+                            _   -> exitSuccess
 
                     "9" -> do
                         putStrLn "\nCommands"
@@ -669,6 +671,12 @@ main = do
 
                                                     _   -> exitSuccess
 
+                                            "3" -> void (system ("sudo timeshift --list"))
+
+                                            "4" -> void (system ("timeshift --version"))
+
+                                            _   -> exitSuccess
+
                                     "3" -> do
                                         putStrLn "\nPackage Managers"
                                         putStrLn "-------------------------------------"
@@ -888,6 +896,8 @@ main = do
 
                                             _   -> exitSuccess  
 
+                                    _   -> exitSuccess
+
                             "4" -> do
                                 putStr "Do you have yay installed?: "
                                 yay <- getLine
@@ -1098,6 +1108,8 @@ main = do
                                             else exitSuccess
                                     service | service == "N" || service == "n" -> do
                                         void (system ("sudo systemctl --full"))
+
+                                    _                                          -> exitSuccess
 
                             _   -> exitSuccess
 
@@ -3019,7 +3031,7 @@ main = do
                                                 case firewalld_run_option of
                                                     "1" -> void (system ("sudo firewall-cmd --state")) 
 
-
+                                                    "2" -> void (system ("sudo systemctl enable --now firewalld"))
 
                                                     _   -> exitSuccess
 
