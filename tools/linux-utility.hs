@@ -111,7 +111,7 @@ main = do
                             "n" -> do
                                 void (system "hostnamectl")
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "5" -> do
                         putStr "Enter htop flag: "
@@ -144,7 +144,7 @@ main = do
                                     then void (system ("id " ++ flag))
                                     else void (system "id")
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
 
                     "7" -> do
@@ -221,7 +221,7 @@ main = do
 
                                             "3" -> void (system ("sudo pacman -S lshw"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                                     "2" -> do
                                         putStr "Enter lshw flag: "
@@ -247,7 +247,7 @@ main = do
 
                                             "3" -> void (system ("sudo pacman -Rns lshw"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                             "5" -> do
                                 putStr "Enter lsmem flag: "
@@ -326,7 +326,7 @@ main = do
 
                                     "4" -> void (system ("!!"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "3" -> do
                                 putStr "Enter journalctl flag: "
@@ -357,7 +357,7 @@ main = do
                                             void (system ("shutdown -r 1"))
                                             void (system ("echo " ++ shell ++ " will be the login shell upon reboot!"))
                                             else exitSuccess
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "5" -> do
                                 putStrLn "\nCommands"
@@ -396,7 +396,7 @@ main = do
                                                 void (system ("sudo systemctl enable --now NetworkManager"))
                                                 void (system ("sudo systemctl is-active NetworkManager && sudo systemctl is-enabled NetworkManager"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                                     "2" -> do
                                         putStrLn "\nCommands"
@@ -432,7 +432,7 @@ main = do
                                                     then void (system ("nmcli device connect " ++ interface))
                                                     else exitSuccess
 
-                                            _ -> exitSuccess        
+                                            _   -> exitSuccess        
 
                                     "3" -> do
                                         putStrLn "\nPackage Managers"
@@ -451,9 +451,9 @@ main = do
 
                                             "3" -> void (system ("sudo pacman -Rns network-manager"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "6" -> do
                                 putStrLn "\nPackage Managers"
@@ -487,7 +487,7 @@ main = do
                                             then void (system ("pacman -Ss " ++ package))
                                             else exitSuccess
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "7" -> do
                                 putStrLn "\nCommands"
@@ -540,7 +540,7 @@ main = do
 
                                                     "3" -> void (system ("sudo pacman -S ssh"))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
                                             "5" -> do
                                                 putStr "What is the username?: "
@@ -572,9 +572,9 @@ main = do
 
                                                     "3" -> void (system ("sudo pacman -Rns ssh"))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                                     "2" -> do 
                                         putStrLn "\nCommands"
@@ -601,9 +601,9 @@ main = do
 
                                             "5" -> void (system ("sudo systemctl stop ssh.socket"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "8" -> do
                                 putStrLn "\nCommands"
@@ -637,7 +637,7 @@ main = do
                                             
                                             "3" -> void (system ("sudo pacman -S timeshift"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                                     "2" -> do
                                         putStrLn "\nOptions"
@@ -667,7 +667,7 @@ main = do
 
                                                     "2" -> void (system ("sudo timeshift --delete-all"))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
                                     "3" -> do
                                         putStrLn "\nPackage Managers"
@@ -686,11 +686,11 @@ main = do
                                                 
                                             "3" -> void (system ("sudo pacman -Rns timeshift"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                                     "0" -> void (system ("sudo timeshift"))     
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "9" -> do
                                 putStrLn "\nPackage Managers"
@@ -714,7 +714,7 @@ main = do
                                         void (system ("sudo pacman -Syu"))
                                         void (system ("sudo pacman -Rns $(pacman -Qtdq)"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "10" -> do
                                 void (system ("cat /etc/os-release"))
@@ -737,7 +737,7 @@ main = do
                                     then void (system ("sudo visudo"))
                                     else exitSuccess
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "10" -> do
                         putStrLn "\nPackage Format"
@@ -790,7 +790,7 @@ main = do
                                             then putStrLn "There is no need for setup."
                                             else exitSuccess
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "2" -> do
                                 putStrLn "\nPackage Managers"
@@ -828,7 +828,7 @@ main = do
                                             then void (system ("sudo pacman -Rns " ++ package))
                                             else exitSuccess
                                     
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "3" -> do
                                 putStrLn "\nPackage Managers"
@@ -860,7 +860,7 @@ main = do
                                             "n" -> do
                                                 void (system ("sudo apt install snapd"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                                     "2" -> do
                                         putStr "Is snapd installed?: "
@@ -873,7 +873,7 @@ main = do
                                             "n" -> do
                                                 void (system ("sudo dnf install snapd"))
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                                     "3" -> do
                                         putStr "Is snapd installed?: "
@@ -886,7 +886,7 @@ main = do
                                             "n" -> do
                                                 void (system ("sudo pacman -S snapd"))
 
-                                            _ -> exitSuccess  
+                                            _   -> exitSuccess  
 
                             "4" -> do
                                 putStr "Do you have yay installed?: "
@@ -916,11 +916,11 @@ main = do
                                             "n" -> do
                                                 exitSuccess
 
-                                            _ -> exitSuccess                                             
+                                            _   -> exitSuccess                                             
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
                                 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "11" -> do
                         void (system ("pwd"))
@@ -953,7 +953,7 @@ main = do
                                     then putStrLn "Time is not in the correct format." 
                                     else void (system ("sudo reboot now"))                                 
 
-                            _ -> exitSuccess 
+                            _   -> exitSuccess 
 
                     "13" -> do
                         putStrLn "\nCommands"
@@ -983,7 +983,7 @@ main = do
                                     then putStrLn "Time is not in the correct format."
                                     else void (system ("sudo shutdown now"))                                     
 
-                            _ -> exitSuccess 
+                            _   -> exitSuccess 
 
                     "14" -> do 
                         putStrLn "\nCommands"
@@ -1099,7 +1099,7 @@ main = do
                                     service | service == "N" || service == "n" -> do
                                         void (system ("sudo systemctl --full"))
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "15" -> do  
                         putStrLn "\nCommands"
@@ -1688,7 +1688,7 @@ main = do
                                     then void (system ("sudo usermod -U " ++ user))
                                     else void (system ("sudo usermod -U root"))
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "20" -> do
                         putStr "Enter whoami flag: "
@@ -1697,7 +1697,7 @@ main = do
                             then void (system ("whoami " ++ flag))
                             else void (system ("whoami"))
                            
-                    _ -> exitSuccess
+                    _   -> exitSuccess
 
             -- Files and Directories
 
@@ -1758,9 +1758,9 @@ main = do
                                                 case (file, command) of
                                                     result_of_command | file /= "" && command /= "" -> void (system (command ++ " > " ++ file))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
                                     "3" -> do
                                         putStr "Do you want to append an existing file?: "
@@ -1774,11 +1774,11 @@ main = do
                                                 case (file, command) of 
                                                     result_of_command | file /= "" && command /= "" -> void (system (command ++ " >> " ++ file))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "2" -> do
                                 let input :: [String]
@@ -1790,7 +1790,7 @@ main = do
 
                                     result_of_command | file == "" || file `elem` input -> exitSuccess 
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "2" -> do
                         putStrLn "\nCommands"
@@ -1821,7 +1821,7 @@ main = do
 
                                     _                                                  -> exitSuccess  
                             
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "3" -> do
                         putStrLn "\nCommands"
@@ -1869,7 +1869,7 @@ main = do
 
                                         else exitSuccess
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "4" -> do
                         putStr "Enter file to read: "
@@ -1941,7 +1941,7 @@ main = do
                                     then void (system ("sudo vim " ++ file))
                                     else exitSuccess
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "8" -> do 
                         putStr "Enter tree flag: "
@@ -1967,7 +1967,7 @@ main = do
 
                             _                                            -> exitSuccess
 
-                    _ -> exitSuccess
+                    _   -> exitSuccess
             
             -- Networking Tools
 
@@ -1986,7 +1986,168 @@ main = do
                 putStrLn "10. traceroute"
                 putStrLn "11. whois"
 
+                putStr "\nChoose an option: "
+                network_tool <- getLine
 
+                case network_tool of
+                    "1" -> do
+                        putStr "Enter arp flag: "
+                        flag <- getLine     
+                        if flag /= ""
+                            then void (system ("arp " ++ flag))
+                            else void (system ("arp"))
+
+                    "2" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. install dig (bind9-dnsutils)"
+                        putStrLn "2. run dig"
+                        putStrLn "3. uninstall dig (bind9-dnsutils)"
+
+                        putStr "\nChoose an option: "
+                        dig_option <- getLine
+
+                        case dig_option of
+                            "1" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt install bind9-dnsutils"))
+
+                                    "2" -> void (system ("sudo dnf install bind9-dnsutils"))
+
+                                    "3" -> void (system ("sudo pacman -S bind9-dnsutils"))
+
+                                    _   -> exitSuccess
+
+                            "2" -> do
+                                putStr "Enter ip address or url: "
+                                ip_or_url <- getLine
+                                if ip_or_url /= ""
+                                    then void (system ("dig " ++ ip_or_url))
+                                    else exitSuccess
+
+                            "3" -> do 
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt remove bind9-dnsutils"))
+
+                                    "2" -> void (system ("sudo dnf remove bind9-dnsutils"))
+
+                                    "3" -> void (system ("sudo pacman -Rns bind9-dnsutils"))
+
+                                    _   -> exitSuccess
+
+                            _   -> exitSuccess
+
+                    "3" -> do
+                        putStrLn "\nAvailable Network Interfaces"
+                        putStrLn "-------------------------------------"
+                        void (system ("ls -1 /sys/class/net | cat -n"))
+                        putStr "\nChoose an option: "
+                        interface <- getLine
+                        case interface of 
+                            "1" -> void (system ("ifconfig $(ls -1 /sys/class/net | sed -n " ++ interface ++ "p)"))
+
+                            "2" -> void (system ("ifconfig $(ls -1 /sys/class/net | sed -n " ++ interface ++ "p)"))
+
+                            "3" -> void (system ("ifconfig $(ls -1 /sys/class/net | sed -n " ++ interface ++ "p)"))
+
+                            "4" -> void (system ("ifconfig $(ls -1 /sys/class/net | sed -n " ++ interface ++ "p)"))
+
+                            "5" -> void (system ("ifconfig $(ls -1 /sys/class/net | sed -n " ++ interface ++ "p)"))
+
+                            _   -> void (system ("ifconfig"))
+
+                    "4" -> do
+                        putStrLn "\nCommands"
+                        putStrLn "-------------------------------------"
+                        putStrLn "1. addr show"
+                        putStrLn "2. link set"
+                        putStrLn "3. link show"
+                        putStrLn "4. route show"  
+
+                        putStr "\nChoose an option: "
+                        ip_command <- getLine
+
+                        case ip_command of
+                            "1" -> do
+                                putStr "\nAvailable Network Interfaces"
+                                putStr "-------------------------------------"
+                                void (system ("ip -br addr show"))
+                                putStr "\nChoose an option: "
+                                interface <- getLine
+                                if interface /= ""
+                                    then void (system ("ip addr show " ++ interface))
+                                    else void (system ("ip addr show"))
+
+                            "2" -> do
+                                putStr "\nAvailable Network Interfaces"
+                                putStr "-------------------------------------"
+                                void (system ("ip -br addr show"))
+                                putStr "\nChoose an option: "
+                                interface <- getLine
+                                putStr "Have interface up or down?: "
+                                up_or_down <- getLine
+                                case (interface, up_or_down) of
+                                    result_of_command | interface /= "" && up_or_down /= "up"   -> do
+                                        void (system ("sudo ip link set " ++ interface ++ " up"))
+                                        void (system ("echo" ++ interface ++ " is now up!"))
+
+                                    result_of_command | interface /= "" && up_or_down /= "down" -> do
+                                        void (system ("sudo ip link set " ++ interface ++ " down"))
+                                        void (system ("echo" ++ interface ++ " is now down!"))
+
+                                    _                                                           -> exitSuccess
+
+                            "3" -> do
+                                putStrLn "\nAvailable Network Interfaces"
+                                putStrLn "-------------------------------------"
+                                void (system ("ip -br addr show"))
+                                putStr "\nChoose an option: "
+                                interface <- getLine
+                                if interface /= ""
+                                    then void (system ("ip link show " ++ interface))
+                                    else void (system ("ip link show"))
+
+                            "4" -> do
+                                let input :: [String]
+                                    input = " " : []
+                                putStr "\nAvailable Network Interfaces"
+                                putStr "-------------------------------------"
+                                void (system ("ip -br addr show"))
+                                putStr "\nChoose an option: "
+                                interface <- getLine
+                                case interface of 
+                                    result_of_command | interface /= "" && interface /= "lo"      -> void (system ("ip route show dev " ++ interface))
+
+                                    result_of_command | interface /= "" && interface == "lo"      -> void (system ("ip route show table local dev" ++ interface))
+
+                                    result_of_command | interface == "" || interface `elem` input -> void (system ("ip route show")) 
+
+                                    _                                                             -> exitSuccess                                           
+
+                            _   -> exitSuccess
+                    
+                    -- "5" -> do
+                        
+
+                    _   -> exitSuccess
 
             -- Scripts
             
@@ -2029,7 +2190,7 @@ main = do
                                     void (system ("yay -Sc --aur"))
                                 "2" -> do
                                     void (system ("sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3"))
-                                _ -> exitSuccess
+                                _   -> exitSuccess
                         when (next_dns == "Y" || next_dns == "y") $
                             void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
                         when (ms_fonts == "Y" || ms_fonts == "y") $  
@@ -2079,7 +2240,7 @@ main = do
                                             void (system ("sudo usermod -aG vboxusers $USER"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        _ -> exitSuccess
+                                        _   -> exitSuccess
                                 wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
                                     void (system ("sudo pacman -S --needed git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
@@ -2118,8 +2279,8 @@ main = do
                                             void (system ("sudo usermod -aG vboxusers $USER"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        _ -> exitSuccess
-                                _ -> exitSuccess
+                                        _   -> exitSuccess
+                                _   -> exitSuccess
 
                     -- Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
                     -- Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
@@ -2224,7 +2385,7 @@ main = do
                                     void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
                                     void (system ("sudo updatedb"))
                                     void (system ("sudo shutdown -r 1"))
-                                _ -> exitSuccess
+                                _   -> exitSuccess
         
                     -- Rocky Linux script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
                     -- Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
@@ -2324,7 +2485,7 @@ main = do
                                             void (system ("sudo dnf install timeshift geany vlc ghc gparted "))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        _ -> exitSuccess
+                                        _   -> exitSuccess
                                 wallpapers | wallpapers == "N" || wallpapers == "n" -> do
                                     void (system ("sudo dnf install git"))
                                     -- void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
@@ -2380,8 +2541,8 @@ main = do
                                             void (system ("sudo dnf install timeshift geany vlc ghc gparted "))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        _ -> exitSuccess
-                                _ -> exitSuccess
+                                        _   -> exitSuccess
+                                _   -> exitSuccess
 
                     -- Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
 
@@ -2483,14 +2644,14 @@ main = do
                                     void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
                                     void (system ("sudo updatedb"))
                                     void (system ("sudo shutdown -r 1"))
-                                _ -> exitSuccess
+                                _   -> exitSuccess
 
 
 
 
 
 
-                    _ -> exitSuccess
+                    _   -> exitSuccess
 
             -- Security Tools
 
@@ -2552,7 +2713,7 @@ main = do
                                                     
                                                     "3" -> void (system ("sudo pacman -S firewalld"))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
                                             "2" -> do                                          -- Add this section to Python linux utility and put firewalld options in menu 
                                                 putStrLn "1. check firewalld status"
@@ -2566,7 +2727,7 @@ main = do
 
 
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
                                             "3" -> do 
                                                 putStrLn "\nPackage Managers"
@@ -2585,10 +2746,10 @@ main = do
                                                     
                                                     "3" -> void (system ("sudo pacman -Rns firewalld"))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
 
                                     --"2" -> do
@@ -2661,7 +2822,7 @@ main = do
 
                                                     "3" -> void (system ("sudo pacman -S ufw"))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
                                             "6" -> do
                                                 putStrLn "\nPackage Managers"
@@ -2680,7 +2841,7 @@ main = do
 
                                                     "3" -> void (system ("sudo pacman -S gufw"))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
                                             "7" -> do
                                                 putStrLn "\nPackage Managers"
@@ -2699,7 +2860,7 @@ main = do
 
                                                     "3" -> void (system ("sudo pacman Rns ufw"))
 
-                                                    _ -> exitSuccess  
+                                                    _   -> exitSuccess  
 
                                             "8" -> do 
                                                 putStrLn "\nPackage Managers"
@@ -2718,13 +2879,13 @@ main = do
 
                                                     "3" -> void (system ("sudo pacman -Rns gufw"))
 
-                                                    _ -> exitSuccess
+                                                    _   -> exitSuccess
 
-                                            _ -> exitSuccess
+                                            _   -> exitSuccess
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
-                            _ -> exitSuccess            
+                            _   -> exitSuccess            
 
                     "2" -> do
                         putStrLn "\nOffensive Tools"
@@ -2734,7 +2895,7 @@ main = do
 
 
 
-                    _ -> exitSuccess 
+                    _   -> exitSuccess 
 
             -- Utilities
 
@@ -2785,7 +2946,7 @@ main = do
 
                                     "3" -> void (system ("sudo pacman -S calc"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "2" -> do 
                                 putStr "\nEnter calc flag: "
@@ -2811,9 +2972,9 @@ main = do
 
                                     "3" -> void (system ("sudo pacman -Rns calc"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "3" -> do 
                         putStrLn "\nOptions"
@@ -2843,7 +3004,7 @@ main = do
 
                                     "3" -> void (system ("sudo pacman -S bsdmainutils"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "2" -> do 
                                 putStr "\nEnter ncal flag: "
@@ -2869,9 +3030,9 @@ main = do
 
                                     "3" -> void (system ("sudo pacman -Rns bsdmainutils"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
 
                     "4" -> do 
                         putStrLn "nOptions"
@@ -2906,7 +3067,7 @@ main = do
 
                                     "3" -> void (system ("sudo pacman -S rofi"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "2" -> do
                                 putStrLn "\nOptions"
@@ -2928,7 +3089,7 @@ main = do
 
                                     "4" -> void (system ("rofi-theme-selector"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
                             "3" -> do 
                                 putStrLn "\nPackage Managers"
@@ -2947,11 +3108,11 @@ main = do
 
                                     "3" -> void (system ("sudo pacman -Rns rofi"))
 
-                                    _ -> exitSuccess
+                                    _   -> exitSuccess
 
-                            _ -> exitSuccess
+                            _   -> exitSuccess
                     
-                    _ -> exitSuccess
+                    _   -> exitSuccess
 
             -- Man Page
 
