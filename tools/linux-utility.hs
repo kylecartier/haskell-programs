@@ -2483,19 +2483,28 @@ main = do
                     "1" -> do
                         putStrLn "\npost installation scripts"
                         putStrLn "-------------------------------------"
-                        putStrLn "1. EndeavourOS post installation"
-                        putStrLn "2. Linux Mint post installation"
-                        putStrLn "3. Rocky Linux 9 post installation"
-                        putStrLn "4. Ubuntu post installation"
+                        putStrLn "1. Debian post installation"
+                        putStrLn "2. EndeavourOS post installation"
+                        putStrLn "3. Fedora post installation"
+                        putStrLn "4. Linux Mint post installation"
+                        putStrLn "5. Rocky Linux 9 post installation"
+                        putStrLn "6. Ubuntu post installation"
 
                         putStr "\nChoose an option: "
                         post_install_script <- getLine
 
                         case post_install_script of
 
-                            -- EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script and download all wallpapers)
+                            -- Debian script 
 
                             "1" -> do
+                                void (system ("sudo apt update && sudo apt upgrade"))
+                                void (system ("sudo apt autoremove"))
+
+
+                            -- EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script and download all wallpapers)
+
+                            "2" -> do
                                 void (system ("sudo pacman -Syu && yay -Sua"))
                                 void (system ("yay -Yc --noconfirm"))
                                 -- void (system ("sudo pacman -Rns $(pacman -Qtdq)"))
@@ -2611,10 +2620,16 @@ main = do
                                                 _   -> exitSuccess
                                         _   -> exitSuccess
 
+                            -- Fedora script
+                            
+                            "3" -> do
+                                void (system ("sudo dnf update && sudo dnf autoremove"))
+
+
                             -- Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
                             -- Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
 
-                            "2" -> do
+                            "4" -> do
                                 void (system ("sudo apt update && sudo apt upgrade"))
                                 void (system ("sudo apt autoremove"))
                                 void (system ("sudo apt install --no-upgrade mint-meta-codecs"))
@@ -2720,7 +2735,7 @@ main = do
                             -- Rocky Linux 9 script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
                             -- Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
 
-                            "3" -> do
+                            "5" -> do
                                 void (system ("sudo dnf update && sudo dnf autoremove"))   
                                 putStr "Do you want to clear package cache?: "
                                 clear_cache <- getLine
@@ -2876,7 +2891,7 @@ main = do
 
                             -- Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
 
-                            "4" -> do
+                            "6" -> do
                                 void (system ("sudo apt update && sudo apt upgrade"))
                                 void (system ("sudo apt autoremove"))
                                 void (system ("sudo apt install ubuntu-restricted-extras"))
@@ -2990,34 +3005,66 @@ main = do
                             "1" -> do 
                                 putStrLn "\nDistributions"
                                 putStrLn "-------------------------------------"
-                                putStrLn "1. EndeavourOS"
-                                putStrLn "2. Linux Mint"
-                                putStrLn "3. Ubuntu"
+                                putStrLn "1. Debian"
+                                putStrLn "2. EndeavourOS"
+                                putStrLn "3. Fedora"
+                                putStrLn "4. Linux Mint"
 
                                 putStr "\nChoose an option: "
                                 package_manager <- getLine
 
                                 case package_manager of
                                     "1" -> do
-                                        void (system ("sudo pacman -S "))
+                                        void (system ("sudo apt update && sudo apt autoremove"))   
 
 
                                     "2" -> do
-                                        void (system ("sudo apt install "))    
+                                        void (system ("sudo pacman -Syu && yay -Sua"))
+                                        void (system ("yay -Yc --noconfirm"))
+
+
+                                    "3" -> do
+                                        void (system ("sudo dnf update && sudo dnf autoremove"))
+
+
+                                    "4" -> do
+                                        void (system ("sudo apt update && sudo apt autoremove")) 
     
                                     
-                                    "3" -> do
-                                        void (system ("sudo apt install "))
-
-
                                     _   -> exitSuccess
 
+                            "2" -> do 
+                                putStrLn "\nDistributions"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. Debian"
+                                putStrLn "2. EndeavourOS"
+                                putStrLn "3. Fedora"
+                                putStrLn "4. Linux Mint"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> do
+                                        void (system ("sudo apt update && sudo apt autoremove"))   
 
 
+                                    "2" -> do
+                                        void (system ("sudo pacman -Syu && yay -Sua"))
+                                        void (system ("yay -Yc --noconfirm"))
 
 
+                                    "3" -> do
+                                        void (system ("sudo dnf update && sudo dnf autoremove"))
 
 
+                                    "4" -> do
+                                        void (system ("sudo apt update && sudo apt autoremove")) 
+    
+                                    
+                                    _   -> exitSuccess
+
+                            _ -> exitSuccess
 
                     _   -> exitSuccess
 
