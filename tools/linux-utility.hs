@@ -2266,8 +2266,6 @@ main = do
 
                                             _   -> exitSuccess
 
-                                        _   -> exitSuccess
-
                                     "4" -> do
                                         putStr "Enter ip address: "
                                         ip_address <- getLine
