@@ -2993,7 +2993,7 @@ main = do
                                         _   -> exitSuccess
 
                     "2" -> do
-                        putStrLn "\nwindow manager configs"
+                        putStrLn "\nWindow Manager Configs"
                         putStrLn "-------------------------------------"
                         putStrLn "1. Qtile"
                         putStrLn "2. XMonad"
