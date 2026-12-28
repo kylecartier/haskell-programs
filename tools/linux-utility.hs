@@ -2983,7 +2983,34 @@ main = do
                         putStrLn "1. Qtile"
                         putStrLn "2. XMonad"
 
+                        putStr "\nChoose an option: "
+                        window_manager <- getLine
 
+                        case window_manager of
+                            "1" -> do 
+                                putStrLn "\nDistributions"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. EndeavourOS"
+                                putStrLn "2. Linux Mint"
+                                putStrLn "3. Ubuntu"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> do
+                                        void (system ("sudo pacman -S "))
+
+
+                                    "2" -> do
+                                        void (system ("sudo apt install "))    
+    
+                                    
+                                    "3" -> do
+                                        void (system ("sudo apt install "))
+
+
+                                    _   -> exitSuccess
 
 
 
