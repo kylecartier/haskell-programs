@@ -307,13 +307,13 @@ main = do
                                 putStrLn "1. clear out .bash_history"
                                 putStrLn "2. history"
                                 putStrLn "3. history with numbers"
-                                putStrLn "4. sudo history commands via journalctl"
+                                putStrLn "4. search for sudo history commands via journalctl"
 
                                 putStr "\nChoose an option: "
                                 history_command <- getLine
 
                                 case history_command of
-                                    "1" -> void (system ("history -c && > $HOME/.bash_history "))
+                                    "1" -> void (system ("history -c && > $HOME/.bash_history"))
 
                                     "2" -> void (system ("cat $HOME/.bash_history"))
 
@@ -329,7 +329,7 @@ main = do
                                 putStr "Enter service: "
                                 service <- getLine
                                 if flag /= "" && service /= ""
-                                    then void (system ("journalctl " ++ flag ++ " " ++ service))
+                                    then void (system ("sudo journalctl " ++ flag ++ " " ++ service))
                                     else if flag /= "" && service == ""
                                     then void (system ("sudo journalctl " ++ flag))
                                     else void (system ("sudo journalctl"))
