@@ -2991,7 +2991,8 @@ main = do
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
                                         _   -> exitSuccess
-
+                            _   -> exitSuccess
+                            
                     "2" -> do
                         putStrLn "\nWindow Manager Configs"
                         putStrLn "-------------------------------------"
