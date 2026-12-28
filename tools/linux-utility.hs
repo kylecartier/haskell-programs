@@ -42,7 +42,7 @@ main = do
         let exit_string :: [String]
             exit_string = []
 
-        -- Prompt's user to enter a category or exit
+        -- Prompts user to enter a category or exit
 
         putStr "\nChoose an option: "
         category <- getLine
