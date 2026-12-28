@@ -299,7 +299,7 @@ main = do
                                 flag <- getLine
                                 if flag /= ""
                                     then void (system ("sudo dmesg " ++ flag))
-                                    else void (system ("sudo dmesg"))             -- Change to sudo in Python Linux Utility!
+                                    else void (system ("sudo dmesg"))           
 
                             "2" -> do
                                 putStrLn "\nCommands"
@@ -751,7 +751,7 @@ main = do
                         putStr "\nChoose an option: "
                         package_format <- getLine
 
-                        case package_format of                 -- Change from package to package_format in Python linux utility!
+                        case package_format of                 
                             "1" -> do
                                 putStr "Is flathub installed?: "
                                 flatpak_installed <- getLine
@@ -802,13 +802,13 @@ main = do
 
                                 putStr "\nChoose an option: "
                                 package_manager <- getLine
-                                putStr "Enter name of package: "
-                                package <- getLine
-                                putStr "Want to install or remove package?: "
-                                command <- getLine
 
-                                case package_manager of                                                -- Add package to if statement in python linux utility!
+                                case (package_manager) of                                               
                                     "1" -> do
+                                        putStr "Enter name of package: "
+                                        package <- getLine
+                                        putStr "Want to install or remove package?: "
+                                        command <- getLine
                                         if command == "install" && package /= ""
                                             then void (system ("sudo apt install " ++ package))
                                             else if command == "remove" && package /= ""
@@ -816,6 +816,10 @@ main = do
                                             else exitSuccess
 
                                     "2" -> do
+                                        putStr "Enter name of package: "
+                                        package <- getLine
+                                        putStr "Want to install or remove package?: "
+                                        command <- getLine
                                         if command == "install" && package /= ""
                                             then void (system ("sudo dnf install " ++ package))
                                             else if command == "remove" && package /= ""
@@ -823,6 +827,10 @@ main = do
                                             else exitSuccess
 
                                     "3" -> do
+                                        putStr "Enter name of package: "
+                                        package <- getLine
+                                        putStr "Want to install or remove package?: "
+                                        command <- getLine
                                         if command == "install" && package /= ""
                                             then void (system ("sudo pacman -S " ++ package))
                                             else if command == "remove" && package /= ""
@@ -909,14 +917,18 @@ main = do
                                             else exitSuccess
 
                                     "n" -> do 
-                                        putStr "Do you want to install yay?: "     -- Add this section to the Python linux utility!
+                                        putStr "Do you want to install yay?: "     
                                         yay <- getLine
                                         case yay of 
                                             "y" -> do 
                                                 void (system ("sudo pacman -S --needed git base-devel"))
-                                                void (system ("git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .. && echo '\n Yay is now installed!' && yay --version"))
+                                                void (system ("git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .."))
+                                                putStrLn "echo Yay is now installed!"
+                                                putStrLn "yay --version"
 
                                             "n" -> do
+                                                putStrLn "echo Yay is now installed!"
+                                                putStrLn "yay --version"
                                                 exitSuccess
 
                                             _   -> exitSuccess                                             
