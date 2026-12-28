@@ -2477,9 +2477,9 @@ main = do
                 putStrLn "2. window managers"
 
                 putStr "\nChoose an option: "
-                run_script <- getLine
+                run_script_and_config <- getLine
 
-                case run_script of
+                case run_script_and_config of
                     "1" -> do
                         putStrLn "\npost installation scripts"
                         putStrLn "-------------------------------------"
