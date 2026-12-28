@@ -2481,7 +2481,7 @@ main = do
 
                 case run_script_and_config of
                     "1" -> do
-                        putStrLn "\npost installation scripts"
+                        putStrLn "\nPost Installation Scripts"
                         putStrLn "-------------------------------------"
                         putStrLn "1. Debian post installation"
                         putStrLn "2. EndeavourOS post installation"
@@ -3042,9 +3042,9 @@ main = do
                                 putStrLn "4. Linux Mint"
 
                                 putStr "\nChoose an option: "
-                                package_manager <- getLine
+                                distribution <- getLine
 
-                                case package_manager of
+                                case distribution of
                                     "1" -> do
                                         void (system ("sudo apt update && sudo apt autoremove"))   
 
