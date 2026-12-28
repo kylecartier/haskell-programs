@@ -1115,7 +1115,7 @@ main = do
                                             then void (system ("sudo systemctl --full | grep -n " ++ service))
                                             else exitSuccess
                                     service | service == "N" || service == "n" -> do
-                                        void (system ("sudo systemctl --full"))
+                                        void (system ("sudo systemctl --full | cat -n | less"))
 
                                     _                                          -> exitSuccess
 
