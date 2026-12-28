@@ -249,6 +249,8 @@ main = do
 
                                             _   -> exitSuccess
 
+                                    _   -> exitSuccess
+
                             "5" -> do
                                 putStr "Enter lsmem flag: "
                                 flag <- getLine
@@ -923,12 +925,11 @@ main = do
                                             "y" -> do 
                                                 void (system ("sudo pacman -S --needed git base-devel"))
                                                 void (system ("git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .."))
-                                                putStrLn "echo Yay is now installed!"
-                                                putStrLn "yay --version"
+                                                putStrLn "Yay is now installed!"
+                                                void (system ("yay --version"))
 
                                             "n" -> do
-                                                putStrLn "echo Yay is now installed!"
-                                                putStrLn "yay --version"
+                                                putStrLn "Yay won't be installed."
                                                 exitSuccess
 
                                             _   -> exitSuccess                                             
@@ -1640,9 +1641,13 @@ main = do
                                 putStr "Enter timezone: "
                                 timezone <- getLine
                                 case timezone of
-                                    result_of_command | timezone `elem` timezones -> void (system ("sudo timedatectl set-timezone " ++ timezone ++ " && echo " ++ timezone ++ " is now your new timezone!"))
+                                    result_of_command | timezone `elem` timezones    -> void (system ("sudo timedatectl set-timezone " ++ timezone ++ " && echo " ++ timezone ++ " is now your new timezone!"))
                                 
                                     result_of_command | timezone `notElem` timezones -> exitSuccess
+
+                                    _                                                -> exitSuccess
+                           
+                            _   -> exitSuccess
 
                     "16" -> do
                         putStr "Enter top flag: "
@@ -1680,30 +1685,32 @@ main = do
                             "1" -> do
                                 putStr "Enter user: "
                                 user <- getLine
-                                if user /= "root"
+                                if user /= ""
                                     then void (system ("passwd " ++ user))
-                                    else void (system ("passwd root"))
+                                    else exitSuccess
 
                             "2" -> do
                                 putStr "Enter user: "
                                 user <- getLine
-                                if user /= "root"
+                                if user /= ""
                                     then void (system ("sudo usermod -L " ++ user))
-                                    else void (system ("sudo usermod -L root"))
+                                    else exitSuccess
                             
                             "3" -> do
                                 putStr "Enter user: "
                                 user <- getLine
-                                if user /= "root"
+                                if user /= "" && user /= "root"
                                     then void (system ("su " ++ user))
-                                    else void (system ("su"))
+                                    else if user == "root"
+                                    then void (system ("su"))
+                                    else exitSuccess
 
                             "4" -> do
                                 putStr "Enter user: "
                                 user <- getLine
-                                if user /= "root"
+                                if user /= ""
                                     then void (system ("sudo usermod -U " ++ user))
-                                    else void (system ("sudo usermod -U root"))
+                                    else exitSuccess
 
                             _   -> exitSuccess
 
@@ -2259,6 +2266,8 @@ main = do
 
                                             _   -> exitSuccess
 
+                                        _   -> exitSuccess
+
                                     "4" -> do
                                         putStr "Enter ip address: "
                                         ip_address <- getLine
@@ -2307,6 +2316,8 @@ main = do
                                     "3" -> void (system ("sudo pacman -Rns nmap"))
 
                                     _   -> exitSuccess
+
+                            _   -> exitSuccess
                             
                     "7" -> do
                         putStrLn "\nCommands"
@@ -2464,7 +2475,7 @@ main = do
                 putStrLn "-------------------------------------"
                 putStrLn "1. EndeavourOS post installation"
                 putStrLn "2. Linux Mint post installation"
-                putStrLn "3. Rocky Linux post installation"
+                putStrLn "3. Rocky Linux 9 post installation"
                 putStrLn "4. Ubuntu post installation"
 
                 putStr "\nChoose an option: "
@@ -2665,6 +2676,7 @@ main = do
                                     void (system ("sudo updatedb"))
                                     void (system ("sudo shutdown -r 1"))
                                 wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
+                                    void (system ("sudo apt install --no-upgrade git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
@@ -2695,7 +2707,7 @@ main = do
                                     void (system ("sudo shutdown -r 1"))
                                 _   -> exitSuccess
         
-                    -- Rocky Linux script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
+                    -- Rocky Linux 9 script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
                     -- Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
 
                     "3" -> do
@@ -2925,6 +2937,7 @@ main = do
                                     void (system ("sudo updatedb"))
                                     void (system ("sudo shutdown -r 1"))
                                 wallpapers | wallpapers == "N" || wallpapers == "n" -> do
+                                    void (system ("sudo apt install --no-upgrade git"))
                                     void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                     void (system ("sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  "))
                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
@@ -3086,15 +3099,15 @@ main = do
                                                 putStr "Want to allow, deny, limit, or reject the firewall rule?: "
                                                 command <- getLine
                                                 case (rule, command) of 
-                                                    result_of_command | command == "Allow" || command == "allow"   -> void (system ("sudo ufw allow " ++ rule))
+                                                    result_of_command | rule /= "" && (command == "Allow" || command == "allow")   -> void (system ("sudo ufw allow " ++ rule))
                                                     
-                                                    result_of_command | command == "Deny" || command == "deny"     -> void (system ("sudo ufw deny " ++ rule))
+                                                    result_of_command | rule /= "" && (command == "Deny" || command == "deny")     -> void (system ("sudo ufw deny " ++ rule))
 
-                                                    result_of_command | command == "Limit" || command == "limit"   -> void (system ("sudo ufw limit " ++ rule))
+                                                    result_of_command | rule /= "" && (command == "Limit" || command == "limit")   -> void (system ("sudo ufw limit " ++ rule))
 
-                                                    result_of_command | command == "Reject" || command == "reject" -> void (system ("sudo ufw reject " ++ rule))
+                                                    result_of_command | rule /= "" && (command == "Reject" || command == "reject") -> void (system ("sudo ufw reject " ++ rule))
 
-                                                    _                                                              -> exitSuccess
+                                                    _                                                                              -> exitSuccess
 
                                             "2" -> void (system ("sudo ufw disable"))
 
@@ -3310,7 +3323,7 @@ main = do
 
                                     "2" -> void (system ("sudo dnf install ncal"))
 
-                                    "3" -> void (system ("sudo pacman -S bsdmainutils"))
+                                    "3" -> void (system ("yay -S bsdmainutils"))
 
                                     _   -> exitSuccess
 
@@ -3336,7 +3349,7 @@ main = do
 
                                     "2" -> void (system ("sudo dnf remove ncal"))
 
-                                    "3" -> void (system ("sudo pacman -Rns bsdmainutils"))
+                                    "3" -> void (system ("yay -Rns bsdmainutils"))
 
                                     _   -> exitSuccess
 
