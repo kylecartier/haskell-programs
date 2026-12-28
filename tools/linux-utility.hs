@@ -37,10 +37,12 @@ main = do
         putStrLn "-                                                 -"
         putStrLn "---------------------------------------------------"
 
-        -- Prompts user to enter a category or exit
+        -- Exit list
 
         let exit_string :: [String]
             exit_string = []
+
+        -- Prompt's user to enter a category or exit
 
         putStr "\nChoose an option: "
         category <- getLine
