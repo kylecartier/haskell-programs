@@ -2981,7 +2981,7 @@ main = do
                         putStrLn "\nwindow manager scripts"
                         putStrLn "-------------------------------------"
                         putStrLn "1. Qtile"
-                        putStrLn "2. XMondad"
+                        putStrLn "2. XMonad"
 
 
 
