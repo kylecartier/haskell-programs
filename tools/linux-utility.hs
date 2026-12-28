@@ -2473,8 +2473,8 @@ main = do
             "4" -> do
                 putStrLn "\nScripts and Configs"
                 putStrLn "-------------------------------------"
-                putStrLn "1. post installation"
-                putStrLn "2. window managers"
+                putStrLn "1. post installation scripts"
+                putStrLn "2. window manager configs"
 
                 putStr "\nChoose an option: "
                 run_script_and_config <- getLine
