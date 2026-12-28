@@ -27,7 +27,7 @@ main = do
         putStrLn "-             1. Administration                   -"
         putStrLn "-             2. Files and Directories            -"
         putStrLn "-             3. Networking                       -"
-        putStrLn "-             4. Scripts                          -"
+        putStrLn "-             4. Scripts and Configs              -"
         putStrLn "-             5. Security                         -"
         putStrLn "-             6. Utilities                        -"
         putStrLn "-                                                 -"
@@ -2471,7 +2471,7 @@ main = do
             -- Scripts
             
             "4" -> do
-                putStrLn "\nScripts"
+                putStrLn "\nScripts and Configs"
                 putStrLn "-------------------------------------"
                 putStrLn "1. post installation"
                 putStrLn "2. window managers"
@@ -2978,7 +2978,7 @@ main = do
                                         _   -> exitSuccess
 
                     "2" -> do
-                        putStrLn "\nwindow manager scripts"
+                        putStrLn "\nwindow manager configs"
                         putStrLn "-------------------------------------"
                         putStrLn "1. Qtile"
                         putStrLn "2. XMonad"
