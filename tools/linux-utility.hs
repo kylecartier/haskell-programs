@@ -2478,7 +2478,7 @@ main = do
 
                     _   -> exitSuccess
 
-            -- Scripts
+            -- Scripts and Configs
             
             "4" -> do
                 putStrLn "\nScripts and Configs"
