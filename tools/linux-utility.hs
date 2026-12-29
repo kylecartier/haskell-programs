@@ -37,11 +37,6 @@ main = do
         putStrLn "-                                                 -"
         putStrLn "---------------------------------------------------"
 
-        -- Exit list
-
-        let exit_string :: [String]
-            exit_string = []
-
         -- Prompts user to enter a category or exit
 
         putStr "\nChoose an option: "
@@ -3657,9 +3652,8 @@ main = do
                     putStrLn (command ++ " not found in command list")
                     exitSuccess
 
-            -- Exit guard
+            -- Exit 
 
-            exit | exit `notElem` exit_string -> exitSuccess
-            _                                 -> exitSuccess
+            _ -> exitSuccess
 
 -- End of Code
