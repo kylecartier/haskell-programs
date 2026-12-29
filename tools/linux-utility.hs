@@ -1702,8 +1702,8 @@ main = do
                                 user <- getLine
                                 if user /= "" && user /= "root"
                                     then void (system ("sudo usermod -L " ++ user))
-                                    else if user /= "" && user /= "root"
-                                    then void (system ("sudo usermod -L " ++ user))
+                                    else if user /= "" && user == "root"
+                                    then void (system ("sudo usermod -L root"))
                                     else exitSuccess
                             
                             "3" -> do
@@ -1720,8 +1720,8 @@ main = do
                                 user <- getLine
                                 if user /= "" && user /= "root"
                                     then void (system ("sudo usermod -U " ++ user))
-                                    else if user /= "" && user /= "root"
-                                    then void (system ("sudo usermod -U " ++ user))
+                                    else if user /= "" && user == "root"
+                                    then void (system ("sudo usermod -U root"))
                                     else exitSuccess
 
                             _   -> exitSuccess
