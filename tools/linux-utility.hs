@@ -3081,29 +3081,41 @@ main = do
                             "1" -> do 
                                 putStrLn "\nDistributions"
                                 putStrLn "-------------------------------------"
-                                putStrLn "1. Debian"
-                                putStrLn "2. EndeavourOS"
-                                putStrLn "3. Fedora"
-                                putStrLn "4. Linux Mint"
+                                putStrLn "1. CachyOS"
+                                putStrLn "2. Debian"
+                                putStrLn "3. EndeavourOS"
+                                putStrLn "4. Fedora"
+                                putStrLn "5. Linux Mint"
+                                putStrLn "6. Ubuntu"
 
                                 putStr "\nChoose an option: "
                                 distribution <- getLine
 
                                 case distribution of
-                                    "1" -> do
-                                        void (system ("sudo apt update && sudo apt autoremove"))   
 
-
-                                    "2" -> do
+                                    "1" -> do 
                                         void (system ("sudo pacman -Syu && yay -Sua"))
                                         void (system ("yay -Yc --noconfirm"))
 
 
+                                    "2" -> do
+                                        void (system ("sudo apt update && sudo apt autoremove"))   
+
+
                                     "3" -> do
-                                        void (system ("sudo dnf update && sudo dnf autoremove"))
+                                        void (system ("sudo pacman -Syu && yay -Sua"))
+                                        void (system ("yay -Yc --noconfirm"))
 
 
                                     "4" -> do
+                                        void (system ("sudo dnf update && sudo dnf autoremove"))
+
+
+                                    "5" -> do
+                                        void (system ("sudo apt update && sudo apt autoremove")) 
+
+
+                                    "6" -> do
                                         void (system ("sudo apt update && sudo apt autoremove")) 
     
                                     
@@ -3112,29 +3124,41 @@ main = do
                             "2" -> do 
                                 putStrLn "\nDistributions"
                                 putStrLn "-------------------------------------"
-                                putStrLn "1. Debian"
-                                putStrLn "2. EndeavourOS"
-                                putStrLn "3. Fedora"
-                                putStrLn "4. Linux Mint"
+                                putStrLn "1. CachyOS"
+                                putStrLn "2. Debian"
+                                putStrLn "3. EndeavourOS"
+                                putStrLn "4. Fedora"
+                                putStrLn "5. Linux Mint"
+                                putStrLn "6. Ubuntu"
 
                                 putStr "\nChoose an option: "
                                 distribution <- getLine
 
                                 case distribution of
-                                    "1" -> do
-                                        void (system ("sudo apt update && sudo apt autoremove"))   
 
-
-                                    "2" -> do
+                                    "1" -> do 
                                         void (system ("sudo pacman -Syu && yay -Sua"))
                                         void (system ("yay -Yc --noconfirm"))
 
 
+                                    "2" -> do
+                                        void (system ("sudo apt update && sudo apt autoremove"))   
+
+
                                     "3" -> do
-                                        void (system ("sudo dnf update && sudo dnf autoremove"))
+                                        void (system ("sudo pacman -Syu && yay -Sua"))
+                                        void (system ("yay -Yc --noconfirm"))
 
 
                                     "4" -> do
+                                        void (system ("sudo dnf update && sudo dnf autoremove"))
+
+
+                                    "5" -> do
+                                        void (system ("sudo apt update && sudo apt autoremove")) 
+
+
+                                    "6" -> do
                                         void (system ("sudo apt update && sudo apt autoremove")) 
     
                                     
