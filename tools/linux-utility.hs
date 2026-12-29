@@ -1651,7 +1651,7 @@ main = do
                                 
                                     _result_of_command | timezone `notElem` timezones && timezone /= "" ->  void (system ("timedatectl"))
 
-                                    _                                                                  -> exitSuccess
+                                    _                                                                   -> exitSuccess
                            
                             _   -> exitSuccess
 
@@ -1824,7 +1824,7 @@ main = do
                                 case file of 
                                     _result_of_command | file /= "" && file `notElem` input -> void (system ("rm " ++ file))
 
-                                    _                                                      -> exitSuccess 
+                                    _                                                       -> exitSuccess 
 
                             _   -> exitSuccess
 
@@ -1855,7 +1855,7 @@ main = do
 
                                     _result_of_command | folder /= "" && empty == "yes" -> void (system ("rmdir " ++ folder ++ "/"))
 
-                                    _                                                  -> exitSuccess  
+                                    _                                                   -> exitSuccess  
                             
                             _   -> exitSuccess
 
@@ -1883,7 +1883,7 @@ main = do
                                     case directory of
                                         _result_of_command | directory /= "" && directory `notElem` input -> void (system ("chmod " ++ perm ++ " " ++ directory))
                                         
-                                        _                                                                -> exitSuccess
+                                        _                                                                 -> exitSuccess
 
                                         else exitSuccess
 
@@ -1901,7 +1901,7 @@ main = do
                                     case file of
                                         _result_of_command | file /= "" && file `notElem` input -> void (system ("chmod " ++ perm ++ " " ++ file))
                                         
-                                        _                                                      -> exitSuccess
+                                        _                                                       -> exitSuccess
 
                                     else exitSuccess
 
@@ -1917,7 +1917,7 @@ main = do
 
                             _result_of_command |  file /= "" && flag == "" -> void (system ("cat " ++ file))
 
-                            _                                             -> exitSuccess
+                            _                                              -> exitSuccess
 
                     "5" -> do
                         putStr "Enter grep flag: "
@@ -1931,7 +1931,7 @@ main = do
 
                             _result_of_command | flag == "" && grep_file_dir /= "" && grep_words /= "" -> void (system ("grep \"" ++ grep_words ++ "\" " ++ grep_file_dir))
 
-                            _                                                                         -> exitSuccess
+                            _                                                                          ->  exitSuccess
 
                     "6" -> do
                         putStr "Enter stat flag: "
@@ -1943,7 +1943,7 @@ main = do
 
                             _result_of_command | flag == "" && file /= "" -> void (system ("stat " ++ file))
 
-                            _                                            -> exitSuccess
+                            _                                             -> exitSuccess
 
                     "7" -> do 
                         putStrLn "\nCommands"
@@ -1994,7 +1994,7 @@ main = do
 
                             _result_of_command | flag == "" && directory == "" -> void (system ("tree"))
 
-                            _                                                 -> exitSuccess
+                            _                                                  -> exitSuccess
 
                     "9" -> do
                         putStr "Enter name of file: "
@@ -2006,7 +2006,7 @@ main = do
 
                             _result_of_command | file /= "" && flag /= "" -> void (system ("wc " ++ flag ++ " " ++ file))
 
-                            _                                            -> exitSuccess
+                            _                                             -> exitSuccess
 
                     _   -> exitSuccess
             
@@ -2154,7 +2154,7 @@ main = do
                                         void (system ("sudo ip link set " ++ interface ++ " down"))
                                         void (system ("echo " ++ interface ++ " is now down!"))
 
-                                    _                                                           -> exitSuccess
+                                    _                                                            -> exitSuccess
 
                             "3" -> do
                                 putStrLn "\nAvailable Network Interfaces"
@@ -2181,7 +2181,7 @@ main = do
 
                                     _result_of_command | interface == "" || interface `elem` input -> void (system ("ip route show")) 
 
-                                    _                                                             -> exitSuccess                                           
+                                    _                                                              -> exitSuccess                                           
 
                             _   -> exitSuccess
                     
@@ -2269,7 +2269,7 @@ main = do
                                                 case (ip_address, port_number) of
                                                     _result_of_command | ip_address /= "" && port_number /= "" -> void (system ("nmap "  ++ ip_address ++ " -sV -p " ++ port_number))
 
-                                                    _                                                         -> exitSuccess
+                                                    _                                                          -> exitSuccess
 
                                             "2" -> do
                                                 putStr "Enter ip address: "
@@ -2279,7 +2279,7 @@ main = do
                                                 case (ip_address, port_number_range) of
                                                     _result_of_command | ip_address /= "" && '-' `elem` port_number_range -> void (system ("nmap " ++ ip_address ++ " -sV -p " ++ port_number_range))
 
-                                                    _                                                                    -> exitSuccess
+                                                    _                                                                     -> exitSuccess
 
                                             _   -> exitSuccess
 
@@ -2402,7 +2402,7 @@ main = do
 
                             _result_of_command | address /= "" && packet_num == "" -> void (system ("ping " ++ address))
 
-                            _                                                     -> exitSuccess
+                            _                                                      -> exitSuccess
 
                     "9"  -> do
                         putStrLn "\nCommands"
@@ -2444,7 +2444,7 @@ main = do
 
                                     _result_of_command | flag /= "" && interface == "" -> void (system ("sudo tcpdump " ++ flag))
 
-                                    _                                                 -> void (system ("sudo tcpdump"))
+                                    _                                                  -> void (system ("sudo tcpdump"))
 
                             "3" -> do
                                 putStrLn "\nPackage Managers"
@@ -3316,7 +3316,7 @@ main = do
 
                                                     _result_of_command | rule /= "" && (command == "Reject" || command == "reject") -> void (system ("sudo ufw reject " ++ rule))
 
-                                                    _                                                                              -> exitSuccess
+                                                    _                                                                               -> exitSuccess
 
                                             "2" -> void (system ("sudo ufw disable"))
 
