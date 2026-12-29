@@ -1,6 +1,6 @@
 -- Started on December 21st, 2026 in the morning
 
-import System.IO (BufferMode(NoBuffering), hSetBuffering, hFlush, stdout)
+import System.IO (BufferMode(NoBuffering), hSetBuffering, stdout)
 import System.Process (system)
 import System.Exit (exitSuccess)
 import Control.Monad (void, when)
@@ -926,8 +926,8 @@ main = do
 
                                     "n" -> do 
                                         putStr "Do you want to install yay?: "     
-                                        yay <- getLine
-                                        case yay of 
+                                        install_yay <- getLine
+                                        case install_yay of 
                                             "y" -> do 
                                                 void (system ("sudo pacman -S --needed git base-devel"))
                                                 void (system ("git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si && cd .."))
@@ -1112,13 +1112,13 @@ main = do
                                 putStr "Search for a service?: "
                                 service <- getLine
                                 case service of 
-                                    service | service == "Y" || service == "y" -> do
+                                    _service | service == "Y" || service == "y" -> do
                                         putStr "Enter service: "
-                                        service <- getLine
-                                        if service /= ""
-                                            then void (system ("sudo systemctl --full | grep -n " ++ service))
+                                        service_name <- getLine
+                                        if service_name /= ""
+                                            then void (system ("sudo systemctl --full | grep -n " ++ service_name))
                                             else exitSuccess
-                                    service | service == "N" || service == "n" -> do
+                                    _service | service == "N" || service == "n" -> do
                                         void (system ("sudo systemctl --full | cat -n | less"))
 
                                     _                                          -> exitSuccess
@@ -1647,9 +1647,9 @@ main = do
                                 putStr "Enter timezone: "
                                 timezone <- getLine
                                 case timezone of
-                                    result_of_command | timezone `elem` timezones && timezone /= ""    -> void (system ("sudo timedatectl set-timezone " ++ timezone ++ " && echo " ++ timezone ++ " is now your new timezone!"))
+                                    _result_of_command | timezone `elem` timezones && timezone /= ""    -> void (system ("sudo timedatectl set-timezone " ++ timezone ++ " && echo " ++ timezone ++ " is now your new timezone!"))
                                 
-                                    result_of_command | timezone `notElem` timezones && timezone /= "" ->  void (system ("timedatectl"))
+                                    _result_of_command | timezone `notElem` timezones && timezone /= "" ->  void (system ("timedatectl"))
 
                                     _                                                                  -> exitSuccess
                            
@@ -1792,7 +1792,7 @@ main = do
                                                 putStr "Enter command to copy output to a file: "
                                                 command <- getLine
                                                 case (file, command) of
-                                                    result_of_command | file /= "" && command /= "" -> void (system (command ++ " > " ++ file))
+                                                    _result_of_command | file /= "" && command /= "" -> void (system (command ++ " > " ++ file))
 
                                                     _   -> exitSuccess
 
@@ -1808,7 +1808,7 @@ main = do
                                                 putStr "Enter new command to copy output to the file: "
                                                 command <- getLine
                                                 case (file, command) of 
-                                                    result_of_command | file /= "" && command /= "" -> void (system (command ++ " >> " ++ file))
+                                                    _result_of_command | file /= "" && command /= "" -> void (system (command ++ " >> " ++ file))
 
                                                     _   -> exitSuccess
 
@@ -1822,9 +1822,9 @@ main = do
                                 putStr "Enter file to modify: "
                                 file <- getLine
                                 case file of 
-                                    result_of_command | file /= "" && file `notElem` input -> void (system ("rm " ++ file))
+                                    _result_of_command | file /= "" && file `notElem` input -> void (system ("rm " ++ file))
 
-                                    result_of_command | file == "" || file `elem` input -> exitSuccess 
+                                    _                                                      -> exitSuccess 
 
                             _   -> exitSuccess
 
@@ -1851,9 +1851,9 @@ main = do
                                 putStr "Is the folder empty?: "
                                 empty <- getLine
                                 case (folder, empty) of
-                                    result_of_command | folder /= "" && empty == "no"  -> void (system ("rm -rf " ++ folder ++ "/"))
+                                    _result_of_command | folder /= "" && empty == "no"  -> void (system ("rm -rf " ++ folder ++ "/"))
 
-                                    result_of_command | folder /= "" && empty == "yes" -> void (system ("rmdir " ++ folder ++ "/"))
+                                    _result_of_command | folder /= "" && empty == "yes" -> void (system ("rmdir " ++ folder ++ "/"))
 
                                     _                                                  -> exitSuccess  
                             
@@ -1881,7 +1881,7 @@ main = do
                                     putStr "Enter directory to modify: "
                                     directory <- getLine
                                     case directory of
-                                        result_of_command | directory /= "" && directory `notElem` input -> void (system ("chmod " ++ perm ++ " " ++ directory))
+                                        _result_of_command | directory /= "" && directory `notElem` input -> void (system ("chmod " ++ perm ++ " " ++ directory))
                                         
                                         _                                                                -> exitSuccess
 
@@ -1899,7 +1899,7 @@ main = do
                                     putStr "Enter file to modify: "
                                     file <- getLine
                                     case file of
-                                        result_of_command | file /= "" && file `notElem` input -> void (system ("chmod " ++ perm ++ " " ++ file))
+                                        _result_of_command | file /= "" && file `notElem` input -> void (system ("chmod " ++ perm ++ " " ++ file))
                                         
                                         _                                                      -> exitSuccess
 
@@ -1913,9 +1913,9 @@ main = do
                         putStr "Enter cat flag: "
                         flag <- getLine
                         case (file, flag) of
-                            result_of_command | file /= "" && flag /= ""  -> void (system ("cat " ++ flag ++ " " ++ file))
+                            _result_of_command | file /= "" && flag /= ""  -> void (system ("cat " ++ flag ++ " " ++ file))
 
-                            result_of_command |  file /= "" && flag == "" -> void (system ("cat " ++ file))
+                            _result_of_command |  file /= "" && flag == "" -> void (system ("cat " ++ file))
 
                             _                                             -> exitSuccess
 
@@ -1927,9 +1927,9 @@ main = do
                         putStr "What word(s) do you want to look for?: "
                         grep_words <- getLine
                         case (flag, grep_file_dir, grep_words) of
-                            result_of_command | flag /= "" && grep_file_dir /= "" && grep_words /= "" -> void (system ("grep " ++ flag ++ " \""  ++ grep_words ++ "\" " ++ grep_file_dir))
+                            _result_of_command | flag /= "" && grep_file_dir /= "" && grep_words /= "" -> void (system ("grep " ++ flag ++ " \""  ++ grep_words ++ "\" " ++ grep_file_dir))
 
-                            result_of_command | flag == "" && grep_file_dir /= "" && grep_words /= "" -> void (system ("grep \"" ++ grep_words ++ "\" " ++ grep_file_dir))
+                            _result_of_command | flag == "" && grep_file_dir /= "" && grep_words /= "" -> void (system ("grep \"" ++ grep_words ++ "\" " ++ grep_file_dir))
 
                             _                                                                         -> exitSuccess
 
@@ -1939,9 +1939,9 @@ main = do
                         putStr "Enter filename: "
                         file <- getLine
                         case (flag, file) of 
-                            result_of_command | flag /= "" && file /= "" -> void (system ("stat " ++ flag ++ " " ++ file))
+                            _result_of_command | flag /= "" && file /= "" -> void (system ("stat " ++ flag ++ " " ++ file))
 
-                            result_of_command | flag == "" && file /= "" -> void (system ("stat " ++ file))
+                            _result_of_command | flag == "" && file /= "" -> void (system ("stat " ++ file))
 
                             _                                            -> exitSuccess
 
@@ -1986,13 +1986,13 @@ main = do
                         directory <- getLine
                         case (flag, directory) of
 
-                            result_of_command | flag /= "" && directory == "" -> void (system ("tree " ++ flag))
+                            _result_of_command | flag /= "" && directory == "" -> void (system ("tree " ++ flag))
 
-                            result_of_command | flag == "" && directory /= "" -> void (system ("tree " ++ directory))
+                            _result_of_command | flag == "" && directory /= "" -> void (system ("tree " ++ directory))
 
-                            result_of_command | flag /= "" && directory /= "" -> void (system ("tree " ++ flag ++ " " ++ directory))
+                            _result_of_command | flag /= "" && directory /= "" -> void (system ("tree " ++ flag ++ " " ++ directory))
 
-                            result_of_command | flag == "" && directory == "" -> void (system ("tree"))
+                            _result_of_command | flag == "" && directory == "" -> void (system ("tree"))
 
                             _                                                 -> exitSuccess
 
@@ -2002,9 +2002,9 @@ main = do
                         putStr "Enter wc flag: "
                         flag <- getLine
                         case (file, flag) of
-                            result_of_command | file /= "" && flag == "" -> void (system ("cat " ++ file ++ " | wc"))
+                            _result_of_command | file /= "" && flag == "" -> void (system ("cat " ++ file ++ " | wc"))
 
-                            result_of_command | file /= "" && flag /= "" -> void (system ("wc " ++ flag ++ " " ++ file))
+                            _result_of_command | file /= "" && flag /= "" -> void (system ("wc " ++ flag ++ " " ++ file))
 
                             _                                            -> exitSuccess
 
@@ -2146,11 +2146,11 @@ main = do
                                 putStr "Have interface up or down?: "
                                 up_or_down <- getLine
                                 case (interface, up_or_down) of
-                                    result_of_command | interface /= "" && up_or_down == "up"   -> do
+                                    _result_of_command | interface /= "" && up_or_down == "up"   -> do
                                         void (system ("sudo ip link set " ++ interface ++ " up"))
                                         void (system ("echo " ++ interface ++ " is now up!"))
 
-                                    result_of_command | interface /= "" && up_or_down == "down" -> do
+                                    _result_of_command | interface /= "" && up_or_down == "down" -> do
                                         void (system ("sudo ip link set " ++ interface ++ " down"))
                                         void (system ("echo " ++ interface ++ " is now down!"))
 
@@ -2175,11 +2175,11 @@ main = do
                                 putStr "\nChoose an option: "
                                 interface <- getLine
                                 case interface of 
-                                    result_of_command | interface /= "" && interface /= "lo"      -> void (system ("ip route show dev " ++ interface))
+                                    _result_of_command | interface /= "" && interface /= "lo"      -> void (system ("ip route show dev " ++ interface))
 
-                                    result_of_command | interface /= "" && interface == "lo"      -> void (system ("ip route show table local dev " ++ interface))
+                                    _result_of_command | interface /= "" && interface == "lo"      -> void (system ("ip route show table local dev " ++ interface))
 
-                                    result_of_command | interface == "" || interface `elem` input -> void (system ("ip route show")) 
+                                    _result_of_command | interface == "" || interface `elem` input -> void (system ("ip route show")) 
 
                                     _                                                             -> exitSuccess                                           
 
@@ -2267,7 +2267,7 @@ main = do
                                                 putStr "Enter port: "
                                                 port_number <- getLine
                                                 case (ip_address, port_number) of
-                                                    result_of_command | ip_address /= "" && port_number /= "" -> void (system ("nmap "  ++ ip_address ++ " -sV -p " ++ port_number))
+                                                    _result_of_command | ip_address /= "" && port_number /= "" -> void (system ("nmap "  ++ ip_address ++ " -sV -p " ++ port_number))
 
                                                     _                                                         -> exitSuccess
 
@@ -2277,7 +2277,7 @@ main = do
                                                 putStr "Enter port range: "
                                                 port_number_range <- getLine
                                                 case (ip_address, port_number_range) of
-                                                    result_of_command | ip_address /= "" && '-' `elem` port_number_range -> void (system ("nmap " ++ ip_address ++ " -sV -p " ++ port_number_range))
+                                                    _result_of_command | ip_address /= "" && '-' `elem` port_number_range -> void (system ("nmap " ++ ip_address ++ " -sV -p " ++ port_number_range))
 
                                                     _                                                                    -> exitSuccess
 
@@ -2398,9 +2398,9 @@ main = do
                         putStr "How many packets to capture?: "
                         packet_num <- getLine
                         case (address, packet_num) of
-                            result_of_command | address /= "" && packet_num /= "" -> void (system ("ping -c " ++ packet_num ++ " " ++ address))
+                            _result_of_command | address /= "" && packet_num /= "" -> void (system ("ping -c " ++ packet_num ++ " " ++ address))
 
-                            result_of_command | address /= "" && packet_num == "" -> void (system ("ping " ++ address))
+                            _result_of_command | address /= "" && packet_num == "" -> void (system ("ping " ++ address))
 
                             _                                                     -> exitSuccess
 
@@ -2440,9 +2440,9 @@ main = do
                                 putStr "Enter network interface: "
                                 interface <- getLine
                                 case (flag, interface) of
-                                    result_of_command | flag /= "" && interface /= "" -> void (system ("sudo tcpdump " ++ flag ++ " -i " ++ interface))
+                                    _result_of_command | flag /= "" && interface /= "" -> void (system ("sudo tcpdump " ++ flag ++ " -i " ++ interface))
 
-                                    result_of_command | flag /= "" && interface == "" -> void (system ("sudo tcpdump " ++ flag))
+                                    _result_of_command | flag /= "" && interface == "" -> void (system ("sudo tcpdump " ++ flag))
 
                                     _                                                 -> void (system ("sudo tcpdump"))
 
@@ -2546,7 +2546,7 @@ main = do
                                     putStr "Do you want my wallpapers?: "
                                     wallpapers <- getLine
                                     case wallpapers of
-                                        wallpapers | wallpapers == "Y" || wallpapers == "y" -> do 
+                                        _wallpapers | wallpapers == "Y" || wallpapers == "y" -> do 
                                             void (system ("sudo pacman -S --needed git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -2566,7 +2566,7 @@ main = do
                                             void (system ("sudo usermod -aG vboxusers $USER"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
+                                        _wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
                                             void (system ("sudo pacman -S --needed git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             void (system ("sudo usermod -L root"))
@@ -2627,7 +2627,7 @@ main = do
                                     putStr "Do you want my wallpapers?: "
                                     wallpapers <- getLine
                                     case wallpapers of
-                                        wallpapers | wallpapers == "Y" || wallpapers == "y" -> do 
+                                        _wallpapers | wallpapers == "Y" || wallpapers == "y" -> do 
                                             void (system ("sudo pacman -S --needed git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -2636,7 +2636,7 @@ main = do
                                             putStr "Do you have a nvidia card?: "
                                             nvidia <- getLine
                                             case nvidia of
-                                                nvidia | nvidia == "Y" || nvidia == "y" -> do
+                                                _nvidia | nvidia == "Y" || nvidia == "y" -> do
                                                     void (system ("sudo usermod -L root"))
                                                     void (system ("sudo pacman -S --needed nvidia-inst"))
                                                     void (system ("sudo nvidia-inst --32"))
@@ -2653,7 +2653,7 @@ main = do
                                                     void (system ("sudo usermod -aG vboxusers $USER"))
                                                     void (system ("sudo updatedb"))
                                                     void (system ("sudo shutdown -r 1"))
-                                                nvidia | nvidia == "N" || nvidia == "n" -> do
+                                                _nvidia | nvidia == "N" || nvidia == "n" -> do
                                                     void (system ("sudo usermod -L root"))
                                                     void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt "))
                                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
@@ -2669,13 +2669,13 @@ main = do
                                                     void (system ("sudo updatedb"))
                                                     void (system ("sudo shutdown -r 1"))
                                                 _   -> exitSuccess
-                                        wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
+                                        _wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
                                             void (system ("sudo pacman -S --needed git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             putStr "Do you have a nvidia card?: "
                                             nvidia <- getLine
                                             case nvidia of
-                                                nvidia | nvidia == "Y" || nvidia == "y" -> do
+                                                _nvidia | nvidia == "Y" || nvidia == "y" -> do
                                                     void (system ("sudo usermod -L root"))
                                                     void (system ("sudo pacman -S --needed nvidia-inst"))
                                                     void (system ("sudo nvidia-inst --32"))
@@ -2692,7 +2692,7 @@ main = do
                                                     void (system ("sudo usermod -aG vboxusers $USER"))
                                                     void (system ("sudo updatedb"))
                                                     void (system ("sudo shutdown -r 1"))
-                                                nvidia | nvidia == "N" || nvidia == "n" -> do
+                                                _nvidia | nvidia == "N" || nvidia == "n" -> do
                                                     void (system ("sudo usermod -L root"))
                                                     void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt "))
                                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
@@ -2757,7 +2757,7 @@ main = do
                                     putStr "Do you want my wallpapers?: "
                                     wallpapers <- getLine
                                     case wallpapers of 
-                                        wallpapers | wallpapers == "Y" || wallpapers == "y" -> do
+                                        _wallpapers | wallpapers == "Y" || wallpapers == "y" -> do
                                             void (system ("sudo apt install --no-upgrade git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -2790,7 +2790,7 @@ main = do
                                             void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
+                                        _wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
                                             void (system ("sudo apt install --no-upgrade git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
@@ -2862,7 +2862,7 @@ main = do
                                     putStr "Do you want my wallpapers?: "
                                     wallpapers <- getLine
                                     case wallpapers of
-                                        wallpapers | wallpapers == "Y" || wallpapers == "y" -> do
+                                        _wallpapers | wallpapers == "Y" || wallpapers == "y" -> do
                                             void (system ("sudo dnf install git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -2871,7 +2871,7 @@ main = do
                                             putStr "Do you have a nvidia card?: "
                                             nvidia <- getLine
                                             case nvidia of
-                                                nvidia | nvidia == "Y" || nvidia == "y" -> do
+                                                _nvidia | nvidia == "Y" || nvidia == "y" -> do
                                                     void (system ("sudo dnf install kernel-devel-matched kernel-headers"))
                                                     void (system ("sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release"))
                                                     void (system ("sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo"))
@@ -2897,7 +2897,7 @@ main = do
                                                     void (system ("sudo dnf install timeshift geany vlc ghc gparted"))
                                                     void (system ("sudo updatedb"))
                                                     void (system ("sudo shutdown -r 1"))
-                                                nvidia | nvidia == "N" || nvidia == "n" -> do
+                                                _nvidia | nvidia == "N" || nvidia == "n" -> do
                                                     void (system ("sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release"))
                                                     void (system ("sudo dnf install intel-media-driver libva-utils"))
                                                     void (system ("sudo dnf groupinstall \"Development Tools\" && sudo dnf install gtk3-devel"))
@@ -2921,13 +2921,13 @@ main = do
                                                     void (system ("sudo updatedb"))
                                                     void (system ("sudo shutdown -r 1"))
                                                 _   -> exitSuccess
-                                        wallpapers | wallpapers == "N" || wallpapers == "n" -> do
+                                        _wallpapers | wallpapers == "N" || wallpapers == "n" -> do
                                             void (system ("sudo dnf install git"))
                                             -- void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             putStr "Do you have a nvidia card?: "
                                             nvidia <- getLine
                                             case nvidia of 
-                                                nvidia | nvidia == "Y" || nvidia == "y" -> do
+                                                _nvidia | nvidia == "Y" || nvidia == "y" -> do
                                                     void (system ("sudo dnf install kernel-devel-matched kernel-headers"))
                                                     void (system ("sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release"))
                                                     void (system ("sudo dnf config-manager --add-repo https://developer.download.nvidia.com/compute/cuda/repos/rhel9/x86_64/cuda-rhel9.repo"))
@@ -2953,7 +2953,7 @@ main = do
                                                     void (system ("sudo dnf install timeshift geany vlc ghc gparted"))
                                                     void (system ("sudo updatedb"))
                                                     void (system ("sudo shutdown -r 1"))
-                                                nvidia | nvidia == "N" || nvidia == "n" -> do
+                                                _nvidia | nvidia == "N" || nvidia == "n" -> do
                                                     void (system ("sudo dnf config-manager --set-enabled crb && sudo dnf install epel-release"))
                                                     void (system ("sudo dnf install intel-media-driver libva-utils"))
                                                     void (system ("sudo dnf groupinstall \"Development Tools\" && sudo dnf install gtk3-devel"))
@@ -3019,7 +3019,7 @@ main = do
                                     putStr "Do you want my wallpapers?: "
                                     wallpapers <- getLine
                                     case wallpapers of 
-                                        wallpapers | wallpapers == "Y" || wallpapers == "y" -> do
+                                        _wallpapers | wallpapers == "Y" || wallpapers == "y" -> do
                                             void (system ("sudo apt install --no-upgrade git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
@@ -3051,7 +3051,7 @@ main = do
                                             void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
                                             void (system ("sudo updatedb"))
                                             void (system ("sudo shutdown -r 1"))
-                                        wallpapers | wallpapers == "N" || wallpapers == "n" -> do
+                                        _wallpapers | wallpapers == "N" || wallpapers == "n" -> do
                                             void (system ("sudo apt install --no-upgrade git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
                                             void (system ("sudo apt install --no-upgrade ssh cmake gdb timeshift gnome-tweaks brasero geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc flatpak  "))
@@ -3308,13 +3308,13 @@ main = do
                                                 putStr "Want to allow, deny, limit, or reject the firewall rule?: "
                                                 command <- getLine
                                                 case (rule, command) of 
-                                                    result_of_command | rule /= "" && (command == "Allow" || command == "allow")   -> void (system ("sudo ufw allow " ++ rule))
+                                                    _result_of_command | rule /= "" && (command == "Allow" || command == "allow")   -> void (system ("sudo ufw allow " ++ rule))
                                                     
-                                                    result_of_command | rule /= "" && (command == "Deny" || command == "deny")     -> void (system ("sudo ufw deny " ++ rule))
+                                                    _result_of_command | rule /= "" && (command == "Deny" || command == "deny")     -> void (system ("sudo ufw deny " ++ rule))
 
-                                                    result_of_command | rule /= "" && (command == "Limit" || command == "limit")   -> void (system ("sudo ufw limit " ++ rule))
+                                                    _result_of_command | rule /= "" && (command == "Limit" || command == "limit")   -> void (system ("sudo ufw limit " ++ rule))
 
-                                                    result_of_command | rule /= "" && (command == "Reject" || command == "reject") -> void (system ("sudo ufw reject " ++ rule))
+                                                    _result_of_command | rule /= "" && (command == "Reject" || command == "reject") -> void (system ("sudo ufw reject " ++ rule))
 
                                                     _                                                                              -> exitSuccess
 
