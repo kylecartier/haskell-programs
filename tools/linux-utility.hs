@@ -1121,7 +1121,7 @@ main = do
                                     _service | service == "N" || service == "n" -> do
                                         void (system ("sudo systemctl --full | cat -n | less"))
 
-                                    _                                          -> exitSuccess
+                                    _                                           -> exitSuccess
 
                             _   -> exitSuccess
 
@@ -1794,7 +1794,7 @@ main = do
                                                 case (file, command) of
                                                     _result_of_command | file /= "" && command /= "" -> void (system (command ++ " > " ++ file))
 
-                                                    _   -> exitSuccess
+                                                    _                                                -> exitSuccess
 
                                             _   -> exitSuccess
 
@@ -1810,7 +1810,7 @@ main = do
                                                 case (file, command) of 
                                                     _result_of_command | file /= "" && command /= "" -> void (system (command ++ " >> " ++ file))
 
-                                                    _   -> exitSuccess
+                                                    _                                                -> exitSuccess
 
                                             _   -> exitSuccess
 
@@ -1931,7 +1931,7 @@ main = do
 
                             _result_of_command | flag == "" && grep_file_dir /= "" && grep_words /= "" -> void (system ("grep \"" ++ grep_words ++ "\" " ++ grep_file_dir))
 
-                            _                                                                          ->  exitSuccess
+                            _                                                                          -> exitSuccess
 
                     "6" -> do
                         putStr "Enter stat flag: "
