@@ -2483,28 +2483,101 @@ main = do
                     "1" -> do
                         putStrLn "\nPost Installation Scripts"
                         putStrLn "-------------------------------------"
-                        putStrLn "1. Debian post installation"
-                        putStrLn "2. EndeavourOS post installation"
-                        putStrLn "3. Fedora post installation"
-                        putStrLn "4. Linux Mint post installation"
-                        putStrLn "5. Rocky Linux 9 post installation"
-                        putStrLn "6. Ubuntu post installation"
+                        putStrLn "1. CachyOS post installation"
+                        putStrLn "2. Debian post installation"
+                        putStrLn "3. EndeavourOS post installation"
+                        putStrLn "4. Fedora post installation"
+                        putStrLn "5. Linux Mint post installation"
+                        putStrLn "6. Rocky Linux 9 post installation"
+                        putStrLn "7. Ubuntu post installation"
 
                         putStr "\nChoose an option: "
                         post_install_script <- getLine
 
                         case post_install_script of
 
-                            -- Debian script 
+                            -- CachyOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script and download all wallpapers)
 
                             "1" -> do
+                                void (system ("sudo pacman -Syu && sudo pacman -S --needed yay"))
+                                putStr "Do you want to clear package cache?: "
+                                clear_cache <- getLine
+                                putStr "Do you want to install / configure / remove NextDNS?: "
+                                next_dns <- getLine
+                                putStr "Do you want to install Microsoft fonts?: "
+                                ms_fonts <- getLine
+                                putStr "Do you want to run my post installation script?: "
+                                post_install <- getLine
+                                when (clear_cache == "Y" || clear_cache == "y") $ do
+                                    putStrLn "\nPackage Cache"
+                                    putStrLn "-------------------------------------"
+                                    putStrLn "1. aur cache"
+                                    putStrLn "2. pacman cache"
+                                    putStr "\nChoose an option: "
+                                    package_cache <- getLine
+                                    case package_cache of
+                                        "1" -> do
+                                            void (system ("yay -Sc --aur"))
+                                        "2" -> do
+                                            void (system ("sudo pacman -S --needed pacman-contrib && paccache -ruk0 && paccache -rk3"))
+                                        _   -> exitSuccess
+                                when (next_dns == "Y" || next_dns == "y") $
+                                    void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
+                                when (ms_fonts == "Y" || ms_fonts == "y") $  
+                                    void (system ("sudo pacman -S --needed ttf-ms-fonts"))
+                                when (post_install == "Y" || post_install == "y") $ do 
+                                    putStr "Do you want my wallpapers?: "
+                                    wallpapers <- getLine
+                                    case wallpapers of
+                                        wallpapers | wallpapers == "Y" || wallpapers == "y" -> do 
+                                            void (system ("sudo pacman -S --needed git"))
+                                            void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                            void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
+                                            void (system ("gsettings set org.cinnamon.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
+                                            void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
+                                            void (system ("sudo usermod -L root"))
+                                            void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
+                                            void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                            void (system ("gsettings set org.cinnamon.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                            void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
+                                            void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
+                                            void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                            void (system ("flatpak install chrome zoom"))
+                                            void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                            void (system ("sudo systemctl enable --now bluetooth"))
+                                            void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                            void (system ("sudo usermod -aG vboxusers $USER"))
+                                            void (system ("sudo updatedb"))
+                                            void (system ("sudo shutdown -r 1"))
+                                        wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
+                                            void (system ("sudo pacman -S --needed git"))
+                                            void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                            void (system ("sudo usermod -L root"))
+                                            void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
+                                            void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                            void (system ("gsettings set org.cinnamon.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                            void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
+                                            void (system ("yay -S --needed lightdm-settings bsdmainutils visual-studio-code-bin ventoy-bin"))
+                                            void (system ("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"))
+                                            void (system ("flatpak install chrome zoom"))
+                                            void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                            void (system ("sudo systemctl enable --now bluetooth"))
+                                            void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                            void (system ("sudo usermod -aG vboxusers $USER"))
+                                            void (system ("sudo updatedb"))
+                                            void (system ("sudo shutdown -r 1"))
+                                        _   -> exitSuccess
+
+                            -- Debian script 
+
+                            "2" -> do
                                 void (system ("sudo apt update && sudo apt upgrade"))
                                 void (system ("sudo apt autoremove"))
 
 
                             -- EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script and download all wallpapers)
 
-                            "2" -> do
+                            "3" -> do
                                 void (system ("sudo pacman -Syu && yay -Sua"))
                                 void (system ("yay -Yc --noconfirm"))
                                 -- void (system ("sudo pacman -Rns $(pacman -Qtdq)"))
@@ -2622,14 +2695,14 @@ main = do
 
                             -- Fedora script
                             
-                            "3" -> do
+                            "4" -> do
                                 void (system ("sudo dnf update && sudo dnf autoremove"))
 
 
                             -- Linux Mint script (Install virtualbox, vscode, veracrypt, and ventoy manually)
                             -- Install the Faded-Dream theme from the themes section of the settings app (Do so before running script and download all wallpapers)
 
-                            "4" -> do
+                            "5" -> do
                                 void (system ("sudo apt update && sudo apt upgrade"))
                                 void (system ("sudo apt autoremove"))
                                 void (system ("sudo apt install --no-upgrade mint-meta-codecs"))
@@ -2735,7 +2808,7 @@ main = do
                             -- Rocky Linux 9 script (Choose Workstation and choose GNOME Applications, Graphical Administration Tools, Security Tools, and System Tools during installation) 
                             -- Install libreoffice (run sudo rpm -ih *.rpm in RPMS directory), steam, veracrypt, virtualbox, vscode, and ventoy manually
 
-                            "5" -> do
+                            "6" -> do
                                 void (system ("sudo dnf update && sudo dnf autoremove"))   
                                 putStr "Do you want to clear package cache?: "
                                 clear_cache <- getLine
@@ -2891,7 +2964,7 @@ main = do
 
                             -- Ubuntu script (Install virtualbox, vscode, veracrypt, and ventoy manually)
 
-                            "6" -> do
+                            "7" -> do
                                 void (system ("sudo apt update && sudo apt upgrade"))
                                 void (system ("sudo apt autoremove"))
                                 void (system ("sudo apt install ubuntu-restricted-extras"))
@@ -2992,7 +3065,7 @@ main = do
                                             void (system ("sudo shutdown -r 1"))
                                         _   -> exitSuccess
                             _   -> exitSuccess
-                            
+
                     "2" -> do
                         putStrLn "\nWindow Manager Configs"
                         putStrLn "-------------------------------------"
