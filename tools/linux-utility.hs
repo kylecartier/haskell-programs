@@ -2499,7 +2499,9 @@ main = do
                             -- CachyOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script and download all wallpapers)
 
                             "1" -> do
-                                void (system ("sudo pacman -Syu && sudo pacman -S --needed yay"))
+                                void (system ("sudo pacman -Syu && sudo pacman -S --needed yay && yay -Sua"))
+                                void (system ("yay -Yc --noconfirm"))
+                                -- void (system ("sudo pacman -Rns $(pacman -Qtdq)"))
                                 putStr "Do you want to clear package cache?: "
                                 clear_cache <- getLine
                                 putStr "Do you want to install / configure / remove NextDNS?: "
