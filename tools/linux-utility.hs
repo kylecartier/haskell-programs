@@ -1985,9 +1985,14 @@ main = do
                         putStr "Enter directory: "
                         directory <- getLine
                         case (flag, directory) of
+
+                            result_of_command | flag /= "" && directory == "" -> void (system ("tree " ++ flag))
+
                             result_of_command | flag == "" && directory /= "" -> void (system ("tree " ++ directory))
 
                             result_of_command | flag /= "" && directory /= "" -> void (system ("tree " ++ flag ++ " " ++ directory))
+
+                            result_of_command | flag == "" && directory == "" -> void (system ("tree"))
 
                             _                                                 -> exitSuccess
 
@@ -2650,7 +2655,7 @@ main = do
                                                     void (system ("sudo shutdown -r 1"))
                                                 nvidia | nvidia == "N" || nvidia == "n" -> do
                                                     void (system ("sudo usermod -L root"))
-                                                    void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
+                                                    void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt "))
                                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
                                                     void (system ("gsettings set org.cinnamon.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
                                                     void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
@@ -2689,7 +2694,7 @@ main = do
                                                     void (system ("sudo shutdown -r 1"))
                                                 nvidia | nvidia == "N" || nvidia == "n" -> do
                                                     void (system ("sudo usermod -L root"))
-                                                    void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc steam bluez bluez-utils blueman flatpak veracrypt "))
+                                                    void (system ("sudo pacman -S --needed ghc-static xepub cmake gdb brasero spotify-launcher geany geany-plugins plocate gparted tree pacman-contrib base-devel numlockx libreoffice-still tela-circle-icon-theme-all net-tools lshw htop vim calc ghc traceroute tcpdump zenmap nmap john virtualbox signal-desktop discord rofi ufw gufw gnome-disk-utility timeshift vlc bluez bluez-utils blueman flatpak veracrypt "))
                                                     void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
                                                     void (system ("gsettings set org.cinnamon.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
                                                     void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
@@ -2788,7 +2793,7 @@ main = do
                                         wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
                                             void (system ("sudo apt install --no-upgrade git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                            void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx git net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
+                                            void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
                                             void (system ("gsettings set org.cinnamon.desktop.interface gtk-theme \"Arc-Dark\""))
                                             void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
@@ -3240,7 +3245,9 @@ main = do
 
                                                     _   -> exitSuccess
 
-                                            "2" -> do                                          -- Add this section to Python linux utility and put firewalld options in menu 
+                                            "2" -> do 
+                                                putStrLn "\nOptions"
+                                                putStrLn "-------------------------------------"                                         -- Add this section to Python linux utility and put firewalld options in menu 
                                                 putStrLn "1. check firewalld status"
                                                 putStrLn "2. run firewalld"
                                                 
