@@ -1651,7 +1651,7 @@ main = do
                                 
                                     result_of_command | timezone `notElem` timezones && timezone /= "" ->  void (system ("timedatectl"))
 
-                                    result_of_command | timezone == ""                                 -> exitSuccess
+                                    _                                                                  -> exitSuccess
                            
                             _   -> exitSuccess
 
@@ -3659,7 +3659,7 @@ main = do
 
             -- Exit guard
 
-            exit | exit `notElem` exit_string -> do
-                exitSuccess
+            exit | exit `notElem` exit_string -> exitSuccess
+            _                                 -> exitSuccess
 
 -- End of Code
