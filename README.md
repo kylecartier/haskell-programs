@@ -1,1 +1,1 @@
-This will be implied for Haskell programs.
+This repository will be implied for Haskell programs.
