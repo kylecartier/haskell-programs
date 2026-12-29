@@ -3242,7 +3242,7 @@ main = do
 
                                             "2" -> do 
                                                 putStrLn "\nOptions"
-                                                putStrLn "-------------------------------------"                                         -- Add this section to Python linux utility and put firewalld options in menu 
+                                                putStrLn "-------------------------------------"                                         
                                                 putStrLn "1. check firewalld status"
                                                 putStrLn "2. run firewalld"
                                                 
