@@ -90,7 +90,7 @@ main = do
                         flag <- getLine
                         if flag /= ""
                             then void (system ("echo " ++ flag))
-                            else void (system "echo")
+                            else exitSuccess
 
                     "3" -> do
                         putStr "Enter free flag: "
@@ -336,7 +336,9 @@ main = do
                                     then void (system ("sudo journalctl " ++ flag ++ " " ++ service))
                                     else if flag /= "" && service == ""
                                     then void (system ("sudo journalctl " ++ flag))
-                                    else void (system ("sudo journalctl"))
+                                    else if flag == "" && service == ""
+                                    then void (system ("sudo journalctl"))
+                                    else exitSuccess
 
                             "4" -> do
                                 void (system ("cat /etc/shells"))
@@ -685,9 +687,9 @@ main = do
                                         package_manager <- getLine
 
                                         case package_manager of
-                                            "1" -> void (system ("sudo apt remove timeshift"))
+                                            "1" -> void (system ("sudo apt remove timeshift && sudo apt autoremove"))
 
-                                            "2" -> void (system ("sudo dnf remove timeshift"))
+                                            "2" -> void (system ("sudo dnf remove timeshift && sudo dnf autoremove"))
                                                 
                                             "3" -> void (system ("sudo pacman -Rns timeshift"))
 
@@ -770,6 +772,8 @@ main = do
                                             then void (system ("flatpak update"))
                                             else if update == "n" && list == "y"
                                             then void (system ("flatpak list"))
+                                            else if update == "y" && list == "y"
+                                            then void (system ("flatpak update && flatpak list"))
                                             else exitSuccess
 
                                     "n" -> do
@@ -1643,11 +1647,11 @@ main = do
                                 putStr "Enter timezone: "
                                 timezone <- getLine
                                 case timezone of
-                                    result_of_command | timezone `elem` timezones    -> void (system ("sudo timedatectl set-timezone " ++ timezone ++ " && echo " ++ timezone ++ " is now your new timezone!"))
+                                    result_of_command | timezone `elem` timezones && timezone /= ""    -> void (system ("sudo timedatectl set-timezone " ++ timezone ++ " && echo " ++ timezone ++ " is now your new timezone!"))
                                 
-                                    result_of_command | timezone `notElem` timezones -> exitSuccess
+                                    result_of_command | timezone `notElem` timezones && timezone /= "" ->  void (system ("timedatectl"))
 
-                                    _                                                -> exitSuccess
+                                    result_of_command | timezone == ""                                 -> exitSuccess
                            
                             _   -> exitSuccess
 
@@ -1687,14 +1691,18 @@ main = do
                             "1" -> do
                                 putStr "Enter user: "
                                 user <- getLine
-                                if user /= ""
+                                if user /= "" && user /= "root"
                                     then void (system ("passwd " ++ user))
+                                    else if user /= "" && user == "root"
+                                    then void (system ("passwd"))
                                     else exitSuccess
 
                             "2" -> do
                                 putStr "Enter user: "
                                 user <- getLine
-                                if user /= ""
+                                if user /= "" && user /= "root"
+                                    then void (system ("sudo usermod -L " ++ user))
+                                    else if user /= "" && user /= "root"
                                     then void (system ("sudo usermod -L " ++ user))
                                     else exitSuccess
                             
@@ -1703,14 +1711,16 @@ main = do
                                 user <- getLine
                                 if user /= "" && user /= "root"
                                     then void (system ("su " ++ user))
-                                    else if user == "root"
+                                    else if user /= "" && user == "root"
                                     then void (system ("su"))
                                     else exitSuccess
 
                             "4" -> do
                                 putStr "Enter user: "
                                 user <- getLine
-                                if user /= ""
+                                if user /= "" && user /= "root"
+                                    then void (system ("sudo usermod -U " ++ user))
+                                    else if user /= "" && user /= "root"
                                     then void (system ("sudo usermod -U " ++ user))
                                     else exitSuccess
 
