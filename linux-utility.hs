@@ -2583,12 +2583,89 @@ main = do
                                             void (system ("sudo shutdown -r 1"))
                                         _   -> exitSuccess
 
-                            -- Debian script 
+                            -- Debian script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script)
 
                             "2" -> do
                                 void (system ("sudo apt update && sudo apt upgrade"))
                                 void (system ("sudo apt autoremove"))
-
+                                putStr "Do you want to clear package cache?: "
+                                clear_cache <- getLine
+                                putStr "Do you need to clean up disk space?: "
+                                clear_disk_space <- getLine
+                                putStr "Do you want to install / configure / remove NextDNS?: "
+                                next_dns <- getLine
+                                putStr "Do you have VirtualBox downloaded?: "
+                                virtualbox <- getLine
+                                putStr "Do you want to install / configure virt-manager?: "
+                                virt_manager <- getLine
+                                putStr "Do you have VSCode downloaded?: "
+                                vscode <- getLine
+                                putStr "Do you have VeraCrypt downloaded?: "
+                                veracrypt <- getLine
+                                putStr "Do you want to run my post installation script?: "
+                                post_install <- getLine
+                                when (clear_cache == "Y" || clear_cache == "y") $
+                                    void (system ("sudo apt autoclean"))
+                                when (clear_disk_space == "Y" || clear_disk_space == "y") $
+                                    void (system ("sudo apt clean"))
+                                when (next_dns == "Y" || next_dns == "y") $
+                                    void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
+                                when (virtualbox == "Y" || virtualbox == "y") $
+                                    void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER"))
+                                when (virt_manager == "Y" || virt_manager == "y") $ do    
+                                    void (system ("sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager"))
+                                    void (system ("sudo systemctl enable --now libvirtd"))
+                                    void (system ("sudo usermod -aG libvirt,kvm $USER"))
+                                when (vscode == "Y" || vscode == "y") $
+                                    void (system ("sudo apt install ./vscode*.deb"))
+                                when (veracrypt == "Y" || veracrypt == "y") $
+                                    void (system ("sudo apt install ./veracrypt*.deb"))
+                                when (post_install == "Y" || post_install == "y") $ do
+                                    putStr "Do you want my wallpapers?: "
+                                    wallpapers <- getLine
+                                    case wallpapers of 
+                                        _wallpapers | wallpapers == "Y" || wallpapers == "y" -> do
+                                            void (system ("sudo apt install --no-upgrade git"))
+                                            void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                            void (system ("cd haskell-programs/tools/dotfiles/ && mv wallpapers \"desktop-walls\" && mv \"desktop-walls\" ~/Pictures/ && cd ../../.. && rm ~/Pictures/\"desktop-walls\"/README.md"))
+                                            void (system ("gsettings set org.cinnamon.desktop.background picture-uri \"file://$HOME/Pictures/desktop-walls/warm-trees.jpg\""))
+                                            void (system ("sudo cp -r ~/Pictures/\"desktop-walls\"/ /usr/share/backgrounds/"))
+                                            void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
+                                            void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                            void (system ("gsettings set org.cinnamon.desktop.interface gtk-theme \"Arc-Dark\""))
+                                            void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
+                                            void (system ("flatpak install zoom discord chrome"))
+                                            void (system ("git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git"))
+                                            void (system ("cd Tela-circle-icon-theme && ./install.sh -a"))
+                                            void (system ("rm -rf Tela-circle-icon-theme/"))
+                                            void (system ("gsettings set org.cinnamon.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                            void (system ("git clone https://github.com/geany/geany-themes.git"))
+                                            void (system ("cd geany-themes && ./install.sh"))
+                                            void (system ("rm -rf geany-themes/"))
+                                            void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                            void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                            void (system ("sudo updatedb"))
+                                            void (system ("sudo shutdown -r 1"))
+                                        _wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
+                                            void (system ("sudo apt install --no-upgrade git"))
+                                            void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
+                                            void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
+                                            void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
+                                            void (system ("gsettings set org.cinnamon.desktop.interface gtk-theme \"Arc-Dark\""))
+                                            void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
+                                            void (system ("flatpak install zoom discord chrome"))
+                                            void (system ("git clone https://github.com/vinceliuice/Tela-circle-icon-theme.git"))
+                                            void (system ("cd Tela-circle-icon-theme && ./install.sh -a"))
+                                            void (system ("rm -rf Tela-circle-icon-theme/"))
+                                            void (system ("gsettings set org.cinnamon.desktop.interface icon-theme \"Tela-circle-nord-dark\""))
+                                            void (system ("git clone https://github.com/geany/geany-themes.git"))
+                                            void (system ("cd geany-themes && ./install.sh"))
+                                            void (system ("rm -rf geany-themes/"))
+                                            void (system ("export TERMINAL=gnome-terminal && git clone https://github.com/Gogh-Co/Gogh.git && cd Gogh/installs && ./catppuccin-frappe.sh && ./monokai-pro-octagon.sh && ./everforest-dark.sh && cd ../.. && rm -rf Gogh/"))
+                                            void (system ("sudo ufw limit 22/tcp && sudo ufw default deny incoming && sudo ufw default allow outgoing && sudo ufw enable"))
+                                            void (system ("sudo updatedb"))
+                                            void (system ("sudo shutdown -r 1"))
+                                        _   -> exitSuccess
 
                             -- EndeavourOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script and download all wallpapers)
 
@@ -2731,6 +2808,8 @@ main = do
                                 ms_fonts <- getLine
                                 putStr "Do you have VirtualBox downloaded?: "
                                 virtualbox <- getLine
+                                putStr "Do you want to install / configure virt-manager?: "
+                                virt_manager <- getLine
                                 putStr "Do you have VSCode downloaded?: "
                                 vscode <- getLine
                                 putStr "Do you have VeraCrypt downloaded?: "
@@ -2747,6 +2826,10 @@ main = do
                                     void (system ("sudo apt install ttf-mscorefonts-installer"))
                                 when (virtualbox == "Y" || virtualbox == "y") $
                                     void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER"))
+                                when (virt_manager == "Y" || virt_manager == "y") $ do    
+                                    void (system ("sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager"))
+                                    void (system ("sudo systemctl enable --now libvirtd"))
+                                    void (system ("sudo usermod -aG libvirt,kvm $USER"))
                                 when (vscode == "Y" || vscode == "y") $
                                     void (system ("sudo apt install ./vscode*.deb"))
                                 when (veracrypt == "Y" || veracrypt == "y") $
@@ -2993,6 +3076,8 @@ main = do
                                 ms_fonts <- getLine
                                 putStr "Do you have VirtualBox downloaded?: "
                                 virtualbox <- getLine
+                                putStr "Do you want to install / configure virt-manager?: "
+                                virt_manager <- getLine
                                 putStr "Do you have VSCode downloaded?: "
                                 vscode <- getLine
                                 putStr "Do you have VeraCrypt downloaded?: "
@@ -3009,6 +3094,10 @@ main = do
                                     void (system ("sudo apt install ttf-mscorefonts-installer"))
                                 when (virtualbox == "Y" || virtualbox == "y") $
                                     void (system ("sudo apt install ./virtualbox*.deb && sudo usermod -aG vboxusers $USER"))
+                                when (virt_manager == "Y" || virt_manager == "y") $ do
+                                    void (system ("sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager"))
+                                    void (system ("sudo systemctl enable --now libvirtd"))
+                                    void (system ("sudo usermod -aG libvirt,kvm $USER"))
                                 when (vscode == "Y" || vscode == "y") $
                                     void (system ("sudo apt install ./vscode*.deb"))
                                 when (veracrypt == "Y" || veracrypt == "y") $
