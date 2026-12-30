@@ -3104,7 +3104,7 @@ main = do
                                 case distribution of
 
                                     "1" -> do 
-                                        void (system ("sudo pacman -Syu && yay -Sua"))
+                                        void (system ("sudo pacman -Syu && sudo pacman -S --needed yay && yay -Sua"))
                                         void (system ("yay -Yc --noconfirm"))
                                         void (system ("sudo pacman -S qtile"))
                                         void (system ("git clone https://github.com/kylecartier/python-programs.git"))
@@ -3168,7 +3168,7 @@ main = do
                                 case distribution of
 
                                     "1" -> do 
-                                        void (system ("sudo pacman -Syu && yay -Sua"))
+                                        void (system ("sudo pacman -Syu && sudo pacman -S --needed yay && yay -Sua"))
                                         void (system ("yay -Yc --noconfirm"))
                                         void (system ("sudo pacman -S xmonad xmonad-contrib"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
