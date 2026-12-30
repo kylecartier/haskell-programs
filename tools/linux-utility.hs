@@ -2506,7 +2506,7 @@ main = do
 
                         case post_install_script of
 
-                            -- CachyOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script and download all wallpapers)
+                            -- CachyOS script (Install the Faded-Dream theme from the themes section of the settings app. do so before running script)
 
                             "1" -> do
                                 void (system ("sudo pacman -Syu && sudo pacman -S --needed yay && yay -Sua"))
