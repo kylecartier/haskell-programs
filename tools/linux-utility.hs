@@ -9,7 +9,7 @@ import Control.Monad (void, when)
 
 -- Linux Utility
 
--- Lists options or exit
+-- Lists options
 
 main :: IO ()
 main = do
