@@ -2649,7 +2649,7 @@ main = do
                                         _wallpapers | wallpapers == "N" || wallpapers == "n" -> do 
                                             void (system ("sudo apt install --no-upgrade git"))
                                             void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                            void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential steam-installer numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
+                                            void (system ("sudo apt install --no-upgrade ssh cmake gdb brasero arc-theme geany geany-plugins plocate gparted tree build-essential numlockx net-tools lshw htop vim ncal calc ghc traceroute tcpdump nmap zenmap john rofi vlc  "))
                                             void (system ("cd haskell-programs/tools/dotfiles/ && mv rofi ~/.config && cd ../../.. && rm -rf ~/Downloads/linux-utility/haskell-programs/ && rm ~/.config/rofi/README.md && rm ~/.config/rofi/themes/README.md"))
                                             void (system ("gsettings set org.cinnamon.desktop.interface gtk-theme \"Arc-Dark\""))
                                             void (system ("gsettings set org.cinnamon.theme name \"Faded-Dream\""))
@@ -3204,7 +3204,8 @@ main = do
                                         void (system ("sudo shutdown -r 1"))
 
                                     "2" -> do
-                                        void (system ("sudo apt update && sudo apt autoremove"))   
+                                        void (system ("sudo apt update && sudo apt upgrade"))
+                                        void (system ("sudo apt autoremove"))   
                                         void (system ("sudo apt install qtile"))
                                         void (system ("git clone https://github.com/kylecartier/python-programs.git"))
                                         void (system ("cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/"))
@@ -3228,14 +3229,16 @@ main = do
                                         void (system ("sudo shutdown -r 1"))
 
                                     "5" -> do
-                                        void (system ("sudo apt update && sudo apt autoremove")) 
+                                        void (system ("sudo apt update && sudo apt upgrade"))
+                                        void (system ("sudo apt autoremove")) 
                                         void (system ("sudo apt install qtile"))
                                         void (system ("git clone https://github.com/kylecartier/python-programs.git"))
                                         void (system ("cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/"))
                                         void (system ("sudo shutdown -r 1"))
 
                                     "6" -> do
-                                        void (system ("sudo apt update && sudo apt autoremove")) 
+                                        void (system ("sudo apt update && sudo apt upgrade"))
+                                        void (system ("sudo apt autoremove")) 
                                         void (system ("sudo apt install --no-upgrade qtile xorg slick-greeter lightdm-settings"))
                                         void (system ("git clone https://github.com/kylecartier/python-programs.git"))
                                         void (system ("cd python-programs/tools/dotfiles/configs/ && cp config.py config.py.backup && mkdir -p $HOME/.config/qtile && mv config.py $HOME/.config/qtile/"))
@@ -3264,14 +3267,15 @@ main = do
                                         void (system ("yay -Yc --noconfirm"))
                                         void (system ("sudo pacman -S xmonad xmonad-contrib"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                        void (system ("cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
                                         void (system ("sudo shutdown -r 1"))
 
                                     "2" -> do
-                                        void (system ("sudo apt update && sudo apt autoremove")) 
+                                        void (system ("sudo apt update && sudo apt upgrade"))
+                                        void (system ("sudo apt autoremove")) 
                                         void (system ("sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                        void (system ("cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
                                         void (system ("sudo dpkg-reconfigure lightdm"))
                                         void (system ("sudo shutdown -r 1"))
 
@@ -3280,29 +3284,31 @@ main = do
                                         void (system ("yay -Yc --noconfirm"))
                                         void (system ("sudo pacman -S xmonad xmonad-contrib"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                        void (system ("cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
                                         void (system ("sudo shutdown -r 1"))
 
                                     "4" -> do
                                         void (system ("sudo dnf update && sudo dnf autoremove"))
                                         void (system ("sudo dnf install git xmonad ghc-xmonad-devel ghc-xmonad-contrib-devel"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                        void (system ("cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
                                         void (system ("sudo systemctl disable gdm && sudo systemctl enable lightdm"))
                                         void (system ("sudo shutdown -r 1"))
 
                                     "5" -> do
-                                        void (system ("sudo apt update && sudo apt autoremove")) 
+                                        void (system ("sudo apt update && sudo apt upgrade"))
+                                        void (system ("sudo apt autoremove")) 
                                         void (system ("sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                        void (system ("cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
                                         void (system ("sudo shutdown -r 1"))
 
                                     "6" -> do
-                                        void (system ("sudo apt update && sudo apt autoremove")) 
+                                        void (system ("sudo apt update && sudo apt upgrade"))
+                                        void (system ("sudo apt autoremove")) 
                                         void (system ("sudo apt install --no-upgrade git xmonad libghc-xmonad-dev libghc-xmonad-contrib-dev xorg slick-greeter lightdm-settings"))
                                         void (system ("git clone https://github.com/kylecartier/haskell-programs.git"))
-                                        void (system ("cd haskel-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
+                                        void (system ("cd haskell-programs/tools/dotfiles/configs/ && cp xmonad.hs xmonad.hs.backup && mkdir -p $HOME/.config/xmonad && mv xmonad.hs $HOME/.config/xmonad/"))
                                         void (system ("sudo dpkg-reconfigure lightdm"))
                                         void (system ("sudo shutdown -r 1"))
                                     
