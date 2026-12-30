@@ -1880,7 +1880,7 @@ main = do
                                         
                                         _                                                                 -> exitSuccess
 
-                                        else exitSuccess
+                                    else exitSuccess
 
                             "2" -> do 
                                 let permissions :: [String]
