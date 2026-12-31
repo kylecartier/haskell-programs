@@ -3757,14 +3757,14 @@ main = do
                                                 locked_file <- getLine
                                                 putStr "Enter file format: "
                                                 file_format <- getLine
-                                                if file_format `elem` file_extensions && locked_file /= ""
+                                                if locked_file /= "" && file_format /= "" && file_format `elem` file_extensions
                                                     then do
                                                     if file_format == ".zip"
                                                         then do 
                                                         void (system ("zip2john " ++ locked_file ++ file_format))
                                                         void (system ("zip2john " ++ locked_file ++ file_format ++ " > hash.txt"))
                                                         void (system ("john --show --format=zip hash.txt"))
-                                                        else if  file_format == ".pdf"
+                                                        else if file_format == ".pdf"
                                                         then do
                                                         void (system ("pdf2john " ++ locked_file ++ file_format))
                                                         void (system ("pdf2john " ++ locked_file ++ file_format ++ " > hash.txt"))
