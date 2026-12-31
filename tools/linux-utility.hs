@@ -3744,7 +3744,7 @@ main = do
                                     "2" -> do
                                         putStrLn "\nOptions"
                                         putStrLn "-------------------------------------"
-                                        putStrLn "1. find the hash to a file"
+                                        putStrLn "1. get the password to a protected file"
 
                                         putStr "\nChoose an option: "
                                         john_option <- getLine
