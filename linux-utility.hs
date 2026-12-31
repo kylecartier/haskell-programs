@@ -2521,6 +2521,8 @@ main = do
                                 next_dns <- getLine
                                 putStr "Do you want to install Microsoft fonts?: "
                                 ms_fonts <- getLine
+                                putStr "Do you want to install / configure virt-manager?: "
+                                virt_manager <- getLine
                                 putStr "Do you want to run my post installation script?: "
                                 post_install <- getLine
                                 when (clear_cache == "Y" || clear_cache == "y") $ do
@@ -2540,6 +2542,10 @@ main = do
                                     void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
                                 when (ms_fonts == "Y" || ms_fonts == "y") $  
                                     void (system ("sudo pacman -S --needed ttf-ms-fonts"))
+                                when (virt_manager == "Y" || virt_manager == "y") $ do
+                                    void (system ("sudo pacman -S --needed qemu virt-manager libvirt dnsmasq ebtables iptables-nft"))
+                                    void (system ("sudo systemctl enable --now libvirtd"))
+                                    void (system ("sudo usermod -aG libvirt,kvm $USER"))
                                 when (post_install == "Y" || post_install == "y") $ do 
                                     putStr "Do you want my wallpapers?: "
                                     wallpapers <- getLine
@@ -2679,6 +2685,8 @@ main = do
                                 next_dns <- getLine
                                 putStr "Do you want to install Microsoft fonts?: "
                                 ms_fonts <- getLine
+                                putStr "Do you want to install / configure virt-manager?: "
+                                virt_manager <- getLine
                                 putStr "Do you want to run my post installation script?: "
                                 post_install <- getLine
                                 when (clear_cache == "Y" || clear_cache == "y") $ do
@@ -2698,6 +2706,10 @@ main = do
                                     void (system ("sh -c \"$(curl -sL https://nextdns.io/install)\""))  
                                 when (ms_fonts == "Y" || ms_fonts == "y") $  
                                     void (system ("sudo pacman -S --needed ttf-ms-fonts"))
+                                when (virt_manager == "Y" || virt_manager == "y") $ do
+                                    void (system ("sudo pacman -S --needed qemu virt-manager libvirt dnsmasq ebtables iptables-nft"))
+                                    void (system ("sudo systemctl enable --now libvirtd"))
+                                    void (system ("sudo usermod -aG libvirt,kvm $USER"))
                                 when (post_install == "Y" || post_install == "y") $ do 
                                     putStr "Do you want my wallpapers?: "
                                     wallpapers <- getLine
