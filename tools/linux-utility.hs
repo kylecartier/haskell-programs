@@ -3714,19 +3714,60 @@ main = do
                             "1" -> do
                                 putStrLn "\nPackage Managers"
                                 putStrLn "-------------------------------------"
-                                putStrLn "1. apt"
-                                putStrLn "2. dnf"
-                                putStrLn "3. pacman"
+                                putStrLn "1. install john"
+                                putStrLn "2. john optins"
+                                putStrLn "3. uninstall john"
 
                                 putStr "\nChoose an option: "
-                                package_manager <- getLine
+                                john_tool <- getLine
 
-                                case package_manager of
-                                    "1" -> void (system ("sudo apt install john"))
+                                case john_tool of
+                                    "1" -> do
+                                        putStrLn "\nPackage Managers"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. apt"
+                                        putStrLn "2. dnf"
+                                        putStrLn "3. pacman"
 
-                                    "2" -> void (system ("sudo dnf install john"))
+                                        putStr "\nChoose an option: "
+                                        package_manager <- getLine
 
-                                    "3" -> void (system ("sudo pacman -S john"))
+                                        case package_manager of
+                                            "1" -> void (system ("sudo apt install john"))
+
+                                            "2" -> void (system ("sudo dnf install john"))
+
+                                            "3" -> void (system ("sudo pacman -S john"))
+
+                                            _   -> exitSuccess
+
+
+
+
+
+
+
+                                    "3" -> do
+                                        putStrLn "\nPackage Managers"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. apt"
+                                        putStrLn "2. dnf"
+                                        putStrLn "3. pacman"
+
+                                        putStr "\nChoose an option: "
+                                        package_manager <- getLine
+
+                                        case package_manager of
+                                            "1" -> void (system ("sudo apt remove john"))
+
+                                            "2" -> void (system ("sudo dnf remove john"))
+
+                                            "3" -> void (system ("sudo pacman -Rns john"))
+
+                                            _   -> exitSuccess
+
+
+
 
                                     _   -> exitSuccess
 
@@ -3735,32 +3776,9 @@ main = do
 
 
 
-
-                            "3" -> do
-                                putStrLn "\nPackage Managers"
-                                putStrLn "-------------------------------------"
-                                putStrLn "1. apt"
-                                putStrLn "2. dnf"
-                                putStrLn "3. pacman"
-
-                                putStr "\nChoose an option: "
-                                package_manager <- getLine
-
-                                case package_manager of
-                                    "1" -> void (system ("sudo apt remove john"))
-
-                                    "2" -> void (system ("sudo dnf remove john"))
-
-                                    "3" -> void (system ("sudo pacman -Rns john"))
-
-                                    _   -> exitSuccess
 
                             _   -> exitSuccess
-                                                
-
-
-
-
+                                            
                     _   -> exitSuccess 
 
             -- Utilities
