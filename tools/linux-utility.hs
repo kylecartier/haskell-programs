@@ -3764,19 +3764,16 @@ main = do
                                                         void (system ("zip2john " ++ locked_file ++ file_format))
                                                         void (system ("zip2john " ++ locked_file ++ file_format ++ " > hash.txt"))
                                                         void (system ("john --show --format=zip hash.txt"))
-                                                        void (system ("cat -n hash.txt"))
                                                         else if  file_format == ".pdf"
                                                         then do
                                                         void (system ("pdf2john " ++ locked_file ++ file_format))
                                                         void (system ("pdf2john " ++ locked_file ++ file_format ++ " > hash.txt"))
-                                                        void (system ("john --show --format=pdf hash.txt"))
-                                                        void (system ("cat -n hash.txt"))  
+                                                        void (system ("john --show --format=pdf hash.txt"))  
                                                         else if file_format == ".rar"
                                                         then do 
                                                         void (system ("rar2john " ++ locked_file ++ file_format))
                                                         void (system ("rar2john " ++ locked_file ++ file_format ++ " > hash.txt"))
-                                                        void (system ("john --show --format=rar hash.txt"))
-                                                        void (system ("cat -n hash.txt"))        
+                                                        void (system ("john --show --format=rar hash.txt"))        
                                                         else exitSuccess
                                                     else exitSuccess
                                                 
