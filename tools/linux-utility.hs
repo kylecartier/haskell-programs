@@ -3741,11 +3741,51 @@ main = do
 
                                             _   -> exitSuccess
 
+                                    "2" -> do
+                                        putStrLn "\nOptions"
+                                        putStrLn "-------------------------------------"
+                                        putStrLn "1. find the hash to a file"
+
+                                        putStr "\nChoose an option: "
+                                        john_option <- getLine
+
+                                        case john_option of
+                                            "1" -> do
+                                                let file_extensions :: [String]
+                                                    file_extensions = ".zip" : ".pdf" : ".rar" : []
+                                                putStr "Enter locked file: "
+                                                locked_file <- getLine
+                                                putStr "Enter file format: "
+                                                file_format <- getLine
+                                                if file_format `elem` file_extensions && locked_file /= ""
+                                                    then do
+                                                    if file_format == ".zip"
+                                                        then do 
+                                                        void (system ("zip2john " ++ locked_file ++ file_format))
+                                                        void (system ("zip2john " ++ locked_file ++ file_format ++ " > hash.txt"))
+                                                        void (system ("john --show --format=zip hash.txt"))
+                                                        void (system ("cat -n hash.txt"))
+                                                        else if  file_format == ".pdf"
+                                                        then do
+                                                        void (system ("pdf2john " ++ locked_file ++ file_format))
+                                                        void (system ("pdf2john " ++ locked_file ++ file_format ++ " > hash.txt"))
+                                                        void (system ("john --show --format=pdf hash.txt"))
+                                                        void (system ("cat -n hash.txt"))  
+                                                        else if file_format == ".rar"
+                                                        then do 
+                                                        void (system ("rar2john " ++ locked_file ++ file_format))
+                                                        void (system ("rar2john " ++ locked_file ++ file_format ++ " > hash.txt"))
+                                                        void (system ("john --show --format=rar hash.txt"))
+                                                        void (system ("cat -n hash.txt"))        
+                                                        else exitSuccess
+                                                    else exitSuccess
+                                                
 
 
 
 
 
+                                            _   -> exitSuccess
 
                                     "3" -> do
                                         putStrLn "\nPackage Managers"
@@ -3765,9 +3805,6 @@ main = do
                                             "3" -> void (system ("sudo pacman -Rns john"))
 
                                             _   -> exitSuccess
-
-
-
 
                                     _   -> exitSuccess
 
