@@ -3705,8 +3705,59 @@ main = do
                     "2" -> do
                         putStrLn "\nOffensive Tools"
                         putStrLn "-------------------------------------"
-                        putStrLn "1. "
+                        putStrLn "1. john"
+
+                        putStr "\nChoose an option: "
+                        offensive_tool <- getLine
+
+                        case offensive_tool of
+                            "1" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt install john"))
+
+                                    "2" -> void (system ("sudo dnf install john"))
+
+                                    "3" -> void (system ("sudo pacman -S john"))
+
+                                    _   -> exitSuccess
+
+
+
+
+
+
+
+                            "3" -> do
+                                putStrLn "\nPackage Managers"
+                                putStrLn "-------------------------------------"
+                                putStrLn "1. apt"
+                                putStrLn "2. dnf"
+                                putStrLn "3. pacman"
+
+                                putStr "\nChoose an option: "
+                                package_manager <- getLine
+
+                                case package_manager of
+                                    "1" -> void (system ("sudo apt remove john"))
+
+                                    "2" -> void (system ("sudo dnf remove john"))
+
+                                    "3" -> void (system ("sudo pacman -Rns john"))
+
+                                    _   -> exitSuccess
+
+                            _   -> exitSuccess
                                                 
+
 
 
 
