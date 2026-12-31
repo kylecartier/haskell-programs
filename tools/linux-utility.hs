@@ -3753,7 +3753,7 @@ main = do
                                             "1" -> do
                                                 let file_extensions :: [String]
                                                     file_extensions = ".zip" : ".pdf" : ".rar" : []
-                                                putStr "Enter locked file: "
+                                                putStr "Enter name of password protected file: "
                                                 locked_file <- getLine
                                                 putStr "Enter file format: "
                                                 file_format <- getLine
