@@ -3715,7 +3715,7 @@ main = do
                                 putStrLn "\nPackage Managers"
                                 putStrLn "-------------------------------------"
                                 putStrLn "1. install john"
-                                putStrLn "2. john optins"
+                                putStrLn "2. john options"
                                 putStrLn "3. uninstall john"
 
                                 putStr "\nChoose an option: "
